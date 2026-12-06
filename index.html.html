@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบเฝ้าระวังและติดตามเคสเชื้อดื้อยา โรงพยาบาลชนแดน (MDRO_Surveillance_CDH_dashboard)</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mdro_theme');
+        if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        if (t === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>/* Tailwind CSS v3.4.17 (คอมไพล์แล้ว ไม่ต้องใช้ CDN) */
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:IBM Plex Sans Thai,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0}.top-0{top:0}.z-30{z-index:30}.z-50{z-index:50}.z-\[60\]{z-index:60}.col-span-2{grid-column:span 2/span 2}.col-span-3{grid-column:span 3/span 3}.m-auto{margin:auto}.mx-auto{margin-left:auto;margin-right:auto}.my-3{margin-top:.75rem;margin-bottom:.75rem}.mb-1{margin-bottom:.25rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.ml-1{margin-left:.25rem}.ml-auto{margin-left:auto}.mr-1{margin-right:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-0{height:0}.h-12{height:3rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-3\.5{height:.875rem}.h-full{height:100%}.max-h-40{max-height:10rem}.max-h-44{max-height:11rem}.max-h-\[92vh\]{max-height:92vh}.max-h-full{max-height:100%}.max-h-none{max-height:none}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-2{width:.5rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-full{width:100%}.min-w-\[220px\]{min-width:220px}.max-w-2xl{max-width:42rem}.max-w-\[1440px\]{max-width:1440px}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-none{max-width:none}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.cursor-zoom-in{cursor:zoom-in}.cursor-zoom-out{cursor:zoom-out}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1{row-gap:.25rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249/var(--tw-divide-opacity,1))}.self-stretch{align-self:stretch}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-t-\[3px\]{border-top-width:3px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-400\/30{border-color:rgba(251,191,36,.3)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-400\/30{border-color:rgba(52,211,153,.3)}.border-fuchsia-200{--tw-border-opacity:1;border-color:rgb(245 208 254/var(--tw-border-opacity,1))}.border-orange-200{--tw-border-opacity:1;border-color:rgb(254 215 170/var(--tw-border-opacity,1))}.border-orange-300{--tw-border-opacity:1;border-color:rgb(253 186 116/var(--tw-border-opacity,1))}.border-purple-100{--tw-border-opacity:1;border-color:rgb(243 232 255/var(--tw-border-opacity,1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-teal-200{--tw-border-opacity:1;border-color:rgb(153 246 228/var(--tw-border-opacity,1))}.border-teal-300{--tw-border-opacity:1;border-color:rgb(94 234 212/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/30{background-color:rgba(255,251,235,.3)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-black\/85{background-color:rgba(0,0,0,.85)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.bg-fuchsia-100{--tw-bg-opacity:1;background-color:rgb(250 232 255/var(--tw-bg-opacity,1))}.bg-fuchsia-50{--tw-bg-opacity:1;background-color:rgb(253 244 255/var(--tw-bg-opacity,1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237/var(--tw-bg-opacity,1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255/var(--tw-bg-opacity,1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255/var(--tw-bg-opacity,1))}.bg-purple-50\/40{background-color:rgba(250,245,255,.4)}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/60{background-color:rgba(248,250,252,.6)}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-800\/90{background-color:rgba(30,41,59,.9)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-slate-900\/70{background-color:rgba(15,23,42,.7)}.bg-teal-100{--tw-bg-opacity:1;background-color:rgb(204 251 241/var(--tw-bg-opacity,1))}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250/var(--tw-bg-opacity,1))}.bg-teal-50\/40{background-color:rgba(240,253,250,.4)}.bg-teal-50\/70{background-color:rgba(240,253,250,.7)}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.bg-teal-700{--tw-bg-opacity:1;background-color:rgb(15 118 110/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.object-contain{-o-object-fit:contain;object-fit:contain}.p-0\.5{padding:.125rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1\.5{padding-bottom:.375rem}.pb-4{padding-bottom:1rem}.pr-2{padding-right:.5rem}.pt-2{padding-top:.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-top{vertical-align:top}.text-2xl{font-size:1.5rem;line-height:2rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-fuchsia-800{--tw-text-opacity:1;color:rgb(134 25 143/var(--tw-text-opacity,1))}.text-fuchsia-950{--tw-text-opacity:1;color:rgb(74 4 78/var(--tw-text-opacity,1))}.text-orange-600{--tw-text-opacity:1;color:rgb(234 88 12/var(--tw-text-opacity,1))}.text-orange-800{--tw-text-opacity:1;color:rgb(154 52 18/var(--tw-text-opacity,1))}.text-orange-950{--tw-text-opacity:1;color:rgb(67 20 7/var(--tw-text-opacity,1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168/var(--tw-text-opacity,1))}.text-purple-950{--tw-text-opacity:1;color:rgb(59 7 100/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-red-300\/80{color:hsla(0,94%,82%,.8)}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-950{--tw-text-opacity:1;color:rgb(8 47 73/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-teal-400{--tw-text-opacity:1;color:rgb(45 212 191/var(--tw-text-opacity,1))}.text-teal-500{--tw-text-opacity:1;color:rgb(20 184 166/var(--tw-text-opacity,1))}.text-teal-600{--tw-text-opacity:1;color:rgb(13 148 136/var(--tw-text-opacity,1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110/var(--tw-text-opacity,1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89/var(--tw-text-opacity,1))}.text-teal-950{--tw-text-opacity:1;color:rgb(4 47 46/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.line-through{text-decoration-line:line-through}.opacity-40{opacity:.4}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-slate-700{--tw-ring-opacity:1;--tw-ring-color:rgb(51 65 85/var(--tw-ring-opacity,1))}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:border-amber-400:hover{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.hover\:border-emerald-400:hover{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.hover\:border-slate-400:hover{--tw-border-opacity:1;border-color:rgb(148 163 184/var(--tw-border-opacity,1))}.hover\:border-teal-400:hover{--tw-border-opacity:1;border-color:rgb(45 212 191/var(--tw-border-opacity,1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.hover\:bg-orange-100:hover{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-50\/90:hover{background-color:rgba(248,250,252,.9)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.hover\:bg-teal-100:hover{--tw-bg-opacity:1;background-color:rgb(204 251 241/var(--tw-bg-opacity,1))}.hover\:bg-teal-500:hover{--tw-bg-opacity:1;background-color:rgb(20 184 166/var(--tw-bg-opacity,1))}.hover\:bg-teal-700:hover{--tw-bg-opacity:1;background-color:rgb(15 118 110/var(--tw-bg-opacity,1))}.hover\:bg-teal-800:hover{--tw-bg-opacity:1;background-color:rgb(17 94 89/var(--tw-bg-opacity,1))}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:text-teal-900:hover{--tw-text-opacity:1;color:rgb(19 78 74/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:border-teal-500:focus{--tw-border-opacity:1;border-color:rgb(20 184 166/var(--tw-border-opacity,1))}.focus\:border-teal-600:focus{--tw-border-opacity:1;border-color:rgb(13 148 136/var(--tw-border-opacity,1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.focus\:ring-0:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.group:hover .group-hover\:text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:1024px){.lg\:col-span-2{grid-column:span 2/span 2}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  </style>
+  <style>
+    body { font-family: 'IBM Plex Sans Thai', sans-serif; background-color: #f1f5f9; color: #0f172a; }
+    .pulse-dot {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse-green 2s infinite;
+    }
+    @keyframes pulse-green {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    :root { --chart-grid:#e2e8f0; --chart-text:#64748b; --chart-surface:#ffffff; --chart-hover:rgba(100,116,139,.10); }
+    html.dark { --chart-grid:#26344d; --chart-text:#94a3b8; --chart-surface:#111a2e; --chart-hover:rgba(148,163,184,.14); color-scheme: dark; }
+    .cs { stroke: var(--chart-surface); }
+    .chv { fill: var(--chart-hover); }
+    .ctr { fill: var(--chart-grid); }
+    .cg { stroke: var(--chart-grid); }
+    .ct { fill: var(--chart-text); }
+    .theme-sun { display:none; }
+    html.dark .theme-sun { display:inline; }
+    html.dark .theme-moon { display:none; }
+    html, body { transition: background-color .2s, color .2s; }
+    /* ---------- Dark mode ---------- */
+    html.dark body { background-color:#0b1220; color:#e2e8f0; }
+    html.dark .bg-white { background-color:#111a2e; }
+    html.dark [class*="bg-slate-50"], html.dark [class*="bg-slate-100"] { background-color:#162033; }
+    html.dark [class*="bg-slate-200"] { background-color:#26344d; }
+    html.dark .text-slate-900, html.dark .text-slate-800 { color:#f1f5f9; }
+    html.dark .text-slate-700 { color:#cbd5e1; }
+    html.dark .text-slate-600 { color:#a9b6c9; }
+    html.dark .text-slate-500, html.dark .text-slate-400 { color:#94a3b8; }
+    html.dark [class*="border-slate-"] { border-color:#2a3a55; }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color:#1e2b42; }
+    html.dark input, html.dark select, html.dark textarea { background-color:#0f172a; color:#e2e8f0; border-color:#334155; }
+    html.dark input::placeholder { color:#64748b; }
+    html.dark ::-webkit-scrollbar-track { background:#0b1220; }
+    html.dark ::-webkit-scrollbar-thumb { background:#334155; }
+    html.dark [class*="bg-rose-50"], html.dark [class*="bg-rose-100"] { background-color:rgba(244,63,94,.14); }
+    html.dark [class*="border-rose-"] { border-color:rgba(244,63,94,.38); }
+    html.dark .text-rose-700, html.dark .text-rose-800, html.dark .text-rose-900, html.dark .text-rose-950 { color:#fda4af; }
+    html.dark [class*="bg-amber-50"], html.dark [class*="bg-amber-100"] { background-color:rgba(245,158,11,.14); }
+    html.dark [class*="border-amber-"] { border-color:rgba(245,158,11,.38); }
+    html.dark .text-amber-700, html.dark .text-amber-800, html.dark .text-amber-900, html.dark .text-amber-950 { color:#fcd34d; }
+    html.dark [class*="bg-emerald-50"], html.dark [class*="bg-emerald-100"] { background-color:rgba(16,185,129,.14); }
+    html.dark [class*="border-emerald-"] { border-color:rgba(16,185,129,.38); }
+    html.dark .text-emerald-700, html.dark .text-emerald-800, html.dark .text-emerald-900, html.dark .text-emerald-950 { color:#6ee7b7; }
+    html.dark [class*="bg-sky-50"], html.dark [class*="bg-sky-100"] { background-color:rgba(14,165,233,.14); }
+    html.dark [class*="border-sky-"] { border-color:rgba(14,165,233,.38); }
+    html.dark .text-sky-700, html.dark .text-sky-800, html.dark .text-sky-900, html.dark .text-sky-950 { color:#7dd3fc; }
+    html.dark [class*="bg-orange-50"], html.dark [class*="bg-orange-100"] { background-color:rgba(249,115,22,.14); }
+    html.dark [class*="border-orange-"] { border-color:rgba(249,115,22,.38); }
+    html.dark .text-orange-700, html.dark .text-orange-800, html.dark .text-orange-900, html.dark .text-orange-950 { color:#fdba74; }
+    html.dark [class*="bg-teal-50"], html.dark [class*="bg-teal-100"] { background-color:rgba(20,184,166,.14); }
+    html.dark [class*="border-teal-"] { border-color:rgba(20,184,166,.38); }
+    html.dark .text-teal-700, html.dark .text-teal-800, html.dark .text-teal-900, html.dark .text-teal-950 { color:#5eead4; }
+    html.dark [class*="bg-purple-50"], html.dark [class*="bg-purple-100"] { background-color:rgba(168,85,247,.14); }
+    html.dark [class*="border-purple-"] { border-color:rgba(168,85,247,.38); }
+    html.dark .text-purple-700, html.dark .text-purple-800, html.dark .text-purple-900, html.dark .text-purple-950 { color:#d8b4fe; }
+    html.dark [class*="bg-fuchsia-50"], html.dark [class*="bg-fuchsia-100"] { background-color:rgba(217,70,239,.14); }
+    html.dark [class*="border-fuchsia-"] { border-color:rgba(217,70,239,.38); }
+    html.dark .text-fuchsia-700, html.dark .text-fuchsia-800, html.dark .text-fuchsia-900, html.dark .text-fuchsia-950 { color:#f0abfc; }
+
+    /* ---------- ความคมชัด (ทั้งสองโหมด) ---------- */
+    html .text-\[11px\] { font-size: 12px; }
+    html .text-\[10px\] { font-size: 11px; }
+    html:not(.dark) main .text-slate-400 { color: #64748b; }
+    html:not(.dark) main .text-slate-500 { color: #475569; }
+    html.dark [class*="border-slate-200"] { border-color: #334766; }
+    html.dark input:focus, html.dark select:focus, html.dark textarea:focus { background-color: #0f172a !important; color: #f1f5f9 !important; }
+    html.dark main [class*="bg-slate-900"] { background-color: #334155; }
+    html.dark main button.bg-slate-900:hover { background-color: #0f766e; }
+    html.dark .text-rose-600 { color: #fb7185; }
+    html.dark .text-amber-600 { color: #fbbf24; }
+    html.dark .text-emerald-600 { color: #34d399; }
+    html.dark .text-orange-600 { color: #fb923c; }
+    html.dark .text-sky-600 { color: #38bdf8; }
+    html.dark .text-teal-600 { color: #2dd4bf; }
+    html.dark .text-red-600 { color: #f87171; }
+
+    /* ---------- เพิ่มเติม: เลย์เอาต์ที่คอมไพล์ Tailwind ไม่ได้รวมไว้ ---------- */
+    @media (min-width: 640px) { .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 1280px) {
+      .xl\:flex-row { flex-direction: row; }
+      .xl\:items-center { align-items: center; }
+      .xl\:justify-between { justify-content: space-between; }
+      .xl\:justify-end { justify-content: flex-end; }
+      .xl\:w-auto { width: auto; }
+    }
+    /* ---------- สไตล์ตามแบบ mockup ---------- */
+    header.app-header { background: #4d6174; border-bottom: 1px solid rgba(255,255,255,.18); }
+    html.dark header.app-header { background: #0f172a; border-bottom-color: #1e293b; }
+    header.app-header .bg-slate-800, header.app-header .bg-slate-800\/90 { background: rgba(255,255,255,.14) !important; }
+    header.app-header .border-slate-700 { border-color: rgba(255,255,255,.28) !important; }
+    header.app-header .hover\:bg-slate-700:hover { background: rgba(255,255,255,.26) !important; }
+    html.dark header.app-header .bg-slate-800, html.dark header.app-header .bg-slate-800\/90 { background: #1e293b !important; }
+    html.dark header.app-header .border-slate-700 { border-color: #334155 !important; }
+    .kpi-icon { width: 2.25rem; height: 2.25rem; border-radius: .6rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+    .kpi-card { transition: box-shadow .15s, transform .15s; }
+    .kpi-card:hover { box-shadow: 0 6px 16px rgba(15,23,42,.12); transform: translateY(-1px); }
+    @media (min-width: 640px) { .sm\:col-span-2 { grid-column: span 2 / span 2; } }
+    @media (min-width: 1280px) {
+      .xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .xl\:col-span-1 { grid-column: span 1 / span 1; }
+      .xl\:flex-col { flex-direction: column; }
+    }
+    /* ---------- คลาสที่ Tailwind แบบคอมไพล์ไม่ได้รวมไว้ (จุดสีในคำอธิบาย, tooltip, ไอคอน ฯลฯ) ---------- */
+    .items-start { align-items: flex-start; }
+    .min-w-0 { min-width: 0; }
+    .mr-auto { margin-right: auto; }
+    .absolute { position: absolute; }
+    .pointer-events-none { pointer-events: none; }
+    .z-10 { z-index: 10; }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,.12), 0 4px 6px -4px rgba(0,0,0,.12); }
+    .hover\:shadow-sm:hover { box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+    .hover\:underline:hover { text-decoration: underline; }
+    .w-5 { width: 1.25rem; } .h-5 { height: 1.25rem; }
+    .w-2\.5 { width: .625rem; }
+    .w-14 { width: 3.5rem; }
+    .h-auto { height: auto; }
+    .-mt-1 { margin-top: -.25rem; }
+    .max-w-\[260px\] { max-width: 260px; }
+    .border-indigo-300 { border-color: #a5b4fc; }
+    @media (min-width: 640px) { .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    /* ---------- ตารางรายการเคส: คอลัมน์สมดุล อ่านง่าย ---------- */
+    .case-table { width: 100%; min-width: 1240px; table-layout: fixed; border-collapse: collapse; }
+    .case-table th { padding: .7rem .85rem; vertical-align: middle; line-height: 1.25; }
+    .case-table td { padding: .75rem .85rem; vertical-align: middle; }
+    .case-table th.tc, .case-table td.tc { text-align: center; }
+    .case-table .nowrap { white-space: nowrap; }
+    .case-table .cell-sub { font-size: 11px; color: #64748b; line-height: 1.3; }
+    .case-table tbody tr { border-bottom: 1px solid #f1f5f9; }
+    .case-table .more-chip { display: inline-block; padding: 0 .4rem; border-radius: .375rem; border: 1px solid #fecdd3; background: #fff1f2; color: #be123c; font-size: 10px; font-weight: 600; line-height: 1.5; cursor: pointer; white-space: nowrap; }
+    .case-table .more-chip:hover { background: #ffe4e6; }
+    .case-table .file-btn { display: inline-flex; align-items: center; gap: .3rem; padding: .35rem .6rem; border-radius: .5rem; border: 1px solid #5eead4; background: #f0fdfa; color: #115e59; font-size: 11px; font-weight: 600; white-space: nowrap; transition: background .15s; }
+    .case-table .file-btn:hover { background: #ccfbf1; }
+    .case-table .deep-btn { padding: .4rem .75rem; border-radius: .5rem; background: #0f172a; color: #fff; font-size: 11px; font-weight: 600; white-space: nowrap; transition: background .15s; }
+    .case-table .deep-btn:hover { background: #0f766e; }
+    html.dark .case-table tbody tr { border-bottom-color: #1e293b; }
+    html.dark .case-table .cell-sub { color: #94a3b8; }
+    html.dark .case-table .more-chip { background: rgba(244,63,94,.12); border-color: rgba(244,63,94,.35); color: #fda4af; }
+    html.dark .case-table .file-btn { background: rgba(20,184,166,.12); border-color: rgba(45,212,191,.4); color: #5eead4; }
+    html.dark .case-table .deep-btn { background: #334155; }
+    .kpi-total:hover { border-color: #e11d48; }
+    html.dark .kpi-total { border-color: rgba(244,63,94,.5); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="app-header text-white sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-col gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 48 48" class="w-full h-full drop-shadow">
+            <defs>
+              <linearGradient id="logoG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#b91c1c"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 3 5 10.5v12.8C5 35 12.8 42.8 24 46c11.2-3.2 19-11 19-22.7V10.5L24 3z" fill="url(#logoG)" stroke="#fecaca" stroke-width="1.2"/>
+            <circle cx="24" cy="23" r="6" fill="none" stroke="#fff" stroke-width="2.4"/>
+            <circle cx="24" cy="23" r="2" fill="#fff"/>
+            <g stroke="#fff" stroke-width="2" stroke-linecap="round">
+              <line x1="30" y1="23" x2="33.5" y2="23"/><line x1="28.2" y1="27.2" x2="30.7" y2="29.7"/>
+              <line x1="24" y1="29" x2="24" y2="32.5"/><line x1="19.8" y1="27.2" x2="17.3" y2="29.7"/>
+              <line x1="18" y1="23" x2="14.5" y2="23"/><line x1="19.8" y1="18.8" x2="17.3" y2="16.3"/>
+              <line x1="24" y1="17" x2="24" y2="13.5"/><line x1="28.2" y1="18.8" x2="30.7" y2="16.3"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-x-4 gap-y-1 flex-wrap">
+            <h1 class="leading-tight">
+              <span class="block text-xl sm:text-2xl font-bold tracking-tight" style="color:#fff">ระบบเฝ้าระวังและติดตามเคสเชื้อดื้อยา โรงพยาบาลชนแดน</span>
+              <span class="block text-xs sm:text-sm font-medium tracking-wide mt-0.5" style="color:#cbd5e1">MDRO Surveillance CDH Dashboard</span>
+            </h1>
+            <span id="connectionBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/20 text-amber-300 border border-amber-400/30">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              โหมดจำลอง
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 w-full">
+       <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-2 bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-1.5 text-xs">
+          <svg class="w-3.5 h-3.5" style="color:#99f6e4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg>
+          <span id="todayFull" class="font-semibold text-white">-</span>
+          <span class="text-slate-600">|</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+          <span class="text-slate-300">อัปเดต:</span>
+          <span id="lastSyncTime" class="font-semibold text-white">-</span>
+          <span class="text-slate-600">|</span>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-300">
+            <input id="autoRefreshToggle" type="checkbox" checked class="rounded text-teal-500 focus:ring-0 bg-slate-700 border-slate-600">
+            <span>สด (<span id="countdownText">30</span>s)</span>
+          </label>
+        </div>
+
+        <button onclick="manualSync()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition">
+          <svg id="syncIcon" class="w-3.5 h-3.5 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          รีเฟรช
+        </button>
+       </div>
+
+       <div class="flex flex-wrap items-center gap-2">
+        <button onclick="toggleTab('connection')" class="px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white shadow-sm transition">
+          ตั้งค่าเชื่อมชีต
+        </button>
+
+        <div id="themeSwitch" class="inline-flex rounded-lg bg-slate-800 border border-slate-700 p-0.5 text-xs font-medium" role="group" aria-label="โหมดการแสดงผล">
+          <button type="button" id="themeLightBtn" onclick="setTheme('light')" class="px-2.5 py-1 rounded-md flex items-center gap-1 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            สว่าง
+          </button>
+          <button type="button" id="themeDarkBtn" onclick="setTheme('dark')" class="px-2.5 py-1 rounded-md flex items-center gap-1 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            มืด
+          </button>
+        </div>
+       </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 flex-1">
+    <!-- TAB 1: DASHBOARD -->
+    <div id="dashboardView" class="space-y-5">
+
+      <!-- Filters -->
+      <section class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-bold text-slate-800">ตัวกรองเคส</h2>
+            <span id="activeFilterCount" class="hidden text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 font-medium border border-teal-200">กำลังกรอง</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="resetFilters()" class="text-xs font-medium text-teal-700 hover:text-teal-900 underline">ล้างตัวกรอง</button>
+            <button onclick="openNewCaseModal()" class="px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white shadow-sm transition">
+              + เพิ่มเคส
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="hidden">
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">สถานะตรวจทาน</label>
+            <select id="filterVerified" onchange="renderAll()" class="w-full rounded-lg border-slate-300 border px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:border-teal-500 outline-none">
+              <option value="ALL">ทั้งหมด</option>
+              <option value="Pending">รอตรวจทาน (Pending)</option>
+              <option value="Verified">ยืนยันแล้ว (Verified)</option>
+            </select>
+          </div>
+
+          <div class="hidden">
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">สถานะผู้ป่วย</label>
+            <select id="filterPatient" onchange="renderAll()" class="w-full rounded-lg border-slate-300 border px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:border-teal-500 outline-none">
+              <option value="ALL">ทุกสถานะ</option>
+              <option value="ACTIVE">ยังนอน รพ. (ทั้งหมด)</option>
+              <option value="WAIT">Admit - รอประสานตึก</option>
+              <option value="ISO">Admit - แยกโรคแล้ว</option>
+              <option value="DC">จำหน่ายแล้ว</option>
+            </select>
+          </div>
+
+          <div class="hidden">
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">วอร์ด / แผนก</label>
+            <select id="filterWard" onchange="renderAll()" class="w-full rounded-lg border-slate-300 border px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:border-teal-500 outline-none"><option value="ALL">ทุกวอร์ด</option></select>
+          </div>
+
+          <div class="hidden">
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">กลุ่มเชื้อดื้อยา</label>
+            <select id="filterMdro" onchange="renderAll()" class="w-full rounded-lg border-slate-300 border px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:border-teal-500 outline-none"><option value="ALL">ทุกกลุ่ม</option></select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ช่วงเวลาที่เก็บสิ่งส่งตรวจ</label>
+            <select id="filterRange" onchange="onRangePreset()" class="w-full rounded-lg border-slate-300 border px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:border-teal-500 outline-none">
+              <option value="ALL">ทั้งหมด (ย้อนหลังทุกช่วง)</option>
+              <option value="30">30 วันล่าสุด</option>
+              <option value="90">3 เดือนล่าสุด</option>
+              <option value="180">6 เดือนล่าสุด</option>
+              <option value="365">12 เดือนล่าสุด</option>
+              <option value="CUSTOM">กำหนดเอง...</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ตั้งแต่วันที่</label>
+            <input id="filterFrom" type="date" onchange="onCustomDate()" class="w-full rounded-lg border-slate-300 border px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:border-teal-500 outline-none">
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ถึงวันที่</label>
+            <input id="filterTo" type="date" onchange="onCustomDate()" class="w-full rounded-lg border-slate-300 border px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:border-teal-500 outline-none">
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Summary Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+        <div onclick="setQuickFilter('ALL','ALL')" class="kpi-card kpi-total cursor-pointer bg-white rounded-xl border border-slate-200 p-4 shadow-sm transition flex flex-col justify-between" style="border-left:4px solid #e11d48">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold text-slate-800 leading-tight">เคสดื้อยาทั้งหมด</div>
+              <div class="text-[11px] text-slate-500">Total MDRO Cases</div>
+            </div>
+            <span class="kpi-icon" style="background:#e11d48"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 20v-8M12 20V5M18 20v-6"/></svg></span>
+          </div>
+          <div class="flex items-baseline gap-2 my-3">
+            <span id="kpiTotal" class="text-5xl font-bold text-rose-600 leading-none">0</span>
+            <span class="text-sm text-slate-500">ราย</span>
+          </div>
+          <div>
+            <div class="h-2 rounded-full bg-slate-100 overflow-hidden flex">
+              <div id="kpiHaiBar" class="bg-rose-500 h-full transition-all" style="width:0%"></div>
+              <div id="kpiCaiBar" class="bg-sky-500 h-full transition-all" style="width:0%"></div>
+            </div>
+            <div id="kpiOriginSplit" class="mt-2 text-[11px] text-slate-600 flex items-center gap-2"></div>
+          </div>
+        </div>
+
+        <div onclick="setQuickFilter('Pending','ALL')" class="kpi-card cursor-pointer bg-white rounded-xl border border-slate-200 p-4 shadow-sm transition flex flex-col justify-between" style="border-left:4px solid #f59e0b">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold text-slate-800 leading-tight">รอตรวจทาน</div>
+              <div class="text-[11px] text-slate-500">Pending Review</div>
+            </div>
+            <span class="kpi-icon" style="background:#f59e0b"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+          </div>
+          <div class="flex items-baseline gap-2 my-3">
+            <span id="kpiPending" class="text-5xl font-bold text-amber-600 leading-none">0</span>
+            <span class="text-sm text-slate-500">ราย</span>
+          </div>
+          <div>
+            <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div id="kpiPendingBar" class="bg-amber-500 h-full transition-all" style="width:0%"></div></div>
+            <p id="kpiPendingText" class="mt-2 text-[11px] text-amber-700">เคสรอแล็บ/IC ยืนยันผล</p>
+          </div>
+        </div>
+
+        <div onclick="setQuickFilter('Verified','ALL')" class="kpi-card cursor-pointer bg-white rounded-xl border border-slate-200 p-4 shadow-sm transition flex flex-col justify-between" style="border-left:4px solid #0d9488">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold text-slate-800 leading-tight">ยืนยันผลแล้ว</div>
+              <div class="text-[11px] text-slate-500">Verified</div>
+            </div>
+            <span class="kpi-icon" style="background:#0d9488"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          </div>
+          <div class="flex items-baseline gap-2 my-3">
+            <span id="kpiVerified" class="text-5xl font-bold leading-none" style="color:#0d9488">0</span>
+            <span class="text-sm text-slate-500">ราย</span>
+          </div>
+          <div>
+            <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div id="kpiVerifiedBar" class="h-full transition-all" style="width:0%;background:#0d9488"></div></div>
+            <p id="kpiVerifiedText" class="mt-2 text-[11px]" style="color:#0f766e">ทวนสอบผลครบถ้วน</p>
+          </div>
+        </div>
+
+        <div class="kpi-card bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col sm:col-span-2 xl:col-span-1" style="border-left:4px solid #3b82f6">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold text-slate-800 leading-tight">กลุ่มเฝ้าระวังตามความเร่งด่วน</div>
+              <div class="text-[11px] text-slate-500">Watchlist • <span id="kpiWatchTotal">0 ราย</span></div>
+            </div>
+            <span class="kpi-icon" style="background:#3b82f6"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19L12 3.5zM12 10v4.5M12 17.2h.01"/></svg></span>
+          </div>
+          <div class="mt-3 flex-1 flex flex-col gap-2">
+            <div id="urgRow_URGENT" onclick="setUrgencyFilter('URGENT')" class="flex-1 cursor-pointer rounded-lg border border-rose-300 bg-rose-50 hover:bg-rose-100 px-3 py-2 flex items-center justify-between gap-2 transition">
+              <div>
+                <div class="text-xs font-bold text-rose-800">เร่งด่วน</div>
+                <div id="urgGroups_URGENT" class="mt-1 flex flex-wrap gap-1"></div>
+              </div>
+              <span id="urgCount_URGENT" class="text-2xl font-bold text-rose-600">0</span>
+            </div>
+            <div id="urgRow_HIGH" onclick="setUrgencyFilter('HIGH')" class="flex-1 cursor-pointer rounded-lg border border-orange-300 bg-orange-50 hover:bg-orange-100 px-3 py-2 flex items-center justify-between gap-2 transition">
+              <div>
+                <div class="text-xs font-bold text-orange-800">ด่วน</div>
+                <div id="urgGroups_HIGH" class="mt-1 flex flex-wrap gap-1"></div>
+              </div>
+              <span id="urgCount_HIGH" class="text-2xl font-bold text-orange-600">0</span>
+            </div>
+            <div id="urgRow_NORMAL" onclick="setUrgencyFilter('NORMAL')" class="flex-1 cursor-pointer rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 px-3 py-2 flex items-center justify-between gap-2 transition">
+              <div>
+                <div class="text-xs font-bold text-sky-800">ปกติ</div>
+                <div id="urgGroups_NORMAL" class="mt-1 flex flex-wrap gap-1"></div>
+              </div>
+              <span id="urgCount_NORMAL" class="text-2xl font-bold text-sky-600">0</span>
+            </div>
+          </div>
+          <p id="kpiActiveText" onclick="document.getElementById('filterPatient').value='ACTIVE';renderAll()" class="mt-2 text-[11px] text-rose-700 cursor-pointer hover:underline" title="คลิกเพื่อกรองเฉพาะผู้ป่วยที่ยังนอน รพ.">ยังนอน รพ. 0 ราย</p>
+        </div>
+      </section>
+
+      <!-- Charts row: Trend | Specimen | Ward -->
+      <section class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+        <!-- Chart 1: แนวโน้มรายเดือน -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h3 class="text-sm font-bold text-slate-800">แนวโน้มเคสเชื้อดื้อยารายเดือน (ทั้งปี)</h3>
+            <select id="trendYear" onchange="yearTouched = true; renderAll()" title="เลือกปี" class="rounded-md border border-slate-300 px-1.5 py-0.5 bg-slate-50 text-[11px]"></select>
+          </div>
+          <div id="monthlySummary" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div>
+          <div class="overflow-x-auto mt-2">
+            <div id="monthlyChartContainer" class="w-full" style="position:relative"></div>
+          </div>
+          <div id="monthlyLegend" class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-600"></div>
+          <p id="monthlyNote" class="mt-2 text-[11px] text-slate-500"></p>
+        </div>
+
+        <!-- Chart 2: รายตัวอย่างที่ส่ง -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800">เชื้อดื้อยารายตัวอย่างที่ส่ง</h3>
+            <p class="text-xs text-slate-500 mb-3 mt-1">Specimen Type Distribution • จำแนกตามชนิดสิ่งส่งตรวจ</p>
+            <div id="specimenChartContainer" class="space-y-2.5"></div>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+            คลิกที่รายการเพื่อกรองตามชนิดสิ่งส่งตรวจ
+          </div>
+        </div>
+
+        <!-- Chart 3: รายวอร์ด -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800">เชื้อดื้อยารายวอร์ด</h3>
+            <p class="text-xs text-slate-500 mb-3 mt-1">HAI / CAI by Ward • สัดส่วน % และจำนวนราย</p>
+            <div id="wardChartContainer" class="space-y-2.5"></div>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span>HAI/CAI นับเฉพาะ Verified • Pending = รอทวนสอบ</span>
+            <span>คลิกวอร์ดเพื่อกรอง</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Case Tracker Table -->
+      <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">รายการเคสและติดตามผล</h3>
+            <p class="text-xs text-slate-500">ข้อมูลรายบุคคลปิดบังอัตโนมัติตาม PDPA • กด "ดูเชิงลึก" และกรอกรหัสผ่านเพื่อเปิดดูข้อมูลผู้ป่วย</p>
+          </div>
+          <div class="text-xs text-slate-600">
+            พบ <span id="visibleRowCount" class="font-bold text-slate-900">0</span> เคส
+          </div>
+        </div>
+
+        <div class="px-4 py-3 border-b border-slate-100 bg-slate-50/60 flex flex-wrap items-end gap-3">
+          <div class="flex-1 min-w-[220px]">
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ค้นหา HN / เชื้อ</label>
+            <input id="filterSearch" type="text" oninput="renderAll()" placeholder="พิมพ์ HN หรือชื่อเชื้อ..." class="w-full rounded-lg border-slate-300 border px-2.5 py-1.5 text-xs bg-white focus:border-teal-500 outline-none">
+          </div>
+          <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 font-medium cursor-pointer pb-1.5" title="คุ้มครองข้อมูลส่วนบุคคลตาม PDPA">
+            <input id="pdpaMaskToggle" type="checkbox" checked onchange="renderAll()" class="rounded text-teal-600">
+            <span>ปิดบังเลข HN (PDPA)</span>
+          </label>
+          <button onclick="requestExport()" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4"/></svg>
+            นำออกข้อมูลทั้งหมด (CSV / Excel)
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="case-table text-left">
+            <colgroup>
+              <col style="width:104px"><col style="width:116px"><col style="width:140px"><col style="width:200px">
+              <col><col style="width:112px"><col style="width:96px"><col style="width:140px"><col style="width:108px">
+            </colgroup>
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600">
+                <th>สถานะ</th>
+                <th>วันที่ / HN (PDPA)</th>
+                <th>วอร์ด</th>
+                <th>เชื้อ &amp; ตัวอย่าง</th>
+                <th>กลุ่มดื้อยา &amp; ยาที่ดื้อ</th>
+                <th class="tc">ไฟล์ผล</th>
+                <th class="tc">จำนวนวันนอน (LOS)</th>
+                <th class="tc">การติดตาม</th>
+                <th class="tc">ข้อมูลเชิงลึก</th>
+              </tr>
+            </thead>
+            <tbody id="caseTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: CONNECTION -->
+    <div id="connectionView" class="hidden space-y-5">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">ตั้งค่าการเชื่อมต่อ Google Sheets (Web App URL)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">วางลิงก์ /exec จาก Google Apps Script เพื่อดึงและอัปเดตข้อมูลชีต Raw_MDRO</p>
+          </div>
+          <button onclick="toggleTab('dashboard')" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+            ← กลับหน้าติดตามเคส
+          </button>
+        </div>
+
+        <div class="mt-4 p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+          <label class="block text-xs font-bold text-teal-950 mb-1">ลิงก์ Google Apps Script (/exec):</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="gasUrlInput" type="text" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 rounded-lg border border-teal-300 px-3 py-2 text-xs bg-white outline-none focus:border-teal-600">
+            <button onclick="connectGasUrl()" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold shrink-0">
+              เชื่อมต่อชีตจริง
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- PDPA Passcode Gate Modal -->
+  <div id="passcodeModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl overflow-hidden border border-slate-200">
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+        <h3 class="text-sm font-bold">ยืนยันสิทธิ์เข้าถึงข้อมูลเชิงลึก (PDPA)</h3>
+        <button onclick="closePasscodeModal()" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <p class="text-slate-600 leading-relaxed">
+          ข้อมูลเชิงลึก ไฟล์ผลแล็บ และการนำออกข้อมูลมีรายละเอียดทางคลินิกและประวัติการรักษา กรุณากรอกรหัสผ่านก่อนดำเนินการครับ
+        </p>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">รหัสผ่านเข้าดูข้อมูลเชิงลึก</label>
+          <input id="passcodeInput" type="password" onkeydown="if(event.key==='Enter') verifyPasscode()" placeholder="กรอกรหัสผ่าน..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs outline-none focus:border-teal-600">
+          <p id="passcodeError" class="hidden text-rose-600 font-medium mt-1">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</p>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button onclick="closePasscodeModal()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold">ยกเลิก</button>
+        <button onclick="verifyPasscode()" class="px-4 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">ปลดล็อกข้อมูล</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Patient Deep-Dive Drawer -->
+  <div id="patientDrawer" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-2xl h-full shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="drawerMdroBadge" class="px-2 py-0.5 rounded text-xs font-bold bg-rose-600 text-white">CRE</span>
+            <h3 id="drawerTitle" class="text-base font-bold">ข้อมูลเชิงลึกผู้ป่วย</h3>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">ปลดล็อกตามมาตรฐานคุ้มครองข้อมูลส่วนบุคคล (PDPA)</p>
+        </div>
+        <button onclick="closeDrawer()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-5 text-xs">
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70">
+          <div class="flex items-center justify-between mb-2.5">
+            <h4 class="font-bold text-slate-800 text-sm">ข้อมูลผลตรวจ (Raw_MDRO)</h4>
+            <span id="drawerRecordedBy" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-medium">ผู้บันทึก: -</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div><span class="text-slate-500 block">วันที่เก็บ</span><strong id="dCollectionDate" class="text-slate-900">-</strong></div>
+            <div><span class="text-slate-500 block">วอร์ด</span><strong id="dWard" class="text-slate-900">-</strong></div>
+            <div><span class="text-slate-500 block">ชนิดตัวอย่าง</span><strong id="dSpecimen" class="text-slate-900">-</strong></div>
+            <div class="col-span-2"><span class="text-slate-500 block">เชื้อที่พบ</span><strong id="dOrganism" class="text-slate-900 italic">-</strong></div>
+            <div><span class="text-slate-500 block">แหล่งติดเชื้อ</span><strong id="dOrigin" class="text-slate-900">-</strong></div>
+            <div class="col-span-3"><span class="text-slate-500 block">ยาที่ดื้อ</span><strong id="dDrugs" class="text-rose-700">-</strong></div>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-purple-200 p-4 bg-purple-50/40">
+          <div class="flex items-center justify-between mb-2.5">
+            <h4 class="font-bold text-purple-950 text-sm">ข้อมูลการรักษา (HOSxP) • ชั้นที่ 2</h4>
+            <span class="text-slate-500">กรอกแล้วกด "บันทึกการเปลี่ยนแปลง"</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+            <div class="bg-white p-2.5 rounded-lg border border-purple-100">
+              <label for="editAdmitDate" class="text-slate-500 block mb-1">วันที่ Admit</label>
+              <input id="editAdmitDate" type="date" oninput="autoCalcLos()" class="w-full rounded-md border border-slate-300 px-2 py-1 text-xs">
+            </div>
+            <div class="bg-white p-2.5 rounded-lg border border-purple-100">
+              <label for="editLos" class="text-slate-500 block mb-1">วันนอนสะสม (LOS)</label>
+              <input id="editLos" type="number" min="0" step="1" oninput="this.dataset.manual='1'" class="w-full rounded-md border border-slate-300 px-2 py-1 text-xs" placeholder="วัน">
+              <button type="button" onclick="autoCalcLos(true)" class="mt-1 text-[11px] text-teal-700 underline">คำนวณจากวันที่ Admit → วันเก็บ</button>
+            </div>
+            <div class="bg-white p-2.5 rounded-lg border border-purple-100">
+              <label for="editOrigin" class="text-slate-500 block mb-1">แหล่งติดเชื้อ</label>
+              <select id="editOrigin" class="w-full rounded-md border border-slate-300 px-2 py-1 text-xs bg-white">
+                <option value="ยังไม่จำแนก">ยังไม่จำแนก</option>
+                <option value="HAI">HAI (ในโรงพยาบาล)</option>
+                <option value="CAI">CAI (จากชุมชน)</option>
+              </select>
+            </div>
+            <div class="bg-white p-2.5 rounded-lg border border-purple-100">
+              <span class="text-slate-500 block mb-1">ประวัติซ้ำ (อัตโนมัติ)</span>
+              <strong id="dRepeat" class="text-slate-900 text-sm">-</strong>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+            <div class="bg-white p-3 rounded-lg border border-purple-100">
+              <label for="editSymptoms" class="text-slate-500 block mb-1">อาการนำ / แรกรับ</label>
+              <textarea id="editSymptoms" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white" placeholder="เช่น ไข้ ไอ หอบเหนื่อย 3 วันก่อนมา รพ."></textarea>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-purple-100">
+              <label for="editDx" class="text-slate-500 block mb-1">Dx (การวินิจฉัย)</label>
+              <textarea id="editDx" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white" placeholder="เช่น Pneumonia with respiratory failure"></textarea>
+            </div>
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-purple-100 mb-3">
+            <label for="editClinicalSummary" class="text-slate-500 block mb-1">สรุปอาการ / หัตถการ <span class="text-slate-400">(เช่น ท่อช่วยหายใจ สายสวนปัสสาวะ แผลผ่าตัด/แผลกดทับ)</span></label>
+            <textarea id="editClinicalSummary" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white"></textarea>
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-purple-100">
+            <label for="editIcNote" class="text-slate-500 block mb-1">IC note <span class="text-slate-400">(วันที่แจ้งวอร์ด/IC การประสานแยกโรค ข้อควรระวังเวรถัดไป)</span></label>
+            <textarea id="editIcNote" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white"></textarea>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-bold text-slate-800 text-sm">ไฟล์ผลที่แนบ</h4>
+            <label class="px-2.5 py-1 rounded-lg border border-slate-300 text-[11px] font-semibold cursor-pointer hover:bg-slate-100 transition">
+              แนบ / เปลี่ยนไฟล์
+              <input id="drawerImageFile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/*" class="hidden" onchange="onDrawerImagePicked(this)">
+            </label>
+          </div>
+          <div id="drawerImageBox"></div>
+        </div>
+
+        <div class="rounded-xl border border-teal-200 p-4 bg-teal-50/40 space-y-3">
+          <h4 class="font-bold text-teal-950 text-sm">ทวนสอบและติดตามผล</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">สถานะผู้ป่วย / การแยกโรค</label>
+              <select id="editFollowupStatus" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white font-semibold"></select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">สถานะตรวจทาน</label>
+              <select id="editVerifiedFlag" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white font-semibold">
+                <option value="Pending">Pending (รอตรวจทาน)</option>
+                <option value="Verified">Verified (ยืนยันแล้ว)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <p id="drawerError" class="hidden mr-auto text-xs font-semibold text-rose-600"></p>
+        <button onclick="closeDrawer()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">ปิด</button>
+        <button onclick="saveDrawerChanges()" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm">บันทึกการเปลี่ยนแปลง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Image Viewer -->
+  <div id="imageViewer" class="fixed inset-0 z-[60] hidden bg-black/85 flex flex-col" onclick="if(event.target===this) closeImageViewer()">
+    <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-white text-xs">
+      <div>
+        <div id="imgViewerTitle" class="text-sm font-bold">ไฟล์ผล</div>
+        <div id="imgViewerSub" class="text-slate-300 mt-0.5"></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="imgZoomBtn" onclick="toggleImageZoom()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-semibold">ขยาย 100%</button>
+        <a id="imgOpenTab" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-semibold">เปิดในแท็บใหม่</a>
+        <button type="button" onclick="closeImageViewer()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-semibold">✕ ปิด</button>
+      </div>
+    </div>
+    <div id="imgViewerStage" class="flex-1 overflow-auto flex p-4" onclick="if(event.target===this) closeImageViewer()">
+      <img id="imgViewerImg" alt="ไฟล์ผล" class="m-auto max-w-full max-h-full object-contain rounded-lg shadow-2xl cursor-zoom-in" style="background:#fff" onclick="toggleImageZoom()">
+      <iframe id="imgViewerFrame" title="ไฟล์ผล" class="hidden w-full self-stretch rounded-lg bg-white" style="min-height:70vh"></iframe>
+      <p id="imgViewerError" class="hidden m-auto text-white text-sm text-center">โหลดภาพไม่สำเร็จ<br><span class="text-slate-300 text-xs">ตรวจสอบสิทธิ์แชร์ไฟล์ หรือลิงก์ภาพในชีต</span></p>
+    </div>
+  </div>
+
+  <!-- Quick New Case Modal -->
+  <div id="newCaseModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+        <h3 class="text-sm font-bold">เพิ่มเคสเชื้อดื้อยา</h3>
+        <button onclick="closeNewCaseModal()" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs overflow-y-auto">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">วันที่เก็บสิ่งส่งตรวจ *</label>
+            <input id="newDate" type="date" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">HN *</label>
+            <input id="newHn" type="text" placeholder="เช่น 67-004512" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">วอร์ด *</label>
+            <select id="newWard" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">ชนิดตัวอย่าง *</label>
+            <select id="newSpecimen" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">เชื้อที่พบ *</label>
+            <select id="newOrganism" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">กลุ่มดื้อยา *</label>
+            <select id="newMdro" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">ผู้บันทึก</label>
+          <select id="newRecorder" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></select>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">ยาที่ดื้อ * <span class="font-normal text-slate-500">(เลือกได้หลายรายการ)</span></label>
+          <div id="newDrugsBox" class="max-h-40 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1 rounded-lg border border-slate-300 p-2"></div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">แนบไฟล์ผล <span class="font-normal text-slate-500">(PDF / JPG / PNG • ไม่บังคับ)</span></label>
+          <input id="newImageFile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/*" class="w-full text-xs">
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button onclick="closeNewCaseModal()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold">ยกเลิก</button>
+        <button onclick="submitNewCase()" class="px-4 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">บันทึก (Pending)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // เก็บเฉพาะค่าแฮช SHA-256 ของรหัสผ่าน (ไม่เก็บรหัสจริงในโค้ด)
+    const PASSCODE_SALT = 'MDRO_CDH_salt:';
+    const PASSCODE_HASH = '9c0a087a7900992239c5723d892f1eecae964fa3944f5803e463bf0731bcd36f';
+    async function sha256Hex(t) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    let mdroRecords = [
+      {
+        id: 1,
+        Collection_Date: '2026-12-05',
+        HN: '66-014829',
+        Ward: 'ตึกชาย',
+        Specimen_Type: 'Sputum',
+        Organism: 'Acinetobacter baumannii',
+        MDRO_Group: 'CRAB',
+        Resistant_Drugs: 'Meropenem, Imipenem, Ceftazidime, Cefepime, Ciprofloxacin, Gentamicin',
+        Recorded_By: 'LAB',
+        Verified_Flag: 'Pending',
+        Admit_Date: '2026-11-28',
+        LOS_Days: 8,
+        Origin: 'HAI',
+        Patient_Status: 'Admit - รอประสานตึก',
+        Clinical_Summary: 'Pneumonia with Respiratory Failure, ใส่ท่อช่วยหายใจ',
+        IC_Note: 'รอแล็บยืนยันผลและประสานตึกชายแยกโรค',
+        Repeat_Count: 1
+      },
+      {
+        id: 2,
+        Collection_Date: '2026-12-04',
+        HN: '65-009311',
+        Ward: 'ตึกหญิง',
+        Specimen_Type: 'Hemoculture',
+        Organism: 'Klebsiella pneumoniae',
+        MDRO_Group: 'CRE',
+        Resistant_Drugs: 'Meropenem, Imipenem, Ertapenem, Ceftriaxone, Ceftazidime, Piperacillin/Tazobactam',
+        Recorded_By: 'LAB',
+        Verified_Flag: 'Verified',
+        Admit_Date: '2026-11-26',
+        LOS_Days: 10,
+        Origin: 'HAI',
+        Patient_Status: 'Admit - แยกโรคแล้ว',
+        Clinical_Summary: 'Sepsis, คาสายสวนปัสสาวะ',
+        IC_Note: 'แยกโรคตึกหญิงแล้ว',
+        Repeat_Count: 2
+      },
+      {
+        id: 3,
+        Collection_Date: '2026-11-18',
+        HN: '64-022104',
+        Ward: 'ตึกชาย',
+        Specimen_Type: 'Urine',
+        Organism: 'Escherichia coli',
+        MDRO_Group: 'ESBL',
+        Resistant_Drugs: 'Ceftriaxone, Cefotaxime, Ceftazidime, Ciprofloxacin',
+        Recorded_By: 'LAB',
+        Verified_Flag: 'Verified',
+        Admit_Date: '2026-11-16',
+        LOS_Days: 5,
+        Origin: 'CAI',
+        Patient_Status: 'จำหน่ายแล้ว',
+        Clinical_Summary: 'UTI แรกรับ',
+        IC_Note: 'ติดตามต่อเนื่องเรียบร้อย',
+        Repeat_Count: 1
+      }
+    ];
+
+    let pendingCaseIdForUnlock = null;
+    let selectedCaseId = null;
+    let countdown = 30;
+    let gasEndpoint = '';
+
+    // ===== ลิงก์ Google Apps Script (/exec) =====
+    // ใส่ลิงก์ตรงนี้ครั้งเดียว ทุกคนที่เปิดหน้านี้จะเชื่อมชีตอัตโนมัติ
+    // เว้นว่าง ('') = เริ่มในโหมดจำลอง แล้ววางลิงก์เองที่ปุ่ม "ตั้งค่าเชื่อมชีต" ได้
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzFifN7HDIyb6BhorsHJGxIc3oDWZNJLI047XOUhfZk1PofZ1EeUaR9FTP4G_KoXeVGMg/exec';
+    let urgencyFilter = 'ALL';
+    let pendingAction = null;
+
+    // ===== รายการอ้างอิงจากชีต (MDRO_Surveillance_DB) =====
+    // ถ้า Apps Script ส่ง data.lists กลับมา รายการเหล่านี้จะถูกแทนที่อัตโนมัติ
+    let WARD_LIST = ['ตึกหญิง', 'ตึกชาย', 'ER อุบัติเหตุและฉุกเฉิน', 'NCD คลินิกดอกลำดวน', 'OPD จุดซักประวัติ', 'LR ห้องคลอด', 'OR ห้องผ่าตัด', 'ARI คลินิกไข้หวัด', 'LAB'];
+    let STATUS_LIST = ['Admit - รอประสานตึก', 'Admit - แยกโรคแล้ว', 'จำหน่ายแล้ว'];
+    const OTHER_VAL = '__OTHER__';
+    // เพิ่มตัวเลือก "อื่น ๆ (ระบุเอง)" ให้ select ใด ๆ + ช่องพิมพ์ id+'Other'
+    function ensureOther(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (![...el.options].some(o => o.value === OTHER_VAL)) {
+        const o = document.createElement('option');
+        o.value = OTHER_VAL; o.textContent = '➕ อื่น ๆ (ระบุเอง)';
+        el.appendChild(o);
+      }
+      let inp = document.getElementById(id + 'Other');
+      if (!inp) {
+        inp = document.createElement('input');
+        inp.type = 'text'; inp.id = id + 'Other'; inp.maxLength = 100;
+        inp.placeholder = 'พิมพ์ค่าที่ต้องการ';
+        inp.className = 'hidden mt-1.5 w-full rounded-lg border border-teal-400 px-2.5 py-1.5 bg-white text-xs';
+        el.insertAdjacentElement('afterend', inp);
+        el.addEventListener('change', () => {
+          const on = el.value === OTHER_VAL;
+          inp.classList.toggle('hidden', !on);
+          if (on) inp.focus();
+        });
+      }
+    }
+    function selVal(id) {
+      const el = document.getElementById(id);
+      if (!el) return '';
+      if (el.value === OTHER_VAL) return (document.getElementById(id + 'Other').value || '').trim().replace(/\s+/g, ' ');
+      return el.value;
+    }
+    function setSelVal(id, v) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      v = String(v || '');
+      if (v && ![...el.options].some(o => o.value === v)) {
+        const o = document.createElement('option');
+        o.value = v; o.textContent = v;
+        const other = [...el.options].find(x => x.value === OTHER_VAL);
+        el.insertBefore(o, other || null);
+      }
+      el.value = v;
+      const inp = document.getElementById(id + 'Other');
+      if (inp) { inp.value = ''; inp.classList.add('hidden'); }
+    }
+    // บันทึกตัวเลือกใหม่ลง Master_Lists (ถ้าเป็นค่าใหม่) เพื่อให้ครั้งหน้าเลือกได้
+    function rememberOption(listName, arr, value) {
+      if (!value || arr.includes(value)) return;
+      arr.push(value);
+      if (gasEndpoint) {
+        fetch(gasEndpoint, { method: 'POST', body: JSON.stringify({ action: 'addListItem', list: listName, value }) })
+          .then(r => r.json().catch(() => ({})))
+          .then(d => { if (d && d.status === 'error') console.warn('addListItem:', d.message); })
+          .catch(err => console.warn('addListItem error:', err));
+      }
+    }
+    let SPECIMEN_LIST = ['Ascitic Fluid', 'Body Fluid', 'CSF', 'Hemoculture', 'Pleural', 'Pus', 'Rectal Swab', 'Sputum', 'Synovial Fluid', 'Urine', 'Vagina'];
+    let ORGANISM_LIST = ['Acinetobacter baumannii', 'Acinetobacter baumannii complex', 'Burkholderia pseudomallei', 'Escherichia coli', 'Klebsiella pneumoniae', 'Pseudomonas aeruginosa', 'Staphylococcus aureus', 'Enterococcus faecium'];
+    let MDRO_LIST = ['ESBL', 'CRAB', 'CRE', 'CRPA', 'VRE', 'MRSA'];
+    let DRUG_LIST = ['Amikacin', 'Amoxicillin/Clavulanic Acid', 'Ampicillin', 'Ampicillin/Sulbactam', 'Cefepime', 'Cefotaxime', 'Ceftazidime', 'Ceftriaxone', 'Cefuroxime-parenteral', 'Ciprofloxacin', 'Clindamycin', 'Ertapenem', 'Erythromycin', 'Fosfomycin', 'Gentamicin', 'Gentamicin 120', 'Imipenem', 'Levofloxacin', 'Meropenem', 'Nitrofurantoin', 'Oxacillin', 'Penicillin', 'Piperacillin/Tazobactam', 'Sitafloxacin', 'Tetracycline', 'Trimethoprim/Sulfamethoxazole'];
+
+    // ระดับความเร่งด่วนตามชนิดเชื้อดื้อยา (ปรับกลุ่มได้ที่นี่)
+    const URGENCY = {
+      URGENT: { label: 'เร่งด่วน', groups: ['CRE', 'CRAB', 'VRE'] },
+      HIGH:   { label: 'ด่วน',     groups: ['CRPA', 'MRSA'] },
+      NORMAL: { label: 'ปกติ',     groups: ['ESBL'] }
+    };
+    const MDRO_COLORS = { 'CRE': '#e11d48', 'CRAB': '#ea580c', 'VRE': '#c026d3', 'CRPA': '#0d9488', 'MRSA': '#ca8a04', 'ESBL': '#0ea5e9' };
+
+    const escAttr = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    function fillSelect(id, arr, firstHtml) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const cur = el.value;
+      el.innerHTML = (firstHtml || '') + arr.map(x => `<option value="${escAttr(x)}">${escAttr(x)}</option>`).join('');
+      if ([...el.options].some(o => o.value === cur)) el.value = cur;
+    }
+    function populateLists() {
+      fillSelect('filterWard', WARD_LIST, '<option value="ALL">ทุกวอร์ด</option>');
+      fillSelect('filterMdro', MDRO_LIST, '<option value="ALL">ทุกกลุ่ม</option>');
+      const PH = '<option value="">— เลือก —</option>';
+      fillSelect('newWard', WARD_LIST.filter(w => w !== 'LAB'), PH);
+      fillSelect('newSpecimen', SPECIMEN_LIST, PH);
+      fillSelect('newOrganism', ORGANISM_LIST, PH);
+      fillSelect('newMdro', MDRO_LIST, PH);
+      fillSelect('newRecorder', WARD_LIST, PH);
+      fillSelect('editFollowupStatus', STATUS_LIST);
+      ['editFollowupStatus', 'newWard', 'newSpecimen', 'newOrganism'].forEach(ensureOther);
+      document.getElementById('newDrugsBox').innerHTML = DRUG_LIST.map(d =>
+        `<label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="newDrug" value="${escAttr(d)}" class="rounded text-teal-600"><span>${escAttr(d)}</span></label>`
+      ).join('');
+    }
+    function applyLists(l) {
+      if (!l) return;
+      if (Array.isArray(l.Ward_List) && l.Ward_List.length) WARD_LIST = l.Ward_List;
+      if (Array.isArray(l.Specimen_List) && l.Specimen_List.length) SPECIMEN_LIST = l.Specimen_List;
+      if (Array.isArray(l.Organism_List) && l.Organism_List.length) ORGANISM_LIST = l.Organism_List;
+      if (Array.isArray(l.MDRO_List) && l.MDRO_List.length) MDRO_LIST = l.MDRO_List;
+      if (Array.isArray(l.Drug_List) && l.Drug_List.length) DRUG_LIST = l.Drug_List;
+      if (Array.isArray(l.Status_List) && l.Status_List.length) STATUS_LIST = l.Status_List;
+      populateLists();
+    }
+
+    // ===== โหมดมืด / สว่าง =====
+    function applyThemeUi() {
+      const dark = document.documentElement.classList.contains('dark');
+      [['themeLightBtn', !dark], ['themeDarkBtn', dark]].forEach(([id, on]) => {
+        const el = document.getElementById(id);
+        ['bg-teal-600', 'text-white', 'shadow-sm'].forEach(c => el.classList.toggle(c, on));
+        ['text-slate-300', 'hover:text-white'].forEach(c => el.classList.toggle(c, !on));
+        el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    function setTheme(t) {
+      document.documentElement.classList.toggle('dark', t === 'dark');
+      try { localStorage.setItem('mdro_theme', t); } catch (e) {}
+      applyThemeUi();
+    }
+
+    // ===== แท็บวันที่ =====
+    let hiddenSeries = new Set();
+    let yearTouched = false; // false = ระบบเลือกปีให้เอง (ปีปัจจุบัน หรือปีล่าสุดที่มีข้อมูล)
+    function todayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function toggleSeries(k) {
+      if (hiddenSeries.has(k)) hiddenSeries.delete(k); else hiddenSeries.add(k);
+      renderAll();
+    }
+    function urgencyOf(group) {
+      for (const k in URGENCY) if (URGENCY[k].groups.includes(group)) return k;
+      return 'NORMAL';
+    }
+    function setUrgencyFilter(level) {
+      urgencyFilter = urgencyFilter === level ? 'ALL' : level;
+      renderAll();
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('todayFull').textContent = now.toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      document.getElementById('lastSyncTime').textContent =
+        now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' น.';
+    }
+    updateClock();
+
+    setInterval(() => {
+      const toggle = document.getElementById('autoRefreshToggle');
+      if (!toggle || !toggle.checked) return;
+      countdown--;
+      if (countdown <= 0) {
+        countdown = 30;
+        manualSync(true);
+      }
+      document.getElementById('countdownText').textContent = countdown;
+    }, 1000);
+
+    // แปลงวันที่จากชีตทุกรูปแบบ (2026-12-05, 05/12/2026, 5/12/2569, Date, เลขซีเรียลของ Excel) ให้เป็น yyyy-MM-dd
+    function normalizeDate(v) {
+      if (v === null || v === undefined || v === '') return '';
+      const pad = n => String(n).padStart(2, '0');
+      if (v instanceof Date) return isNaN(v) ? '' : `${v.getFullYear()}-${pad(v.getMonth() + 1)}-${pad(v.getDate())}`;
+      if (typeof v === 'number' && v > 20000 && v < 80000) {
+        const d = new Date(Date.UTC(1899, 11, 30) + v * 86400000);
+        return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+      }
+      const t = String(v).trim();
+      let y, mo, d, m = t.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+      if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+      else if ((m = t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/))) { d = +m[1]; mo = +m[2]; y = +m[3]; }
+      else return t;
+      if (mo > 12 && d <= 12) { const x = mo; mo = d; d = x; }
+      if (y > 2400) y -= 543; // ปี พ.ศ. -> ค.ศ.
+      if (mo < 1 || mo > 12 || d < 1 || d > 31) return t;
+      return `${y}-${pad(mo)}-${pad(d)}`;
+    }
+    // ทำชื่อกลุ่มดื้อยาให้ตรงรายการ (ตัดช่องว่าง ไม่สนตัวพิมพ์ MDR-AB -> CRAB) ถ้าว่างให้เป็น "ไม่ระบุ" ไม่เดาเป็น ESBL
+    function normGroup(g) {
+      const t = String(g === null || g === undefined ? '' : g).trim();
+      if (!t) return 'ไม่ระบุ';
+      if (/^mdr[-\s]?ab$/i.test(t)) return 'CRAB';
+      return MDRO_LIST.find(x => x.toLowerCase() === t.toLowerCase()) || t;
+    }
+
+    function manualSync() {
+      const icon = document.getElementById('syncIcon');
+      icon.classList.add('animate-spin');
+      setTimeout(() => icon.classList.remove('animate-spin'), 600);
+      updateClock();
+      countdown = 30;
+      document.getElementById('countdownText').textContent = countdown;
+
+      if (gasEndpoint) {
+        fetch(gasEndpoint)
+          .then(res => res.json())
+          .then(data => {
+            if (data && data.lists) applyLists(data.lists);
+            if (data && Array.isArray(data.records)) {
+              const hnCounts = {};
+              data.records.forEach(r => {
+                if (r.HN) hnCounts[r.HN] = (hnCounts[r.HN] || 0) + 1;
+              });
+              data.records.forEach(r => { const st = String(r.Patient_Status || '').trim(); if (st && !STATUS_LIST.includes(st)) STATUS_LIST.push(st); });
+              fillSelect('editFollowupStatus', STATUS_LIST); ensureOther('editFollowupStatus');
+              mdroRecords = data.records.map((r, idx) => ({
+                id: r.rowNumber || (idx + 1),
+                Collection_Date: normalizeDate(r.Collection_Date),
+                HN: r.HN || '',
+                Ward: r.Ward || 'ไม่ระบุ',
+                Specimen_Type: r.Specimen_Type || 'ไม่ระบุ',
+                Organism: r.Organism || '-',
+                MDRO_Group: normGroup(r.MDRO_Group),
+                Resistant_Drugs: r.Resistant_Drugs || '-',
+                Result_Image: r.Lab_Image || r.Result_Image || r.Result_Image_URL || r.Image || '',
+                Recorded_By: r.Recorded_By || 'LAB',
+                Verified_Flag: r.Verified_Flag || 'Pending',
+                Admit_Date: normalizeDate(r.Admit_Date),
+                LOS_Days: (r.LOS_Days === 0 || r.LOS_Days) ? r.LOS_Days : '',
+                Origin: (r.Origin === 'HAI' || r.Origin === 'CAI') ? r.Origin : 'ยังไม่จำแนก',
+                Patient_Status: String(r.Patient_Status || '').trim() || 'Admit - รอประสานตึก',
+                Record_ID: r.Record_ID || '',
+                Clinical_Summary: r.Clinical_Summary || '',
+                Presenting_Symptoms: r.Presenting_Symptoms || '',
+                Diagnosis: r.Diagnosis || '',
+                IC_Note: r.IC_Note || '',
+                Repeat_Count: hnCounts[r.HN] || 1
+              }));
+              renderAll();
+            }
+          })
+          .catch(err => console.warn('GAS Sync error:', err));
+      } else {
+        renderAll();
+      }
+    }
+
+    // ตั้งค่าการเชื่อมต่อ (ใช้ร่วมกันทั้งตอนเปิดหน้าและตอนวางลิงก์เอง)
+    function setGasEndpoint(url) {
+      gasEndpoint = url;
+      const badge = document.getElementById('connectionBadge');
+      badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+      badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span> เชื่อมต่อชีตแล้ว';
+      document.getElementById('gasUrlInput').value = url;
+      manualSync();
+    }
+
+    function connectGasUrl() {
+      const val = document.getElementById('gasUrlInput').value.trim();
+      if (!val.startsWith('http')) {
+        alert('กรุณาวางลิงก์ Web App URL ที่ขึ้นต้นด้วย https://script.google.com/...');
+        return;
+      }
+      setGasEndpoint(val);
+      toggleTab('dashboard');
+    }
+
+    function toggleTab(tab) {
+      document.getElementById('dashboardView').classList.toggle('hidden', tab !== 'dashboard');
+      document.getElementById('connectionView').classList.toggle('hidden', tab !== 'connection');
+    }
+
+    // PDPA helper: mask HN by default unless toggled off
+    function formatHn(hn) {
+      if (!hn) return '-';
+      const str = String(hn);
+      if (!document.getElementById('pdpaMaskToggle').checked) return str;
+      if (str.length <= 3) return '***';
+      return str.slice(0, 3) + 'X'.repeat(Math.max(2, str.length - 3));
+    }
+
+    function dateStr(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function onRangePreset() {
+      const v = document.getElementById('filterRange').value;
+      const from = document.getElementById('filterFrom'), to = document.getElementById('filterTo');
+      if (v === 'ALL') { from.value = ''; to.value = ''; }
+      else if (v !== 'CUSTOM') {
+        const end = new Date(), start = new Date();
+        start.setDate(start.getDate() - parseInt(v, 10));
+        from.value = dateStr(start); to.value = dateStr(end);
+      }
+      renderAll();
+    }
+    function onCustomDate() {
+      document.getElementById('filterRange').value = 'CUSTOM';
+      renderAll();
+    }
+
+    function getFilteredRecords() {
+      const v = document.getElementById('filterVerified').value;
+      const w = document.getElementById('filterWard').value;
+      const m = document.getElementById('filterMdro').value;
+      const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+      const ps = document.getElementById('filterPatient').value;
+      const dFrom = document.getElementById('filterFrom').value;
+      const dTo = document.getElementById('filterTo').value;
+
+      const hasFilter = v !== 'ALL' || w !== 'ALL' || m !== 'ALL' || ps !== 'ALL' || dFrom !== '' || dTo !== '' || q !== '' || urgencyFilter !== 'ALL';
+      const af = document.getElementById('activeFilterCount');
+      af.classList.toggle('hidden', !hasFilter);
+      if (hasFilter) {
+        const parts = [];
+        if (v !== 'ALL') parts.push(v);
+        if (ps !== 'ALL') parts.push({ ACTIVE: 'ยังนอน รพ.', WAIT: 'รอประสานตึก', ISO: 'แยกโรคแล้ว', DC: 'จำหน่ายแล้ว' }[ps]);
+        if (w !== 'ALL') parts.push(w);
+        if (m !== 'ALL') parts.push(m);
+        if (urgencyFilter !== 'ALL') parts.push({ URGENT: 'เร่งด่วน', HIGH: 'ด่วน', NORMAL: 'ปกติ' }[urgencyFilter]);
+        if (dFrom || dTo) parts.push(`${dFrom || '…'} ถึง ${dTo || '…'}`);
+        if (q) parts.push(`ค้นหา "${q}"`);
+        af.textContent = 'กำลังกรอง: ' + parts.join(' • ');
+      }
+
+      return mdroRecords.filter(r => {
+        if (v !== 'ALL' && r.Verified_Flag !== v) return false;
+        if (dFrom || dTo) {
+          const cd = String(r.Collection_Date || '').slice(0, 10);
+          if (!cd) return false;
+          if (dFrom && cd < dFrom) return false;
+          if (dTo && cd > dTo) return false;
+        }
+        if (ps !== 'ALL') {
+          const st = String(r.Patient_Status || '');
+          if (ps === 'ACTIVE' && !st.startsWith('Admit')) return false;
+          if (ps === 'WAIT' && !st.includes('รอประสาน')) return false;
+          if (ps === 'ISO' && !st.includes('แยกโรคแล้ว')) return false;
+          if (ps === 'DC' && !st.includes('จำหน่าย')) return false;
+        }
+        if (w !== 'ALL' && r.Ward !== w) return false;
+        if (m !== 'ALL' && r.MDRO_Group !== m) return false;
+        if (urgencyFilter !== 'ALL' && urgencyOf(r.MDRO_Group) !== urgencyFilter) return false;
+        if (q) {
+          const hay = `${r.HN} ${r.Organism} ${r.Ward} ${r.MDRO_Group} ${r.Specimen_Type}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function resetFilters() {
+      document.getElementById('filterVerified').value = 'ALL';
+      document.getElementById('filterWard').value = 'ALL';
+      document.getElementById('filterMdro').value = 'ALL';
+      document.getElementById('filterPatient').value = 'ALL';
+      document.getElementById('filterRange').value = 'ALL';
+      document.getElementById('filterFrom').value = '';
+      document.getElementById('filterTo').value = '';
+      document.getElementById('filterSearch').value = '';
+      urgencyFilter = 'ALL';
+      renderAll();
+    }
+
+    function setQuickFilter(verified, mdro) {
+      document.getElementById('filterVerified').value = verified;
+      document.getElementById('filterMdro').value = mdro;
+      urgencyFilter = 'ALL';
+      renderAll();
+    }
+
+    function filterByWard(ward) {
+      const cur = document.getElementById('filterWard').value;
+      document.getElementById('filterWard').value = cur === ward ? 'ALL' : ward;
+      renderAll();
+    }
+
+    function filterBySpecimen(spec) {
+      const searchEl = document.getElementById('filterSearch');
+      searchEl.value = searchEl.value.toLowerCase() === spec.toLowerCase() ? '' : spec;
+      renderAll();
+    }
+
+    function mdroBadgeHtml(group) {
+      const styles = {
+        'CRE': 'bg-rose-100 text-rose-800 border-rose-200',
+        'CRAB': 'bg-orange-100 text-orange-800 border-orange-200',
+        'VRE': 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200',
+        'CRPA': 'bg-teal-100 text-teal-800 border-teal-200',
+        'MRSA': 'bg-amber-100 text-amber-800 border-amber-200',
+        'ESBL': 'bg-sky-100 text-sky-800 border-sky-200'
+      };
+      return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${styles[group] || 'bg-slate-100 text-slate-800'}">${group}</span>`;
+    }
+
+    function renderCharts(list) {
+      // 1. แนวโน้มรายเดือนทั้งปี (ม.ค.–ธ.ค.) กราฟแท่งซ้อนตามกลุ่มดื้อยา + ยอดรวมเหนือแท่ง
+      const monthNames = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      const ymOf = r => { const d = normalizeDate(r.Collection_Date); return /^\d{4}-\d{2}/.test(d) ? d.slice(0, 7) : ''; };
+      const nowD = new Date();
+      const curY = nowD.getFullYear();
+      const yearEl = document.getElementById('trendYear');
+      const dataYears = [...new Set(mdroRecords.map(ymOf).filter(Boolean).map(ym => parseInt(ym.slice(0, 4), 10)))];
+      const years = [...new Set([curY, ...dataYears])].sort((a, b) => b - a);
+      const prevSel = yearEl.value;
+      if (yearEl.dataset.sig !== years.join(',')) {
+        yearEl.innerHTML = years.map(y => `<option value="${y}">พ.ศ. ${y + 543}</option>`).join('');
+        yearEl.dataset.sig = years.join(',');
+        yearEl.value = yearTouched && years.map(String).includes(prevSel) ? prevSel : String(curY);
+      }
+      if (!yearTouched) {
+        // ปีนี้ยังไม่มีข้อมูลแต่ชีตมีข้อมูลปีก่อน ๆ ให้โชว์ปีล่าสุดที่มีข้อมูล
+        yearEl.value = (!dataYears.includes(curY) && dataYears.length) ? String(Math.max(...dataYears)) : String(curY);
+      }
+      const Y = parseInt(yearEl.value, 10) || curY;
+      const nMonths = 12;
+
+      const gOf = r => r.MDRO_Group || 'ไม่ระบุ';
+      const extras = [...new Set(list.map(gOf).filter(g => !MDRO_LIST.includes(g)))];
+      const groupsList = [...MDRO_LIST, ...extras];
+      const colorOf = g => MDRO_COLORS[g] || (g === 'ไม่ระบุ' ? '#10b981' : '#7c3aed');
+      const buckets = monthNames.map((n, i) => {
+        const counts = {};
+        groupsList.forEach(g => counts[g] = 0);
+        return { ym: `${Y}-${String(i + 1).padStart(2, '0')}`, label: n, counts, total: 0 };
+      });
+      let inRange = 0, outRange = 0, noDate = 0;
+      list.forEach(r => {
+        const ym = ymOf(r);
+        if (!ym) { noDate++; return; }
+        const target = buckets.find(b => b.ym === ym);
+        if (!target) { outRange++; return; }
+        inRange++;
+        target.counts[gOf(r)]++;
+      });
+      const shownGroups = groupsList.filter(g => !hiddenSeries.has(g));
+      buckets.forEach(b => { b.total = shownGroups.reduce((a, g) => a + b.counts[g], 0); });
+      const groupSum = {};
+      groupsList.forEach(g => { groupSum[g] = buckets.reduce((a, b) => a + b.counts[g], 0); });
+
+      const hostEl = document.getElementById('monthlyChartContainer');
+      const W = Math.max(320, hostEl.clientWidth || 760), H = 260, pL = 28, pR = 8, pT = 26, pB = 30;
+      const maxV = Math.max(0, ...buckets.map(b => b.total));
+      const step = Math.max(1, Math.ceil(Math.max(4, maxV) / 4));
+      const yMax = step * 4;
+      const slot = (W - pL - pR) / 12;
+      const barW = Math.max(8, Math.min(30, slot * 0.62));
+      const xC = i => pL + slot * (i + 0.5);
+      const yAt = v => pT + (H - pT - pB) * (1 - v / yMax);
+      const yBase = yAt(0);
+      const curIdx = Y === curY ? nowD.getMonth() : -1;
+
+      let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" class="block" role="img" aria-label="กราฟแท่งแนวโน้มเชื้อดื้อยารายเดือน ปี พ.ศ. ${Y + 543}"><defs>` +
+        groupsList.map((g, k) => `<linearGradient id="bg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${colorOf(g)}"/><stop offset="1" stop-color="${colorOf(g)}" stop-opacity="0.72"/></linearGradient>`).join('') + '</defs>';
+      for (let t = 0; t <= 4; t++) {
+        const y = yAt(t * step);
+        svg += `<line class="cg" x1="${pL}" x2="${W - pR}" y1="${y}" y2="${y}" stroke-width="1"${t === 0 ? '' : ' stroke-dasharray="3 5"'}/>`;
+        svg += `<text class="ct" x="${pL - 7}" y="${y + 4}" text-anchor="end" font-size="11" opacity="0.85">${t * step}</text>`;
+      }
+      const topRound = (x, y, w, h, r) => {
+        r = Math.min(r, h / 2, w / 2);
+        return `M${x.toFixed(1)},${(y + h).toFixed(1)} L${x.toFixed(1)},${(y + r).toFixed(1)} Q${x.toFixed(1)},${y.toFixed(1)} ${(x + r).toFixed(1)},${y.toFixed(1)} L${(x + w - r).toFixed(1)},${y.toFixed(1)} Q${(x + w).toFixed(1)},${y.toFixed(1)} ${(x + w).toFixed(1)},${(y + r).toFixed(1)} L${(x + w).toFixed(1)},${(y + h).toFixed(1)} Z`;
+      };
+      svg += `<rect id="trendHover" class="chv" x="0" y="${pT - 8}" width="${slot.toFixed(1)}" height="${(yBase - pT + 8).toFixed(1)}" rx="8" opacity="0" pointer-events="none"/>`;
+      buckets.forEach((b, i) => {
+        const x = xC(i) - barW / 2;
+        // รางพื้นหลังจาง ๆ ให้เห็นครบ 12 เดือนแม้ไม่มีข้อมูล
+        svg += `<rect class="ctr" x="${x.toFixed(1)}" y="${yAt(yMax).toFixed(1)}" width="${barW.toFixed(1)}" height="${(yBase - yAt(yMax)).toFixed(1)}" rx="${(barW / 2).toFixed(1)}" opacity="0.28"/>`;
+        let acc = 0;
+        const segs = shownGroups.filter(g => b.counts[g] > 0);
+        segs.forEach((g, k) => {
+          const v = b.counts[g];
+          const y1 = yAt(acc + v), h = yAt(acc) - y1;
+          const k2 = groupsList.indexOf(g);
+          if (k === segs.length - 1) svg += `<path class="cs" stroke-width="1.5" d="${topRound(x, y1, barW, h, 7)}" fill="url(#bg${k2})"/>`;
+          else svg += `<rect class="cs" stroke-width="1.5" x="${x.toFixed(1)}" y="${y1.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" fill="url(#bg${k2})"/>`;
+          acc += v;
+        });
+        if (b.total > 0) svg += `<text class="ct" x="${xC(i).toFixed(1)}" y="${(yAt(b.total) - 6).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700">${b.total}</text>`;
+        const isCur = i === curIdx;
+        svg += `<text class="ct" x="${xC(i).toFixed(1)}" y="${H - 9}" text-anchor="middle" font-size="${slot < 30 ? 10 : 11}"${isCur ? ' font-weight="700"' : ''}>${b.label}</text>`;
+        if (isCur) svg += `<circle cx="${xC(i).toFixed(1)}" cy="${H - 1.5}" r="1.8" fill="#e11d48"/>`;
+        svg += `<rect data-i="${i}" x="${(pL + slot * i).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${H}" fill="transparent" style="cursor:crosshair"/>`;
+      });
+      if (!inRange) svg += `<text class="ct" x="${W / 2}" y="${(pT + yBase) / 2}" text-anchor="middle" font-size="13">ไม่มีเคสในปี พ.ศ. ${Y + 543}</text>`;
+      svg += '</svg><div id="trendTip" class="hidden absolute z-10 pointer-events-none rounded-lg border border-slate-200 bg-white shadow-lg px-3 py-2 text-[11px] text-slate-700" style="top:0;min-width:120px"></div>';
+      hostEl.innerHTML = svg;
+
+      const tip = document.getElementById('trendTip'), hov = document.getElementById('trendHover');
+      const showTip = i => {
+        const rows = shownGroups.filter(g => buckets[i].counts[g] > 0).map(g => ({ k: g, c: colorOf(g), v: buckets[i].counts[g] })).sort((a, b) => b.v - a.v);
+        tip.innerHTML = `<div class="font-bold text-slate-900 mb-1">${buckets[i].label} ${Y + 543}</div>` +
+          (rows.length ? rows.map(r => `<div class="flex items-center gap-2 py-0.5"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background:${r.c}"></span><span class="flex-1">${r.k}</span><strong class="text-slate-900">${r.v}</strong></div>`).join('') : '<div class="text-slate-500">ไม่มีเคส</div>') +
+          `<div class="flex items-center gap-2 pt-1 mt-1 border-t border-slate-200"><span class="flex-1 font-bold">รวม</span><strong class="text-slate-900">${buckets[i].total}</strong></div>`;
+        tip.classList.remove('hidden');
+        const x = xC(i), tw = tip.offsetWidth;
+        tip.style.left = Math.max(0, Math.min(W - tw, x + 14 + tw > W ? x - tw - 14 : x + 14)) + 'px';
+        hov.setAttribute('x', (pL + slot * i).toFixed(1)); hov.setAttribute('opacity', '1');
+      };
+      const hideTip = () => { tip.classList.add('hidden'); hov.setAttribute('opacity', '0'); };
+      hostEl.querySelectorAll('rect[data-i]').forEach(r => {
+        const i = parseInt(r.getAttribute('data-i'), 10);
+        r.addEventListener('mouseenter', () => showTip(i));
+        r.addEventListener('touchstart', () => showTip(i), { passive: true });
+      });
+      hostEl.addEventListener('mouseleave', hideTip);
+
+      // สรุปทั้งปี
+      const yearTotal = buckets.reduce((a, b) => a + b.total, 0);
+      const monthsElapsed = Y < curY ? 12 : (Y === curY ? nowD.getMonth() + 1 : 12);
+      const peak = buckets.reduce((best, b, i) => (b.total > best.v ? { v: b.total, i } : best), { v: 0, i: -1 });
+      const pill = t => `<span class="px-2.5 py-1 rounded-full border border-slate-200 text-[11px] text-slate-600">${t}</span>`;
+      document.getElementById('monthlySummary').innerHTML =
+        pill(`รวมทั้งปี <strong class="text-slate-900">${yearTotal}</strong> เคส`) +
+        pill(`เฉลี่ย <strong class="text-slate-900">${(yearTotal / monthsElapsed).toFixed(1)}</strong> เคส/เดือน`) +
+        pill(peak.i >= 0 ? `สูงสุด <strong class="text-slate-900">${buckets[peak.i].label}</strong> (${peak.v} เคส)` : 'ยังไม่มีเคสในปีนี้');
+
+      // ปุ่มเลือกกลุ่ม (กดเพื่อซ่อน/แสดง)
+      document.getElementById('monthlyLegend').innerHTML = groupsList.map(g => {
+        const off = hiddenSeries.has(g);
+        return `<button type="button" onclick="toggleSeries('${g}')" title="คลิกเพื่อซ่อน/แสดง" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-200 transition hover:shadow-sm ${off ? 'opacity-40' : ''}" style="${!off && groupSum[g] === 0 ? 'opacity:.6' : ''}">
+            <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${colorOf(g)}"></span>
+            <span class="font-medium ${off ? 'line-through' : ''}">${g}</span> <strong class="text-slate-800">${groupSum[g]}</strong>
+          </button>`;
+      }).join('');
+
+      const noteParts = [`ในกราฟ ${inRange} เคส (ปี พ.ศ. ${Y + 543}) จากทั้งหมด ${mdroRecords.length} เคสในชีต`];
+      if (list.length !== mdroRecords.length) noteParts.push(`ผ่านตัวกรอง ${list.length} เคส`);
+      if (outRange) noteParts.push(`${outRange} เคสอยู่ในปีอื่น`);
+      if (noDate) noteParts.push(`${noDate} เคสไม่มีวันที่เก็บ`);
+      document.getElementById('monthlyNote').textContent = noteParts.join(' • ');
+
+      // 2. Specimen Chart
+      const specCounts = {};
+      list.forEach(r => {
+        const s = r.Specimen_Type || 'ไม่ระบุ';
+        specCounts[s] = (specCounts[s] || 0) + 1;
+      });
+      const specEntries = Object.entries(specCounts).sort((a, b) => b[1] - a[1]);
+      const maxSpec = Math.max(1, ...specEntries.map(e => e[1]));
+      // สีประจำชนิดสิ่งส่งตรวจ (ผูกกับชื่อ จึงไม่เปลี่ยนสีเมื่อลำดับเปลี่ยน)
+      const SPEC_COLORS = ['#0ea5e9', '#e11d48', '#f59e0b', '#8b5cf6', '#0d9488', '#ea580c', '#ec4899', '#84cc16', '#06b6d4', '#6366f1', '#a16207'];
+      const specColor = name => {
+        const i = SPECIMEN_LIST.indexOf(name);
+        return i >= 0 ? SPEC_COLORS[i % SPEC_COLORS.length] : '#64748b';
+      };
+      // กราฟแท่งแนวนอน: แต่ละชนิดสิ่งส่งตรวจมีสีของตัวเอง เรียงจากมากไปน้อย
+      const specHost = document.getElementById('specimenChartContainer');
+      if (!specEntries.length) {
+        specHost.innerHTML = '<p class="text-xs text-slate-400 py-6 text-center">ไม่มีข้อมูลสิ่งส่งตรวจ</p>';
+      } else {
+        const nS = specEntries.length, specTotal = specEntries.reduce((n, e) => n + e[1], 0);
+        const specSel = document.getElementById('filterSearch').value.trim().toLowerCase();
+        const Wc = Math.max(300, specHost.clientWidth || 420);
+        const rowH = 30, barH = 14, topPad = 2;
+        const Hc = nS * rowH + topPad * 2;
+        const labelW = Math.round(Math.min(132, Math.max(96, Wc * 0.32)));
+        const valW = 70;
+        const x0 = labelW + 8, x1 = Wc - valW;
+        const maxChars = Math.max(8, Math.floor(labelW / 7));
+        let sv = `<svg width="${Wc}" height="${Hc}" viewBox="0 0 ${Wc} ${Hc}" class="block" role="img" aria-label="กราฟแท่งแนวนอนเชื้อดื้อยารายชนิดสิ่งส่งตรวจ">`;
+        specEntries.forEach(([spec, count], i) => {
+          const col = specColor(spec);
+          const yRow = topPad + i * rowH;
+          const yBar = yRow + (rowH - barH) / 2;
+          const yTxt = yRow + rowH / 2 + 4;
+          const bwid = count > 0 ? Math.max(barH, (x1 - x0) * count / maxSpec) : 0;
+          const dim = specSel && specSel !== spec.toLowerCase() ? 0.3 : 1;
+          const pct = (count / specTotal * 100).toFixed(count / specTotal >= 0.1 ? 0 : 1);
+          const tipTxt = `${escAttr(spec)}: ${count} ราย (${(count / specTotal * 100).toFixed(1)}%)`;
+          const onclick = `onclick="filterBySpecimen('${spec.replace(/'/g, "\\'")}')" style="cursor:pointer"`;
+          const lbl = escAttr(spec.length > maxChars ? spec.slice(0, maxChars - 1) + '…' : spec);
+          sv += `<text class="ct" x="0" y="${yTxt}" font-size="12" opacity="${dim}">${lbl}</text>`;
+          sv += `<rect class="ctr" x="${x0}" y="${yBar.toFixed(1)}" width="${(x1 - x0).toFixed(1)}" height="${barH}" rx="${barH / 2}" opacity="${(0.3 * dim).toFixed(2)}"/>`;
+          if (bwid > 0) sv += `<rect x="${x0}" y="${yBar.toFixed(1)}" width="${bwid.toFixed(1)}" height="${barH}" rx="${barH / 2}" fill="${col}" opacity="${dim}"/>`;
+          sv += `<text class="ct" x="${Wc - 2}" y="${yTxt}" text-anchor="end" font-size="12" opacity="${dim}"><tspan font-weight="700">${count}</tspan><tspan opacity="0.7"> · ${pct}%</tspan></text>`;
+          sv += `<rect x="0" y="${yRow}" width="${Wc}" height="${rowH}" fill="transparent" ${onclick}><title>${tipTxt}</title></rect>`;
+        });
+        sv += '</svg>';
+        specHost.innerHTML = sv;
+      }
+
+      // 3. Ward Chart (donut: จำนวนดิบ + %)
+      const wardMap = {};
+      list.forEach(r => {
+        const w = r.Ward || 'ไม่ระบุ';
+        if (!wardMap[w]) wardMap[w] = { total: 0, hai: 0, cai: 0 };
+        wardMap[w].total++;
+        if (r.Verified_Flag === 'Verified' && r.Origin === 'CAI') wardMap[w].cai++;
+        else if (r.Verified_Flag === 'Verified' && r.Origin === 'HAI') wardMap[w].hai++;
+      });
+      const wardEntries = Object.entries(wardMap).sort((a, b) => b[1].total - a[1].total);
+      const wardTotal = wardEntries.reduce((n, e) => n + e[1].total, 0);
+      const WARD_COLORS = ['#e11d48', '#0ea5e9', '#f59e0b', '#8b5cf6', '#0d9488', '#ea580c', '#ec4899', '#64748b', '#84cc16', '#06b6d4'];
+      const wardCur = document.getElementById('filterWard').value;
+      if (!wardEntries.length) {
+        document.getElementById('wardChartContainer').innerHTML = '<p class="text-xs text-slate-400 py-6 text-center">ไม่มีข้อมูลวอร์ด</p>';
+      } else {
+        // ---------- กราฟวงกลมสามมิติ (SVG) ----------
+        const CX = 110, CY = 62, RX = 90, RY = 48, TH = 16; // TH = ความหนา
+        const P = (ang, dy = 0) => [CX + RX * Math.cos(ang), CY + RY * Math.sin(ang) + dy];
+        const f = n => n.toFixed(2);
+        const darken = (hex, k) => {
+          const n = parseInt(hex.slice(1), 16);
+          const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => Math.round(v * k));
+          return `rgb(${c[0]},${c[1]},${c[2]})`;
+        };
+        const sliceData = [];
+        let ang = -Math.PI / 2;
+        wardEntries.forEach(([ward, info], i) => {
+          const frac = info.total / wardTotal;
+          const span = Math.min(frac * 2 * Math.PI, 2 * Math.PI - 0.0001);
+          sliceData.push({ ward, info, i, a0: ang, a1: ang + span, frac, col: WARD_COLORS[i % WARD_COLORS.length] });
+          ang += frac * 2 * Math.PI;
+        });
+        const clickAttr = w => `onclick="filterByWard('${w.replace(/'/g, "\\'")}')" style="cursor:pointer"`;
+        const dimOf = w => (wardCur !== 'ALL' && wardCur !== w ? 0.3 : 1);
+        const TWO_PI = 2 * Math.PI;
+        // ผนังด้านข้าง: วาดเฉพาะช่วงที่หันเข้าหาผู้ชม (ครึ่งล่างของวงรี)
+        let walls = '', tops = '', labels = '';
+        sliceData.forEach(sl => {
+          const dim = dimOf(sl.ward);
+          const segs = [];
+          // ช่วงมุมของชิ้นนี้ที่ตกในครึ่งหน้า [0, PI] (รองรับการวนข้าม 2PI)
+          for (let k = -1; k <= 1; k++) {
+            const lo = Math.max(sl.a0 + k * TWO_PI, 0), hi = Math.min(sl.a1 + k * TWO_PI, Math.PI);
+            if (hi > lo + 0.0005) segs.push([lo, hi]);
+          }
+          segs.forEach(([lo, hi]) => {
+            const [x0, y0] = P(lo), [x1, y1] = P(hi), [x1b, y1b] = P(hi, TH), [x0b, y0b] = P(lo, TH);
+            walls += `<path d="M${f(x0)},${f(y0)} A${RX},${RY} 0 0 1 ${f(x1)},${f(y1)} L${f(x1b)},${f(y1b)} A${RX},${RY} 0 0 0 ${f(x0b)},${f(y0b)} Z" fill="${darken(sl.col, 0.66)}" opacity="${dim}" ${clickAttr(sl.ward)}><title>${escAttr(sl.ward)}: ${sl.info.total} ราย (${(sl.frac * 100).toFixed(1)}%)</title></path>`;
+          });
+          const [sx, sy] = P(sl.a0), [ex, ey] = P(sl.a1);
+          const large = (sl.a1 - sl.a0) > Math.PI ? 1 : 0;
+          const topD = sl.frac >= 0.9999
+            ? `M${CX - RX},${CY} A${RX},${RY} 0 1 1 ${CX + RX},${CY} A${RX},${RY} 0 1 1 ${CX - RX},${CY} Z`
+            : `M${CX},${CY} L${f(sx)},${f(sy)} A${RX},${RY} 0 ${large} 1 ${f(ex)},${f(ey)} Z`;
+          tops += `<path d="${topD}" fill="${sl.col}" stroke="rgba(255,255,255,.85)" stroke-width="1.2" stroke-linejoin="round" opacity="${dim}" ${clickAttr(sl.ward)}><title>${escAttr(sl.ward)}: ${sl.info.total} ราย (${(sl.frac * 100).toFixed(1)}%)</title></path>`;
+          if (sl.frac >= 0.08) {
+            const mid = (sl.a0 + sl.a1) / 2, full = sl.frac >= 0.9999, lx = full ? CX : CX + 0.6 * RX * Math.cos(mid), ly = full ? CY : CY + 0.6 * RY * Math.sin(mid);
+            const pctTxt = (sl.frac * 100).toFixed(0) + '%';
+            labels += `<text x="${f(lx)}" y="${f(ly + 4)}" text-anchor="middle" font-size="12" font-weight="700" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="3" stroke-linejoin="round" pointer-events="none" opacity="${dim}">${pctTxt}</text>`
+              + `<text x="${f(lx)}" y="${f(ly + 4)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" pointer-events="none" opacity="${dim}">${pctTxt}</text>`;
+          }
+        });
+        const pie3d = `
+          <svg viewBox="0 0 220 150" class="w-full h-auto block" role="img" aria-label="กราฟวงกลมสามมิติสัดส่วนเคสดื้อยารายวอร์ด">
+            <defs>
+              <filter id="pieShadow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+              <radialGradient id="pieGloss" cx="35%" cy="25%" r="80%">
+                <stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".16"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="${CX}" cy="${CY + TH + 6}" rx="${RX * 0.95}" ry="${RY * 0.62}" fill="#000" opacity=".22" filter="url(#pieShadow)"/>
+            ${walls}
+            ${tops}
+            <ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" fill="url(#pieGloss)" pointer-events="none"/>
+            ${labels}
+          </svg>
+          <div class="text-center text-xs text-slate-500 -mt-1">รวม <strong class="text-slate-900 text-sm">${wardTotal}</strong> ราย</div>`;
+        const rows = wardEntries.map(([ward, info], i) => {
+          const pct = (info.total / wardTotal * 100).toFixed(1);
+          const col = WARD_COLORS[i % WARD_COLORS.length];
+          const dim = wardCur !== 'ALL' && wardCur !== ward ? 'opacity-40' : '';
+          return `
+            <div onclick="filterByWard('${ward.replace(/'/g, "\\'")}')" class="cursor-pointer group flex items-center gap-2 py-1 ${dim}">
+              <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${col}"></span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="truncate text-xs font-semibold text-slate-800 group-hover:text-teal-700">${escAttr(ward)}</span>
+                  <span class="shrink-0 text-xs text-slate-600"><strong class="text-slate-900">${info.total}</strong> ราย <span class="text-slate-500">(${pct}%)</span></span>
+                </div>
+                <div class="mt-0.5 text-[11px] text-slate-500">
+                  <span class="text-rose-700 font-semibold">HAI ${info.hai}</span> • <span class="text-sky-700 font-semibold">CAI ${info.cai}</span>${info.total - info.hai - info.cai > 0 ? ` • <span class="text-amber-700 font-semibold">Pending ${info.total - info.hai - info.cai}</span>` : ''}
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+        document.getElementById('wardChartContainer').innerHTML = `
+          <div class="flex flex-col sm:flex-row xl:flex-col items-center gap-4">
+            <div class="w-full max-w-[260px] shrink-0 text-slate-900">${pie3d}</div>
+            <div class="flex-1 w-full min-w-0 divide-y divide-slate-100">${rows}</div>
+          </div>`;
+      }
+    }
+
+    // วันที่แบบไทยย่อ เช่น 19 พ.ย. 69 (ค่าเดิม yyyy-MM-dd ดูได้จากการชี้เมาส์)
+    function fmtThaiDate(iso) {
+      const TH_M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+      if (!m) return iso ? escAttr(iso) : '-';
+      return `${parseInt(m[3], 10)} ${TH_M[parseInt(m[2], 10) - 1] || m[2]} ${String((parseInt(m[1], 10) + 543) % 100).padStart(2, '0')}`;
+    }
+
+    function renderAll() {
+      const list = getFilteredRecords();
+
+      document.getElementById('kpiTotal').textContent = list.length;
+      const haiCount = list.filter(r => r.Verified_Flag === 'Verified' && r.Origin === 'HAI').length;
+      const caiCount = list.filter(r => r.Verified_Flag === 'Verified' && r.Origin === 'CAI').length;
+      const unclsCount = list.length - haiCount - caiCount;
+      document.getElementById('kpiOriginSplit').innerHTML = `
+        <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 font-semibold">HAI: ${haiCount}</span>
+        <span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 font-semibold">CAI: ${caiCount}</span>
+        ${unclsCount ? `<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 font-semibold" title="ยังไม่ได้จำแนก HAI/CAI (รอ IC ทวนสอบ)">Pending: ${unclsCount}</span>` : ''}
+      `;
+      document.getElementById('kpiPending').textContent = list.filter(r => r.Verified_Flag === 'Pending').length;
+      document.getElementById('kpiVerified').textContent = list.filter(r => r.Verified_Flag === 'Verified').length;
+      const totN = list.length;
+      const pct = n => totN ? Math.round(n / totN * 100) : 0;
+      const pendN = list.filter(r => r.Verified_Flag === 'Pending').length;
+      const verN = list.filter(r => r.Verified_Flag === 'Verified').length;
+      document.getElementById('kpiHaiBar').style.width = pct(haiCount) + '%';
+      document.getElementById('kpiCaiBar').style.width = pct(caiCount) + '%';
+      document.getElementById('kpiPendingBar').style.width = pct(pendN) + '%';
+      document.getElementById('kpiVerifiedBar').style.width = pct(verN) + '%';
+      document.getElementById('kpiPendingText').textContent = `เคสรอแล็บ/IC ยืนยันผล • ${pct(pendN)}% ของทั้งหมด`;
+      document.getElementById('kpiVerifiedText').textContent = `ทวนสอบผลครบถ้วน • ${pct(verN)}% ของทั้งหมด`;
+      const urgStyles = {
+        URGENT: 'bg-white text-rose-800 border-rose-300',
+        HIGH: 'bg-white text-orange-800 border-orange-300',
+        NORMAL: 'bg-white text-sky-800 border-sky-300'
+      };
+      Object.keys(URGENCY).forEach(k => {
+        const mapped = Object.values(URGENCY).flatMap(u => u.groups);
+        const grp = k === 'NORMAL' ? [...URGENCY.NORMAL.groups, ...MDRO_LIST.filter(g => !mapped.includes(g))] : URGENCY[k].groups;
+        const n = list.filter(r => grp.includes(r.MDRO_Group)).length;
+        document.getElementById('urgCount_' + k).textContent = n;
+        document.getElementById('urgGroups_' + k).innerHTML = grp.map(g => {
+          const c = list.filter(r => r.MDRO_Group === g).length;
+          return `<span class="px-1.5 py-0.5 rounded border text-[10px] font-bold ${urgStyles[k]}">${g}: ${c}</span>`;
+        }).join('');
+        document.getElementById('urgRow_' + k).classList.toggle('ring-2', urgencyFilter === k);
+        document.getElementById('urgRow_' + k).classList.toggle('ring-slate-700', urgencyFilter === k);
+      });
+      document.getElementById('kpiWatchTotal').textContent = list.length + ' ราย';
+      const activeCount = list.filter(r => r.Verified_Flag === 'Verified' && String(r.Patient_Status).startsWith('Admit')).length;
+      document.getElementById('kpiActiveText').textContent = `ยังนอน รพ. ${activeCount} ราย (เฉพาะเคส Verified)`;
+
+      renderCharts(list);
+
+      const urgRank = { URGENT: 0, HIGH: 1, NORMAL: 2 };
+      const sorted = [...list].sort((a, b) => {
+        const pa = a.Verified_Flag === 'Pending' ? 0 : 1, pb = b.Verified_Flag === 'Pending' ? 0 : 1;
+        if (pa !== pb) return pa - pb;
+        const ua = urgRank[urgencyOf(a.MDRO_Group)] ?? 2, ub = urgRank[urgencyOf(b.MDRO_Group)] ?? 2;
+        if (ua !== ub) return ua - ub;
+        return String(b.Collection_Date || '').localeCompare(String(a.Collection_Date || ''));
+      });
+      document.getElementById('visibleRowCount').textContent = sorted.length;
+
+      document.getElementById('caseTableBody').innerHTML = sorted.length
+        ? sorted.map(r => {
+            const isPending = r.Verified_Flag === 'Pending';
+            const drugs = String(r.Resistant_Drugs || '').split(/\s*,\s*/).map(x => x.trim()).filter(Boolean);
+            const DRUG_SHOW = 3;
+            const drugHtml = !drugs.length
+              ? '<span class="text-slate-400">-</span>'
+              : escAttr(drugs.slice(0, DRUG_SHOW).join(', '))
+                + (drugs.length > DRUG_SHOW
+                  ? `<span class="hidden">, ${escAttr(drugs.slice(DRUG_SHOW).join(', '))}</span> <button type="button" class="more-chip" onclick="const s=this.previousElementSibling;const h=s.classList.toggle('hidden');this.textContent=h?'+${drugs.length - DRUG_SHOW} รายการ':'ย่อ'">+${drugs.length - DRUG_SHOW} รายการ</button>`
+                  : '');
+            const wm = /^([A-Za-z]{2,5})\s+(.+)$/.exec(String(r.Ward || ''));
+            const wardHtml = wm
+              ? `<div class="font-bold text-slate-900">${escAttr(wm[1])}</div><div class="cell-sub">${escAttr(wm[2])}</div>`
+              : `<div class="font-semibold text-slate-800">${escAttr(r.Ward || '-')}</div>`;
+            const stRaw = String(r.Patient_Status || '');
+            const stShort = stRaw.replace(/^Admit\s*-\s*/, '');
+            const stCls = stRaw.includes('รอประสาน') ? 'bg-rose-50 text-rose-700 border border-rose-200'
+              : stRaw.includes('แยกโรคแล้ว') ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+              : 'bg-slate-100 text-slate-700 border border-slate-200';
+            const hasLos = (r.LOS_Days === 0 || r.LOS_Days) && r.LOS_Days !== '';
+            return `
+              <tr class="hover:bg-slate-50/90 transition ${isPending ? 'bg-amber-50/30' : ''}">
+                <td>
+                  ${isPending
+                    ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">Pending</span>'
+                    : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Verified</span>'}
+                  ${!isPending ? `<div class="mt-1"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${r.Origin === 'HAI' ? 'bg-rose-100 text-rose-800' : r.Origin === 'CAI' ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800'}">${r.Origin || 'ยังไม่จำแนก'}</span></div>` : ''}
+                </td>
+                <td>
+                  <div class="font-bold text-slate-900 nowrap">${formatHn(r.HN)}</div>
+                  <div class="cell-sub nowrap" title="${escAttr(r.Collection_Date || '')}">${fmtThaiDate(r.Collection_Date)}</div>
+                </td>
+                <td>${wardHtml}</td>
+                <td>
+                  <div class="font-semibold text-slate-900 italic leading-snug">${escAttr(r.Organism || '-')}</div>
+                  <div class="cell-sub">${escAttr(r.Specimen_Type || '-')}</div>
+                </td>
+                <td>
+                  <div class="flex items-center gap-2 mb-1">${mdroBadgeHtml(r.MDRO_Group)}${drugs.length ? `<span class="cell-sub nowrap">ดื้อ ${drugs.length} ชนิด</span>` : ''}</div>
+                  <div class="text-[11px] text-rose-700 font-medium leading-snug">${drugHtml}</div>
+                </td>
+                <td class="tc">
+                  ${r.Result_Image
+                    ? `<button onclick="requestImage(${r.id})" class="file-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>ดูไฟล์ <span class="px-1 rounded bg-teal-600 text-white text-[10px] font-bold">${fileTag(r.Result_Image)}</span></button>`
+                    : '<span class="cell-sub">ไม่มีไฟล์ผล</span>'}
+                </td>
+                <td class="tc">
+                  ${isPending
+                    ? '<span class="cell-sub nowrap" title="รอ IC ทวนสอบ • ดูในข้อมูลเชิงลึก">รอทวนสอบ</span>'
+                    : (hasLos
+                        ? `<span class="text-slate-900 font-bold text-sm">${r.LOS_Days}</span> <span class="cell-sub">วัน</span>`
+                        : '<span class="cell-sub">ยังไม่กรอก</span>')}
+                </td>
+                <td class="tc">
+                  ${isPending ? '<span class="cell-sub">-</span>' : (stRaw
+                    ? `${/^Admit/.test(stRaw) ? '<div class="text-[10px] text-slate-400 leading-none mb-1">Admit</div>' : ''}<span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold nowrap ${stCls}">${escAttr(stShort)}</span>`
+                    : '<span class="cell-sub">-</span>')}
+                </td>
+                <td class="tc">
+                  <button onclick="requestDeepDive(${r.id})" class="deep-btn">ดูเชิงลึก</button>
+                </td>
+              </tr>
+            `;
+          }).join('')
+        : '<tr><td colspan="9" class="py-8 text-center text-slate-400">ไม่พบข้อมูลตามเงื่อนไขที่เลือก</td></tr>';
+    }
+
+    // PDPA Passcode Gate before opening deep-dive clinical data
+    function requestDeepDive(id) {
+      pendingAction = 'deepdive';
+      pendingCaseIdForUnlock = id;
+      document.getElementById('passcodeInput').value = '';
+      document.getElementById('passcodeError').classList.add('hidden');
+      document.getElementById('passcodeModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('passcodeInput').focus(), 50);
+    }
+
+    function closePasscodeModal() {
+      pendingCaseIdForUnlock = null;
+      pendingAction = null;
+      document.getElementById('passcodeModal').classList.add('hidden');
+    }
+
+    async function verifyPasscode() {
+      const entered = document.getElementById('passcodeInput').value;
+      let ok = false;
+      try { ok = (await sha256Hex(PASSCODE_SALT + entered)) === PASSCODE_HASH; } catch (e) { console.warn('crypto unavailable', e); }
+      if (ok) {
+        const id = pendingCaseIdForUnlock;
+        const action = pendingAction;
+        closePasscodeModal();
+        if (action === 'export') exportCsv();
+        else if (action === 'image') openImageViewer(id);
+        else openDrawer(id);
+      } else {
+        document.getElementById('passcodeError').classList.remove('hidden');
+      }
+    }
+
+    function openDrawer(id) {
+      const rec = mdroRecords.find(r => r.id === id);
+      if (!rec) return;
+      selectedCaseId = id;
+
+      document.getElementById('drawerMdroBadge').textContent = rec.MDRO_Group;
+      document.getElementById('drawerTitle').textContent = `ข้อมูลเชิงลึกผู้ป่วย HN: ${rec.HN || '-'}`;
+      document.getElementById('drawerRecordedBy').textContent = `ผู้บันทึก: ${rec.Recorded_By}`;
+      document.getElementById('dCollectionDate').textContent = rec.Collection_Date || '-';
+      document.getElementById('dWard').textContent = rec.Ward || '-';
+      document.getElementById('dSpecimen').textContent = rec.Specimen_Type || '-';
+      document.getElementById('dOrganism').textContent = rec.Organism || '-';
+      document.getElementById('dOrigin').textContent = rec.Origin || 'ยังไม่จำแนก';
+      document.getElementById('dDrugs').textContent = rec.Resistant_Drugs || '-';
+
+      const okDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''));
+      document.getElementById('editAdmitDate').value = okDate(rec.Admit_Date) ? rec.Admit_Date : '';
+      const losEl = document.getElementById('editLos');
+      losEl.value = (rec.LOS_Days === 0 || rec.LOS_Days) && rec.LOS_Days !== '-' ? rec.LOS_Days : '';
+      losEl.dataset.manual = losEl.value !== '' ? '1' : '';
+      document.getElementById('editOrigin').value = (rec.Origin === 'HAI' || rec.Origin === 'CAI') ? rec.Origin : 'ยังไม่จำแนก';
+      document.getElementById('editClinicalSummary').value = rec.Clinical_Summary || '';
+      document.getElementById('editSymptoms').value = rec.Presenting_Symptoms || '';
+      document.getElementById('editDx').value = rec.Diagnosis || '';
+      document.getElementById('dRepeat').textContent = (rec.Repeat_Count && rec.Repeat_Count > 1) ? `พบซ้ำ (${rec.Repeat_Count} ครั้ง)` : 'ครั้งแรก';
+      document.getElementById('drawerError').classList.add('hidden');
+
+      document.getElementById('editVerifiedFlag').value = rec.Verified_Flag;
+      setSelVal('editFollowupStatus', rec.Patient_Status);
+      document.getElementById('editIcNote').value = rec.IC_Note || '';
+
+      drawerImageDraft = null;
+      renderDrawerImage(rec.Result_Image);
+      document.getElementById('patientDrawer').classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      document.getElementById('patientDrawer').classList.add('hidden');
+      selectedCaseId = null;
+      drawerImageDraft = null;
+    }
+
+    // คำนวณวันนอนจากวันที่ Admit ถึงวันที่เก็บสิ่งส่งตรวจ (ไม่ทับค่าที่กรอกเอง เว้นแต่กดปุ่มคำนวณ)
+    function autoCalcLos(force) {
+      const rec = mdroRecords.find(r => r.id === selectedCaseId);
+      const losEl = document.getElementById('editLos');
+      if (!rec || (!force && losEl.dataset.manual === '1')) return;
+      const a = document.getElementById('editAdmitDate').value;
+      const c = rec.Collection_Date;
+      if (!a || !/^\d{4}-\d{2}-\d{2}$/.test(String(c || ''))) return;
+      const d = Math.round((new Date(c + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
+      if (d >= 0) { losEl.value = d; losEl.dataset.manual = force ? '1' : ''; }
+    }
+
+    function saveDrawerChanges() {
+      const rec = mdroRecords.find(r => r.id === selectedCaseId);
+      if (!rec) return;
+      const newVerified = document.getElementById('editVerifiedFlag').value;
+      const admit = document.getElementById('editAdmitDate').value;
+      const losRaw = document.getElementById('editLos').value.trim();
+      const origin = document.getElementById('editOrigin').value;
+      const errEl = document.getElementById('drawerError');
+      const statusVal = selVal('editFollowupStatus');
+      if (!statusVal) {
+        errEl.textContent = 'กรุณาระบุสถานะผู้ป่วย / การแยกโรค';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      // ก่อนเปลี่ยนเป็น Verified ต้องมีข้อมูลชั้นที่ 2 ครบ
+      if (newVerified === 'Verified') {
+        const miss = [];
+        if (!admit) miss.push('วันที่ Admit');
+        if (losRaw === '' || Number(losRaw) < 0) miss.push('วันนอน (LOS)');
+        if (origin !== 'HAI' && origin !== 'CAI') miss.push('แหล่งติดเชื้อ HAI/CAI');
+        if (miss.length) {
+          errEl.textContent = 'ยังเปลี่ยนเป็น Verified ไม่ได้ กรุณากรอก: ' + miss.join(', ');
+          errEl.classList.remove('hidden');
+          return;
+        }
+      }
+      errEl.classList.add('hidden');
+
+      rec.Verified_Flag = newVerified;
+      rec.Patient_Status = statusVal;
+      rememberOption('Status_List', STATUS_LIST, statusVal);
+      rec.IC_Note = document.getElementById('editIcNote').value;
+      rec.Admit_Date = admit;
+      rec.LOS_Days = losRaw === '' ? '' : Number(losRaw);
+      rec.Origin = origin;
+      rec.Clinical_Summary = document.getElementById('editClinicalSummary').value.trim();
+      rec.Presenting_Symptoms = document.getElementById('editSymptoms').value.trim();
+      rec.Diagnosis = document.getElementById('editDx').value.trim();
+      const imageChanged = drawerImageDraft !== null;
+      if (imageChanged) rec.Result_Image = drawerImageDraft;
+
+      if (gasEndpoint) {
+        fetch(gasEndpoint, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'update',
+            rowNumber: rec.id,
+            recordId: rec.Record_ID || '',
+            updates: {
+              Verified_Flag: rec.Verified_Flag,
+              Patient_Status: rec.Patient_Status,
+              IC_Note: rec.IC_Note,
+              Admit_Date: rec.Admit_Date,
+              LOS_Days: rec.LOS_Days,
+              Origin: rec.Origin === 'ยังไม่จำแนก' ? '' : rec.Origin,
+              Clinical_Summary: rec.Clinical_Summary,
+              Presenting_Symptoms: rec.Presenting_Symptoms,
+              Diagnosis: rec.Diagnosis,
+              ...(imageChanged ? { Lab_Image: rec.Result_Image } : {})
+            }
+          })
+        })
+          .then(r => r.json().catch(() => ({})))
+          .then(d => { if (d && d.status === 'error') alert('บันทึกลงชีตไม่สำเร็จ: ' + d.message); })
+          .catch(err => console.warn('GAS update error:', err));
+      }
+
+      closeDrawer();
+      renderAll();
+    }
+
+
+    // ===== ไฟล์ผล =====
+    let drawerImageDraft = null; // null = ไม่เปลี่ยน, '' = ลบ, อื่น ๆ = ภาพใหม่
+
+    function xmlEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function makeDemoResultImage(rec) {
+      const drugs = String(rec.Resistant_Drugs || '').split(',').map(x => x.trim()).filter(Boolean);
+      const rowsSvg = drugs.map((d, i) => `<text x="60" y="${210 + i * 34}" font-size="20" fill="#0f172a">${xmlEsc(d)}</text><rect x="520" y="${192 + i * 34}" width="64" height="26" rx="6" fill="#dc2626"/><text x="552" y="${211 + i * 34}" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">R</text>`).join('');
+      const h = Math.max(420, 260 + drugs.length * 34);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="660" height="${h}" viewBox="0 0 660 ${h}" font-family="Tahoma, 'IBM Plex Sans Thai', sans-serif"><rect width="660" height="${h}" fill="#fff"/><rect width="660" height="70" fill="#0f172a"/><text x="30" y="32" font-size="22" font-weight="bold" fill="#fff">ผลเพาะเชื้อและความไวต่อยา</text><text x="30" y="56" font-size="14" fill="#fca5a5">ภาพตัวอย่างสำหรับทดสอบระบบ</text><text x="30" y="108" font-size="18" fill="#334155">เชื้อ: ${xmlEsc(rec.Organism)}</text><text x="30" y="136" font-size="18" fill="#334155">กลุ่มดื้อยา: ${xmlEsc(rec.MDRO_Group)}  •  ตัวอย่าง: ${xmlEsc(rec.Specimen_Type)}</text><text x="30" y="164" font-size="18" fill="#334155">วันที่เก็บ: ${xmlEsc(rec.Collection_Date)}</text><line x1="30" y1="178" x2="630" y2="178" stroke="#cbd5e1"/>${rowsSvg}</svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+    function normalizeImageUrl(u) {
+      if (!u) return '';
+      u = String(u).trim();
+      if (u.startsWith('data:')) return u;
+      const dm = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || (u.includes('drive.google.com') && u.match(/[?&]id=([\w-]+)/));
+      if (dm) return `https://drive.google.com/thumbnail?id=${dm[1]}&sz=w2000`;
+      return u;
+    }
+    function fileKind(u) {
+      u = String(u || '');
+      if (u.startsWith('data:application/pdf')) return 'pdf';
+      if (u.startsWith('data:image')) return 'image';
+      if (/drive\.google\.com/.test(u)) return 'drive';
+      if (/\.pdf(\?|#|$)/i.test(u)) return 'pdf';
+      return 'image';
+    }
+    function fileTag(u) { return { pdf: 'PDF', image: 'รูป', drive: 'Drive' }[fileKind(u)]; }
+    function driveId(u) {
+      const m = String(u).match(/drive\.google\.com\/file\/d\/([\w-]+)/) || String(u).match(/[?&]id=([\w-]+)/);
+      return m ? m[1] : '';
+    }
+    function dataUrlToBlobUrl(d) {
+      const [head, b64] = d.split(',');
+      const mime = (head.match(/:(.*?);/) || [])[1] || 'application/pdf';
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([arr], { type: mime }));
+    }
+    const MAX_PDF_BYTES = 5 * 1024 * 1024;
+    function readAttachment(file) {
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      if (isPdf) {
+        return new Promise((resolve, reject) => {
+          if (file.size > MAX_PDF_BYTES) { reject(new Error('PDF ใหญ่เกิน 5 MB')); return; }
+          const fr = new FileReader();
+          fr.onerror = () => reject(fr.error);
+          fr.onload = () => resolve(fr.result);
+          fr.readAsDataURL(file);
+        });
+      }
+      if (file.type && file.type.startsWith('image/')) return compressImage(file);
+      return Promise.reject(new Error('ชนิดไฟล์ไม่รองรับ'));
+    }
+    function compressImage(file, maxDim = 1600, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onerror = () => reject(fr.error);
+        fr.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('อ่านไฟล์ภาพไม่ได้'));
+          img.onload = () => {
+            const sc = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * sc);
+            c.height = Math.round(img.height * sc);
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', quality));
+          };
+          img.src = fr.result;
+        };
+        fr.readAsDataURL(file);
+      });
+    }
+
+    function requestImage(id) {
+      pendingAction = 'image';
+      pendingCaseIdForUnlock = id;
+      document.getElementById('passcodeInput').value = '';
+      document.getElementById('passcodeError').classList.add('hidden');
+      document.getElementById('passcodeModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('passcodeInput').focus(), 50);
+    }
+
+    let imgZoomed = false;
+    function setImageZoom(on) {
+      imgZoomed = on;
+      const img = document.getElementById('imgViewerImg');
+      img.classList.toggle('max-w-full', !on);
+      img.classList.toggle('max-h-full', !on);
+      img.classList.toggle('max-w-none', on);
+      img.classList.toggle('max-h-none', on);
+      img.classList.toggle('cursor-zoom-in', !on);
+      img.classList.toggle('cursor-zoom-out', on);
+      document.getElementById('imgZoomBtn').textContent = on ? 'ย่อพอดีจอ' : 'ขยาย 100%';
+    }
+    function toggleImageZoom() { setImageZoom(!imgZoomed); }
+
+    let viewerBlobUrl = '';
+    const fetchedImageCache = new Map();
+
+    // ถ้า GAS ส่งชนิดไฟล์มาเป็น octet-stream ให้เดาจากนามสกุลไฟล์ เพื่อให้เบราว์เซอร์แสดงผลได้
+    function fixDataMime(u, ref) {
+      const m = /^data:([^;,]*)(;base64)?,/.exec(u);
+      if (!m) return u;
+      const mime = (m[1] || '').toLowerCase();
+      if (mime && mime !== 'application/octet-stream' && mime !== 'binary/octet-stream') return u;
+      const ext = (String(ref).split('?')[0].split('.').pop() || '').toLowerCase();
+      const map = { pdf: 'application/pdf', png: 'image/png', webp: 'image/webp', gif: 'image/gif', jpg: 'image/jpeg', jpeg: 'image/jpeg' };
+      return 'data:' + (map[ext] || 'image/jpeg') + (m[2] || '') + ',' + u.slice(m[0].length);
+    }
+
+    async function fetchImageFromGas(imageRef) {
+      const cleanRef = String(imageRef || '').trim();
+      if (!cleanRef) return '';
+      if (cleanRef.startsWith('data:') || /^https?:\/\//i.test(cleanRef)) return cleanRef;
+      if (fetchedImageCache.has(cleanRef)) return fetchedImageCache.get(cleanRef);
+      if (!gasEndpoint) throw new Error('ยังไม่ได้เชื่อมชีต จึงเปิดไฟล์จาก Drive ไม่ได้');
+
+      const sep = gasEndpoint.includes('?') ? '&' : '?';
+      const url = `${gasEndpoint}${sep}action=getImage&ref=${encodeURIComponent(cleanRef)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('GAS ตอบกลับ HTTP ' + res.status);
+      let data;
+      try { data = await res.json(); }
+      catch (e) { throw new Error('GAS ไม่ได้ตอบเป็น JSON — ตรวจสอบว่า Deploy เป็น "Anyone" และ Deploy เวอร์ชันใหม่แล้ว'); }
+      const resolved = (data && (data.imageUrl || data.dataUrl || data.url)) || '';
+      if (!resolved || (data && data.status === 'error')) throw new Error((data && data.message) || 'ไม่พบไฟล์ผล');
+      const fixed = fixDataMime(resolved, cleanRef);
+      fetchedImageCache.set(cleanRef, fixed);
+      return fixed;
+    }
+
+    function showViewerError(msg) {
+      const err = document.getElementById('imgViewerError');
+      err.innerHTML = 'โหลดไฟล์ผลไม่สำเร็จ<br><span class="text-slate-300 text-xs"></span>';
+      err.querySelector('span').textContent = msg || 'ตรวจสอบสิทธิ์แชร์ไฟล์ หรือพาธไฟล์ในชีต';
+      err.classList.remove('hidden');
+    }
+
+    async function openImageViewer(id) {
+      const rec = mdroRecords.find(r => r.id === id);
+      if (!rec || !rec.Result_Image) return;
+      const img = document.getElementById('imgViewerImg');
+      const frame = document.getElementById('imgViewerFrame');
+      const err = document.getElementById('imgViewerError');
+      const link = document.getElementById('imgOpenTab');
+      const zoomBtn = document.getElementById('imgZoomBtn');
+      if (viewerBlobUrl) { URL.revokeObjectURL(viewerBlobUrl); viewerBlobUrl = ''; }
+      err.classList.add('hidden');
+      img.classList.add('hidden'); img.removeAttribute('src');
+      frame.classList.add('hidden'); frame.removeAttribute('src');
+      link.classList.add('hidden');
+      zoomBtn.classList.add('hidden');
+
+      document.getElementById('imgViewerTitle').textContent = `กำลังโหลดไฟล์ผล... • HN ${formatHn(rec.HN)}`;
+      document.getElementById('imgViewerSub').textContent = `${rec.Organism || '-'} • ${rec.MDRO_Group || '-'} • เก็บ ${rec.Collection_Date || '-'}`;
+      document.getElementById('imageViewer').classList.remove('hidden');
+
+      let raw = String(rec.Result_Image || '').trim();
+      if (!raw.startsWith('data:') && !/^https?:\/\//i.test(raw) && gasEndpoint) {
+        try {
+          const resolved = await fetchImageFromGas(raw);
+          if (resolved) {
+            raw = resolved;
+            rec.Result_Image = resolved;
+          } else {
+            showViewerError('ไม่พบไฟล์ผล');
+            document.getElementById('imgViewerTitle').textContent = `ไฟล์ผล • HN ${formatHn(rec.HN)}`;
+            return;
+          }
+        } catch (e) {
+          console.warn('getImage error:', e);
+          showViewerError(e && e.message);
+          document.getElementById('imgViewerTitle').textContent = `ไฟล์ผล • HN ${formatHn(rec.HN)}`;
+          return;
+        }
+      }
+
+      const kind = fileKind(raw);
+      let openHref = '';
+
+      if (kind === 'image') {
+        const src = normalizeImageUrl(raw);
+        img.onerror = () => { img.classList.add('hidden'); showViewerError('ไฟล์ภาพเสียหรือชนิดไฟล์ไม่รองรับ'); };
+        img.src = src;
+        img.classList.remove('hidden');
+        setImageZoom(false);
+        zoomBtn.classList.remove('hidden');
+        openHref = src.startsWith('data:') ? '' : src;
+      } else {
+        zoomBtn.classList.add('hidden');
+        let frameSrc;
+        if (kind === 'drive') {
+          const did = driveId(raw);
+          frameSrc = did ? `https://drive.google.com/file/d/${did}/preview` : raw;
+          openHref = raw;
+        } else if (raw.startsWith('data:')) {
+          viewerBlobUrl = dataUrlToBlobUrl(raw);
+          frameSrc = viewerBlobUrl;
+          openHref = viewerBlobUrl;
+        } else {
+          frameSrc = raw;
+          openHref = raw;
+        }
+        frame.src = frameSrc;
+        frame.classList.remove('hidden');
+      }
+      document.getElementById('imgViewerTitle').textContent = `ไฟล์ผล (${fileTag(raw)}) • HN ${formatHn(rec.HN)}`;
+      if (openHref) { link.classList.remove('hidden'); link.href = openHref; } else { link.classList.add('hidden'); }
+    }
+    function closeImageViewer() {
+      document.getElementById('imageViewer').classList.add('hidden');
+      document.getElementById('imgViewerImg').removeAttribute('src');
+      const frame = document.getElementById('imgViewerFrame');
+      frame.removeAttribute('src'); frame.classList.add('hidden');
+      if (viewerBlobUrl) { URL.revokeObjectURL(viewerBlobUrl); viewerBlobUrl = ''; }
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeImageViewer(); });
+
+    async function renderDrawerImage(src) {
+      const box = document.getElementById('drawerImageBox');
+      if (!src) { box.innerHTML = '<p class="text-slate-500">ยังไม่มีไฟล์ผลแนบสำหรับเคสนี้</p>'; return; }
+      let resolvedSrc = String(src).trim();
+      if (!resolvedSrc.startsWith('data:') && !/^https?:\/\//i.test(resolvedSrc) && gasEndpoint) {
+        box.innerHTML = '<p class="text-slate-500 py-2">กำลังโหลดตัวอย่างไฟล์ผลจาก Google Drive...</p>';
+        try {
+          const fetched = await fetchImageFromGas(resolvedSrc);
+          if (fetched) {
+            resolvedSrc = fetched;
+            const rec = mdroRecords.find(r => r.id === selectedCaseId);
+            if (rec && drawerImageDraft === null) rec.Result_Image = fetched;
+          }
+        } catch (e) {
+          console.warn('drawer getImage error:', e);
+          box.innerHTML = '<p class="text-rose-600"></p>';
+          box.firstChild.textContent = 'โหลดไฟล์ผลไม่สำเร็จ: ' + (e && e.message ? e.message : '');
+          return;
+        }
+      }
+      const kind = fileKind(resolvedSrc);
+      if (kind === 'image') {
+        box.innerHTML = `<img src="${escAttr(normalizeImageUrl(resolvedSrc))}" alt="ไฟล์ผล" onclick="openDrawerImageFull()" onerror="this.outerHTML='<p class=\'text-rose-600\'>โหลดภาพไม่สำเร็จ — ตรวจสอบสิทธิ์แชร์ไฟล์หรือชื่อไฟล์ใน Drive</p>'" class="max-h-44 rounded-lg border border-slate-200 cursor-zoom-in bg-white"><p class="mt-1 text-[11px] text-slate-500">คลิกที่ภาพเพื่อดูเต็มหน้าจอ</p>`;
+      } else {
+        box.innerHTML = `<button type="button" onclick="openDrawerImageFull()" class="w-full flex items-center gap-3 rounded-lg border border-slate-200 px-3 py-2.5 hover:bg-slate-100 transition text-left">
+            <span class="px-2 py-1 rounded bg-rose-600 text-white text-[11px] font-bold">${fileTag(resolvedSrc)}</span>
+            <span class="font-semibold text-slate-800">ไฟล์ผลแนบ (${kind === 'pdf' ? 'เอกสาร PDF' : 'ลิงก์ Google Drive'})</span>
+            <span class="ml-auto text-[11px] text-teal-700 font-semibold">คลิกเพื่อเปิดดู</span>
+          </button>`;
+      }
+    }
+    function openDrawerImageFull() {
+      const rec = mdroRecords.find(r => r.id === selectedCaseId);
+      if (!rec) return;
+      if (drawerImageDraft) { const tmp = rec.Result_Image; rec.Result_Image = drawerImageDraft; openImageViewer(rec.id); rec.Result_Image = tmp; }
+      else openImageViewer(rec.id);
+    }
+    async function onDrawerImagePicked(input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      try {
+        drawerImageDraft = await readAttachment(f);
+        renderDrawerImage(drawerImageDraft);
+      } catch (e) { alert((e && e.message ? e.message + '\n' : '') + 'รองรับไฟล์ PDF (ไม่เกิน 5 MB), JPG และ PNG'); }
+      input.value = '';
+    }
+
+    // ส่งออกข้อมูลทั้งหมดเป็น CSV (เปิดด้วย Excel ได้ ภาษาไทยไม่เพี้ยน)
+    function requestExport() {
+      pendingAction = 'export';
+      pendingCaseIdForUnlock = null;
+      document.getElementById('passcodeInput').value = '';
+      document.getElementById('passcodeError').classList.add('hidden');
+      document.getElementById('passcodeModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('passcodeInput').focus(), 50);
+    }
+
+    function exportCsv() {
+      const cols = [
+        ['Collection_Date', 'วันที่เก็บสิ่งส่งตรวจ'], ['HN', 'HN'], ['Ward', 'วอร์ด'],
+        ['Specimen_Type', 'ชนิดตัวอย่าง'], ['Organism', 'เชื้อที่พบ'], ['MDRO_Group', 'กลุ่มดื้อยา'],
+        ['Resistant_Drugs', 'ยาที่ดื้อ'], ['Recorded_By', 'ผู้บันทึก'], ['Verified_Flag', 'สถานะตรวจทาน'],
+        ['Admit_Date', 'วันที่ Admit'], ['LOS_Days', 'LOS (วัน)'], ['Origin', 'แหล่งติดเชื้อ (HAI/CAI)'],
+        ['Patient_Status', 'สถานะผู้ป่วย'], ['Presenting_Symptoms', 'อาการนำ/แรกรับ'], ['Diagnosis', 'Dx'],
+        ['Clinical_Summary', 'สรุปอาการ/หัตถการ'],
+        ['IC_Note', 'IC note'], ['Repeat_Count', 'จำนวนครั้งที่พบ']
+      ];
+      const esc = v => {
+        const t = String(v === undefined || v === null ? '' : v);
+        return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+      };
+      const lines = [cols.map(c => esc(c[1])).join(',')];
+      mdroRecords.forEach(r => {
+        lines.push(cols.map(([key]) => esc(key === 'HN' ? formatHn(r.HN) : r[key])).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const d = new Date();
+      const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      a.href = url;
+      a.download = `MDRO_export_${stamp}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function openNewCaseModal() {
+      ['newDate', 'newHn', 'newWard', 'newSpecimen', 'newOrganism', 'newMdro', 'newRecorder', 'newImageFile']
+        .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      ['newWard', 'newSpecimen', 'newOrganism'].forEach(id => setSelVal(id, ''));
+      document.querySelectorAll('input[name="newDrug"]').forEach(c => c.checked = false);
+      document.getElementById('newCaseModal').classList.remove('hidden');
+    }
+
+    function closeNewCaseModal() {
+      document.getElementById('newCaseModal').classList.add('hidden');
+    }
+
+    async function submitNewCase() {
+      const hn = document.getElementById('newHn').value.trim();
+      const missing = [];
+      if (!document.getElementById('newDate').value) missing.push('วันที่เก็บสิ่งส่งตรวจ');
+      if (!hn) missing.push('HN');
+      if (!selVal('newWard')) missing.push('วอร์ด');
+      if (!selVal('newSpecimen')) missing.push('ชนิดตัวอย่าง');
+      if (!selVal('newOrganism')) missing.push('เชื้อที่พบ');
+      if (!document.getElementById('newMdro').value) missing.push('กลุ่มดื้อยา');
+      if (!document.querySelector('input[name="newDrug"]:checked')) missing.push('ยาที่ดื้อ (อย่างน้อย 1 รายการ)');
+      if (missing.length) {
+        alert('กรุณากรอกให้ครบ: ' + missing.join(', '));
+        return;
+      }
+      let resultImage = '';
+      const imgFile = document.getElementById('newImageFile').files[0];
+      if (imgFile) {
+        try { resultImage = await readAttachment(imgFile); }
+        catch (e) { alert((e && e.message ? e.message + '\n' : '') + 'รองรับไฟล์ PDF (ไม่เกิน 5 MB), JPG และ PNG'); return; }
+      }
+      const newObj = {
+        id: Date.now(),
+        Result_Image: resultImage,
+        Collection_Date: document.getElementById('newDate').value,
+        HN: hn,
+        Ward: selVal('newWard'),
+        Specimen_Type: selVal('newSpecimen'),
+        Organism: selVal('newOrganism'),
+        MDRO_Group: document.getElementById('newMdro').value,
+        Resistant_Drugs: [...document.querySelectorAll('input[name="newDrug"]:checked')].map(c => c.value).join(', ') || '-',
+        Recorded_By: document.getElementById('newRecorder').value,
+        Verified_Flag: 'Pending',
+        Admit_Date: '',
+        LOS_Days: '',
+        Origin: 'ยังไม่จำแนก',
+        Patient_Status: 'Admit - รอประสานตึก',
+        Clinical_Summary: '',
+        Presenting_Symptoms: '',
+        Diagnosis: '',
+        IC_Note: '',
+        Repeat_Count: 1
+      };
+
+      rememberOption('Ward_List', WARD_LIST, newObj.Ward);
+      rememberOption('Specimen_List', SPECIMEN_LIST, newObj.Specimen_Type);
+      rememberOption('Organism_List', ORGANISM_LIST, newObj.Organism);
+      populateLists();
+      if (gasEndpoint) {
+        fetch(gasEndpoint, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'create', record: {
+            ...Object.fromEntries(Object.entries(newObj).filter(([k]) => k !== 'Result_Image' && k !== 'id')),
+            Lab_Image: newObj.Result_Image,
+            Origin: '' // ให้ IC เป็นคนจำแนก HAI/CAI ตอนทวนสอบ
+          } })
+        })
+          .then(r => r.json().catch(() => ({})))
+          .then(d => { if (d && d.status === 'error') alert('บันทึกเคสลงชีตไม่สำเร็จ: ' + d.message); manualSync(); })
+          .catch(err => console.warn('GAS create error:', err));
+      } else {
+        mdroRecords.unshift(newObj);
+        renderAll();
+      }
+
+      closeNewCaseModal();
+    }
+
+    // ภาพตัวอย่างสำหรับทดสอบระบบ (เคส 1-2) — ของจริงดึงจากคอลัมน์ Lab_Image ในชีต
+    mdroRecords.slice(0, 2).forEach(r => { r.Result_Image = makeDemoResultImage(r); });
+    applyThemeUi();
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => renderCharts(getFilteredRecords()), 150);
+    });
+    populateLists();
+    renderAll();
+    if (DEFAULT_GAS_URL) setGasEndpoint(DEFAULT_GAS_URL);
+  </script>
+
+  <footer class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 mt-4 border-t border-slate-200/80 text-[11px] text-slate-500 flex justify-end">
+    <div class="text-right leading-relaxed">
+      <p class="font-semibold text-slate-700">Developed by: S. Araya &amp; N. Phiwklam, M.T.</p>
+      <p>Medical Technology Department,</p>
+      <p>Chondaen Hospital (2026)</p>
+    </div>
+  </footer>
+</body>
+</html>
