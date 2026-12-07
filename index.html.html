@@ -146,7 +146,7 @@
     .border-indigo-300 { border-color: #a5b4fc; }
     @media (min-width: 640px) { .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     /* ---------- ตารางรายการเคส: คอลัมน์สมดุล อ่านง่าย ---------- */
-    .case-table { width: 100%; min-width: 1240px; table-layout: fixed; border-collapse: collapse; }
+    .case-table { width: 100%; min-width: 1060px; table-layout: fixed; border-collapse: collapse; }
     .case-table th { padding: .7rem .85rem; vertical-align: middle; line-height: 1.25; }
     .case-table td { padding: .75rem .85rem; vertical-align: middle; }
     .case-table th.tc, .case-table td.tc { text-align: center; }
@@ -169,6 +169,17 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    #patientDrawer :disabled { background:#f1f5f9; color:#475569; cursor:not-allowed; }
+  #patientDrawer .drawer-pill { display:inline-flex; align-items:center; padding:4px 10px; border-radius:9999px; border:1px solid; }
+  /* คลาส Tailwind ที่ไม่มีในไฟล์คอมไพล์ (ใช้ในหน้าข้อมูลเชิงลึก) */
+  .border-teal-600 { border-color:#0d9488; }
+  .hover\:bg-rose-50:hover { background-color:#fff1f2; }
+  .leading-snug { line-height:1.375; }
+  .mr-auto { margin-right:auto; }
+  .pt-3 { padding-top:.75rem; }
+  .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top:1rem; }
+  @media (min-width:640px) { .sm\:grid-cols-4 { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+  #patientDrawer .lock-dim { opacity:.4; pointer-events:none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -285,8 +296,8 @@
             <select id="filterPatient" onchange="renderAll()" class="w-full rounded-lg border-slate-300 border px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:border-teal-500 outline-none">
               <option value="ALL">ทุกสถานะ</option>
               <option value="ACTIVE">ยังนอน รพ. (ทั้งหมด)</option>
-              <option value="WAIT">Admit - รอประสานตึก</option>
-              <option value="ISO">Admit - แยกโรคแล้ว</option>
+              <option value="WAIT">Admit - รอประสานตึก/IC</option>
+              <option value="ISO">Admit - แยกโรค/ปฏิบัติตามมาตรการ IC</option>
               <option value="DC">จำหน่ายแล้ว</option>
             </select>
           </div>
@@ -475,13 +486,13 @@
 
         <div class="px-4 py-3 border-b border-slate-100 bg-slate-50/60 flex flex-wrap items-end gap-3">
           <div class="flex-1 min-w-[220px]">
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ค้นหา HN / เชื้อ</label>
-            <input id="filterSearch" type="text" oninput="renderAll()" placeholder="พิมพ์ HN หรือชื่อเชื้อ..." class="w-full rounded-lg border-slate-300 border px-2.5 py-1.5 text-xs bg-white focus:border-teal-500 outline-none">
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ค้นหา HN (3 ตัวแรก) / เชื้อ</label>
+            <input id="filterSearch" type="text" oninput="renderAll()" placeholder="พิมพ์ HN 3 ตัวแรก หรือชื่อเชื้อ..." class="w-full rounded-lg border-slate-300 border px-2.5 py-1.5 text-xs bg-white focus:border-teal-500 outline-none">
           </div>
-          <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 font-medium cursor-pointer pb-1.5" title="คุ้มครองข้อมูลส่วนบุคคลตาม PDPA">
-            <input id="pdpaMaskToggle" type="checkbox" checked onchange="renderAll()" class="rounded text-teal-600">
-            <span>ปิดบังเลข HN (PDPA)</span>
-          </label>
+          <span class="inline-flex items-center gap-1.5 text-xs text-slate-600 font-medium pb-1.5" title="เลข HN เต็มและรายละเอียดผู้ป่วยดูได้เฉพาะในข้อมูลเชิงลึก (ต้องใส่รหัสผ่าน)">
+            <svg class="w-3.5 h-3.5 text-teal-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4"/></svg>
+            ปกปิดข้อมูลผู้ป่วยบางส่วน (PDPA)
+          </span>
           <button onclick="requestExport()" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4"/></svg>
             นำออกข้อมูลทั้งหมด (CSV / Excel)
@@ -491,17 +502,16 @@
         <div class="overflow-x-auto">
           <table class="case-table text-left">
             <colgroup>
-              <col style="width:104px"><col style="width:116px"><col style="width:140px"><col style="width:200px">
-              <col><col style="width:112px"><col style="width:96px"><col style="width:140px"><col style="width:108px">
+              <col style="width:112px"><col style="width:124px"><col style="width:170px"><col>
+              <col style="width:190px"><col style="width:100px"><col style="width:150px"><col style="width:118px">
             </colgroup>
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600">
                 <th>สถานะ</th>
-                <th>วันที่ / HN (PDPA)</th>
+                <th>วันที่ / HN (ปกปิด)</th>
                 <th>วอร์ด</th>
                 <th>เชื้อ &amp; ตัวอย่าง</th>
-                <th>กลุ่มดื้อยา &amp; ยาที่ดื้อ</th>
-                <th class="tc">ไฟล์ผล</th>
+                <th>กลุ่มดื้อยา</th>
                 <th class="tc">จำนวนวันนอน (LOS)</th>
                 <th class="tc">การติดตาม</th>
                 <th class="tc">ข้อมูลเชิงลึก</th>
@@ -577,26 +587,54 @@
         <button onclick="closeDrawer()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
       </div>
 
-      <div class="p-5 overflow-y-auto flex-1 space-y-5 text-xs">
-        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70">
-          <div class="flex items-center justify-between mb-2.5">
+      <div class="p-5 overflow-y-auto flex-1 space-y-4 text-xs">
+
+        <!-- 1) ข้อมูลผู้ป่วย -->
+        <section class="rounded-xl border border-slate-200 p-4 bg-white">
+          <h4 class="font-bold text-slate-800 text-sm mb-3">ข้อมูลผู้ป่วย</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div><span class="text-slate-500 block">คำนำหน้า</span><strong id="dPrefix" class="text-slate-900 text-sm">-</strong></div>
+            <div><span class="text-slate-500 block">ชื่อ</span><strong id="dFirstName" class="text-slate-900 text-sm">-</strong></div>
+            <div><span class="text-slate-500 block">นามสกุล</span><strong id="dLastName" class="text-slate-900 text-sm">-</strong></div>
+            <div><span class="text-slate-500 block">อายุ</span><strong id="dAge" class="text-slate-900 text-sm">-</strong></div>
+          </div>
+        </section>
+
+        <!-- 2) ข้อมูลผลตรวจ -->
+        <section class="rounded-xl border border-slate-200 p-4 bg-slate-50/70">
+          <div class="flex items-center justify-between mb-3">
             <h4 class="font-bold text-slate-800 text-sm">ข้อมูลผลตรวจ (Raw_MDRO)</h4>
             <span id="drawerRecordedBy" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-medium">ผู้บันทึก: -</span>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div><span class="text-slate-500 block">วันที่เก็บ</span><strong id="dCollectionDate" class="text-slate-900">-</strong></div>
             <div><span class="text-slate-500 block">วอร์ด</span><strong id="dWard" class="text-slate-900">-</strong></div>
             <div><span class="text-slate-500 block">ชนิดตัวอย่าง</span><strong id="dSpecimen" class="text-slate-900">-</strong></div>
-            <div class="col-span-2"><span class="text-slate-500 block">เชื้อที่พบ</span><strong id="dOrganism" class="text-slate-900 italic">-</strong></div>
-            <div><span class="text-slate-500 block">แหล่งติดเชื้อ</span><strong id="dOrigin" class="text-slate-900">-</strong></div>
-            <div class="col-span-3"><span class="text-slate-500 block">ยาที่ดื้อ</span><strong id="dDrugs" class="text-rose-700">-</strong></div>
+            <div><span class="text-slate-500 block">เชื้อที่พบ</span><strong id="dOrganism" class="text-slate-900 italic">-</strong></div>
           </div>
-        </div>
+          <div class="mt-3 pt-3 border-t border-slate-200">
+            <span class="text-slate-500 block mb-1">ยาที่ดื้อ</span>
+            <strong id="dDrugs" class="text-rose-700">-</strong>
+          </div>
+        </section>
 
-        <div class="rounded-xl border border-purple-200 p-4 bg-purple-50/40">
-          <div class="flex items-center justify-between mb-2.5">
+        <!-- 3) ไฟล์ผล -->
+        <section class="rounded-xl border border-slate-200 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-bold text-slate-800 text-sm">ไฟล์ผลที่แนบ</h4>
+            <label id="drawerImageLabel" class="px-2.5 py-1 rounded-lg border border-slate-300 text-[11px] font-semibold cursor-pointer hover:bg-slate-100 transition">
+              แนบ / เปลี่ยนไฟล์
+              <input id="drawerImageFile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/*" class="hidden" onchange="onDrawerImagePicked(this)">
+            </label>
+          </div>
+          <div id="drawerImageBox"></div>
+        </section>
+
+        <!-- 4) ข้อมูลการรักษา -->
+        <section class="rounded-xl border border-purple-200 p-4 bg-purple-50/40">
+          <div class="flex items-center justify-between mb-3 gap-2">
             <h4 class="font-bold text-purple-950 text-sm">ข้อมูลการรักษา (HOSxP) • ชั้นที่ 2</h4>
-            <span class="text-slate-500">กรอกแล้วกด "บันทึกการเปลี่ยนแปลง"</span>
+            <span class="text-slate-500 text-right">กรอกครบแล้วกด “บันทึกข้อมูล”</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
             <div class="bg-white p-2.5 rounded-lg border border-purple-100">
@@ -606,7 +644,7 @@
             <div class="bg-white p-2.5 rounded-lg border border-purple-100">
               <label for="editLos" class="text-slate-500 block mb-1">วันนอนสะสม (LOS)</label>
               <input id="editLos" type="number" min="0" step="1" oninput="this.dataset.manual='1'" class="w-full rounded-md border border-slate-300 px-2 py-1 text-xs" placeholder="วัน">
-              <button type="button" onclick="autoCalcLos(true)" class="mt-1 text-[11px] text-teal-700 underline">คำนวณจากวันที่ Admit → วันเก็บ</button>
+              <button type="button" id="drawerLosCalc" onclick="autoCalcLos(true)" class="mt-1 text-[11px] text-teal-700 underline">คำนวณจากวันที่ Admit → วันเก็บ</button>
             </div>
             <div class="bg-white p-2.5 rounded-lg border border-purple-100">
               <label for="editOrigin" class="text-slate-500 block mb-1">แหล่งติดเชื้อ</label>
@@ -639,41 +677,50 @@
             <label for="editIcNote" class="text-slate-500 block mb-1">IC note <span class="text-slate-400">(วันที่แจ้งวอร์ด/IC การประสานแยกโรค ข้อควรระวังเวรถัดไป)</span></label>
             <textarea id="editIcNote" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white"></textarea>
           </div>
-        </div>
+        </section>
 
-        <div class="rounded-xl border border-slate-200 p-4 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="font-bold text-slate-800 text-sm">ไฟล์ผลที่แนบ</h4>
-            <label class="px-2.5 py-1 rounded-lg border border-slate-300 text-[11px] font-semibold cursor-pointer hover:bg-slate-100 transition">
-              แนบ / เปลี่ยนไฟล์
-              <input id="drawerImageFile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/*" class="hidden" onchange="onDrawerImagePicked(this)">
-            </label>
-          </div>
-          <div id="drawerImageBox"></div>
-        </div>
-
-        <div class="rounded-xl border border-teal-200 p-4 bg-teal-50/40 space-y-3">
-          <h4 class="font-bold text-teal-950 text-sm">ทวนสอบและติดตามผล</h4>
+        <!-- 5) ติดตามผลและผู้บันทึก -->
+        <section class="rounded-xl border border-teal-200 p-4 bg-teal-50/40">
+          <h4 class="font-bold text-teal-950 text-sm mb-3">ติดตามผลและผู้บันทึก</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block font-semibold text-slate-700 mb-1">สถานะผู้ป่วย / การแยกโรค</label>
               <select id="editFollowupStatus" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white font-semibold"></select>
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">สถานะตรวจทาน</label>
-              <select id="editVerifiedFlag" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white font-semibold">
-                <option value="Pending">Pending (รอตรวจทาน)</option>
-                <option value="Verified">Verified (ยืนยันแล้ว)</option>
-              </select>
+              <label for="editVerifiedBy" class="block font-semibold text-slate-700 mb-1">ผู้บันทึกข้อมูลเชิงลึก <span class="text-rose-600">*</span></label>
+              <input id="editVerifiedBy" type="text" maxlength="100" placeholder="เช่น พย.สมใจ (IC)" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white">
             </div>
           </div>
-        </div>
+        </section>
       </div>
 
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
-        <p id="drawerError" class="hidden mr-auto text-xs font-semibold text-rose-600"></p>
-        <button onclick="closeDrawer()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">ปิด</button>
-        <button onclick="saveDrawerChanges()" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm">บันทึกการเปลี่ยนแปลง</button>
+      <!-- แถบล่าง: สถานะตรวจทาน + ปุ่ม -->
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 space-y-2">
+        <p id="drawerError" class="hidden text-xs font-semibold text-rose-600"></p>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="drawerStatusBadge" class="mr-auto text-[11px] font-semibold leading-snug"></div>
+          <button id="btnDrawerClose" onclick="closeDrawer()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">ปิด</button>
+          <button id="btnDrawerUnverify" onclick="unverifyDrawer()" class="hidden px-4 py-2 rounded-lg border border-rose-200 text-xs font-semibold text-rose-700 hover:bg-rose-50">ยกเลิกการยืนยัน</button>
+          <button id="btnDrawerEdit" onclick="startEditDrawer()" class="hidden px-4 py-2 rounded-lg border border-teal-600 text-xs font-semibold text-teal-700 hover:bg-teal-50">แก้ไข</button>
+          <button id="btnDrawerCancelEdit" onclick="cancelEditDrawer()" class="hidden px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">ยกเลิกการแก้ไข</button>
+          <button id="btnDrawerSave" onclick="saveDrawerChanges()" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm">บันทึกข้อมูล</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save confirm modal -->
+  <div id="saveConfirmModal" class="hidden" style="position:fixed;inset:0;z-index:80;background:rgba(15,23,42,.6);display:none;align-items:center;justify-content:center;padding:16px">
+    <div style="background:#fff;border-radius:16px;max-width:420px;width:100%;box-shadow:0 25px 50px -12px rgba(0,0,0,.4);overflow:hidden">
+      <div style="padding:18px 20px 8px">
+        <h3 style="font-size:16px;font-weight:700;color:#0f172a">ยืนยันการบันทึกข้อมูล?</h3>
+        <p style="font-size:12px;color:#64748b;margin-top:4px">ตรวจสอบความถูกต้องก่อนบันทึก เมื่อบันทึกแล้วเคสจะเปลี่ยนเป็น <b style="color:#047857">Verified</b> อัตโนมัติ</p>
+      </div>
+      <dl id="saveConfirmBody" style="margin:8px 20px 4px;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-size:12px"></dl>
+      <div style="display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid #e2e8f0;margin-top:12px;background:#f8fafc">
+        <button type="button" onclick="closeSaveConfirm()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">กลับไปแก้ไข</button>
+        <button type="button" onclick="commitSaveDrawer()" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm">ยืนยันบันทึก</button>
       </div>
     </div>
   </div>
@@ -840,7 +887,10 @@
     // ===== รายการอ้างอิงจากชีต (MDRO_Surveillance_DB) =====
     // ถ้า Apps Script ส่ง data.lists กลับมา รายการเหล่านี้จะถูกแทนที่อัตโนมัติ
     let WARD_LIST = ['ตึกหญิง', 'ตึกชาย', 'ER อุบัติเหตุและฉุกเฉิน', 'NCD คลินิกดอกลำดวน', 'OPD จุดซักประวัติ', 'LR ห้องคลอด', 'OR ห้องผ่าตัด', 'ARI คลินิกไข้หวัด', 'LAB'];
-    let STATUS_LIST = ['Admit - รอประสานตึก', 'Admit - แยกโรคแล้ว', 'จำหน่ายแล้ว'];
+    // สถานะมาตรฐาน (มีเสมอ ไม่ว่าชีตจะมีรายการอะไร) — ค่าที่ผู้ใช้พิมพ์เพิ่มจะต่อท้ายรายการนี้
+    const DEFAULT_STATUS_LIST = ['Admit-รอประสานตึก/IC', 'Admit-แยกโรค/ปฏิบัติตามมาตรการ IC', 'จำหน่ายแล้ว-Dead', 'จำหน่ายแล้ว-กลับบ้าน', 'จำหน่ายแล้ว-Refers'];
+    const DEFAULT_STATUS = DEFAULT_STATUS_LIST[0];
+    let STATUS_LIST = [...DEFAULT_STATUS_LIST];
     const OTHER_VAL = '__OTHER__';
     // เพิ่มตัวเลือก "อื่น ๆ (ระบุเอง)" ให้ select ใด ๆ + ช่องพิมพ์ id+'Other'
     function ensureOther(id) {
@@ -855,8 +905,10 @@
       if (!inp) {
         inp = document.createElement('input');
         inp.type = 'text'; inp.id = id + 'Other'; inp.maxLength = 100;
-        inp.placeholder = 'พิมพ์ค่าที่ต้องการ';
-        inp.className = 'hidden mt-1.5 w-full rounded-lg border border-teal-400 px-2.5 py-1.5 bg-white text-xs';
+        inp.placeholder = 'พิมพ์ค่าใหม่ แล้วกด Enter';
+        inp.className = 'hidden mt-1.5 w-full rounded-lg border border-teal-400 px-3 py-2 bg-white text-xs';
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); commitOther(id); } });
+        inp.addEventListener('change', () => commitOther(id));
         el.insertAdjacentElement('afterend', inp);
         el.addEventListener('change', () => {
           const on = el.value === OTHER_VAL;
@@ -864,6 +916,12 @@
           if (on) inp.focus();
         });
       }
+    }
+    // พิมพ์ค่าใหม่เสร็จ → ใส่เป็นตัวเลือกและเลือกให้ทันที (ไม่ค้างที่ค่าเริ่มต้น)
+    function commitOther(id) {
+      const inp = document.getElementById(id + 'Other');
+      const v = inp ? inp.value.trim().replace(/\s+/g, ' ') : '';
+      if (v) setSelVal(id, v);
     }
     function selVal(id) {
       const el = document.getElementById(id);
@@ -890,7 +948,7 @@
       if (!value || arr.includes(value)) return;
       arr.push(value);
       if (gasEndpoint) {
-        fetch(gasEndpoint, { method: 'POST', body: JSON.stringify({ action: 'addListItem', list: listName, value }) })
+        fetch(gasEndpoint, { method: 'POST', body: JSON.stringify({ action: 'addListItem', list: listName, value, pass: getDeepPass() }) })
           .then(r => r.json().catch(() => ({})))
           .then(d => { if (d && d.status === 'error') console.warn('addListItem:', d.message); })
           .catch(err => console.warn('addListItem error:', err));
@@ -910,11 +968,21 @@
     const MDRO_COLORS = { 'CRE': '#e11d48', 'CRAB': '#ea580c', 'VRE': '#c026d3', 'CRPA': '#0d9488', 'MRSA': '#ca8a04', 'ESBL': '#0ea5e9' };
 
     const escAttr = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    // ช่องที่พิมพ์ค่าใหม่เองได้ (มีตัวเลือก "อื่น ๆ")
+    const OTHER_IDS = ['editFollowupStatus', 'newWard', 'newSpecimen', 'newOrganism'];
     function fillSelect(id, arr, firstHtml) {
       const el = document.getElementById(id);
       if (!el) return;
       const cur = el.value;
-      el.innerHTML = (firstHtml || '') + arr.map(x => `<option value="${escAttr(x)}">${escAttr(x)}</option>`).join('');
+      const withOther = OTHER_IDS.includes(id);
+      el.innerHTML = (firstHtml || '') + arr.map(x => `<option value="${escAttr(x)}">${escAttr(x)}</option>`).join('')
+        + (withOther ? `<option value="${OTHER_VAL}">➕ อื่น ๆ (ระบุเอง)</option>` : '');
+      // ซิงก์อัตโนมัติทุก 30 วินาทีสร้างรายการใหม่ → ต้องคงค่าที่ผู้ใช้เลือก/พิมพ์เองไว้ ไม่ให้เด้งกลับเป็นค่าแรก
+      if (withOther && cur && cur !== OTHER_VAL && !arr.includes(cur)) {
+        const o = document.createElement('option');
+        o.value = cur; o.textContent = cur;
+        el.insertBefore(o, [...el.options].find(x => x.value === OTHER_VAL));
+      }
       if ([...el.options].some(o => o.value === cur)) el.value = cur;
     }
     function populateLists() {
@@ -939,7 +1007,7 @@
       if (Array.isArray(l.Organism_List) && l.Organism_List.length) ORGANISM_LIST = l.Organism_List;
       if (Array.isArray(l.MDRO_List) && l.MDRO_List.length) MDRO_LIST = l.MDRO_List;
       if (Array.isArray(l.Drug_List) && l.Drug_List.length) DRUG_LIST = l.Drug_List;
-      if (Array.isArray(l.Status_List) && l.Status_List.length) STATUS_LIST = l.Status_List;
+      if (Array.isArray(l.Status_List) && l.Status_List.length) STATUS_LIST = [...new Set([...DEFAULT_STATUS_LIST, ...l.Status_List])];
       populateLists();
     }
 
@@ -1060,13 +1128,13 @@
                 Admit_Date: normalizeDate(r.Admit_Date),
                 LOS_Days: (r.LOS_Days === 0 || r.LOS_Days) ? r.LOS_Days : '',
                 Origin: (r.Origin === 'HAI' || r.Origin === 'CAI') ? r.Origin : 'ยังไม่จำแนก',
-                Patient_Status: String(r.Patient_Status || '').trim() || 'Admit - รอประสานตึก',
+                Patient_Status: String(r.Patient_Status || '').trim() || DEFAULT_STATUS,
                 Record_ID: r.Record_ID || '',
                 Clinical_Summary: r.Clinical_Summary || '',
                 Presenting_Symptoms: r.Presenting_Symptoms || '',
                 Diagnosis: r.Diagnosis || '',
                 IC_Note: r.IC_Note || '',
-                Repeat_Count: hnCounts[r.HN] || 1
+                Repeat_Count: r.Repeat_Count || hnCounts[r.HN] || 1
               }));
               renderAll();
             }
@@ -1102,11 +1170,10 @@
       document.getElementById('connectionView').classList.toggle('hidden', tab !== 'connection');
     }
 
-    // PDPA helper: mask HN by default unless toggled off
+    // PDPA: เลข HN บนตารางหลักแสดงเพียงบางส่วนเสมอ (เลขเต็มดูได้ในข้อมูลเชิงลึกเท่านั้น)
     function formatHn(hn) {
       if (!hn) return '-';
       const str = String(hn);
-      if (!document.getElementById('pdpaMaskToggle').checked) return str;
       if (str.length <= 3) return '***';
       return str.slice(0, 3) + 'X'.repeat(Math.max(2, str.length - 3));
     }
@@ -1145,7 +1212,7 @@
       if (hasFilter) {
         const parts = [];
         if (v !== 'ALL') parts.push(v);
-        if (ps !== 'ALL') parts.push({ ACTIVE: 'ยังนอน รพ.', WAIT: 'รอประสานตึก', ISO: 'แยกโรคแล้ว', DC: 'จำหน่ายแล้ว' }[ps]);
+        if (ps !== 'ALL') parts.push({ ACTIVE: 'ยังนอน รพ.', WAIT: 'รอประสานตึก', ISO: 'แยกโรค/ปฏิบัติตามมาตรการ IC', DC: 'จำหน่ายแล้ว' }[ps]);
         if (w !== 'ALL') parts.push(w);
         if (m !== 'ALL') parts.push(m);
         if (urgencyFilter !== 'ALL') parts.push({ URGENT: 'เร่งด่วน', HIGH: 'ด่วน', NORMAL: 'ปกติ' }[urgencyFilter]);
@@ -1166,7 +1233,7 @@
           const st = String(r.Patient_Status || '');
           if (ps === 'ACTIVE' && !st.startsWith('Admit')) return false;
           if (ps === 'WAIT' && !st.includes('รอประสาน')) return false;
-          if (ps === 'ISO' && !st.includes('แยกโรคแล้ว')) return false;
+          if (ps === 'ISO' && !st.includes('แยกโรค')) return false;
           if (ps === 'DC' && !st.includes('จำหน่าย')) return false;
         }
         if (w !== 'ALL' && r.Ward !== w) return false;
@@ -1583,14 +1650,7 @@
       document.getElementById('caseTableBody').innerHTML = sorted.length
         ? sorted.map(r => {
             const isPending = r.Verified_Flag === 'Pending';
-            const drugs = String(r.Resistant_Drugs || '').split(/\s*,\s*/).map(x => x.trim()).filter(Boolean);
-            const DRUG_SHOW = 3;
-            const drugHtml = !drugs.length
-              ? '<span class="text-slate-400">-</span>'
-              : escAttr(drugs.slice(0, DRUG_SHOW).join(', '))
-                + (drugs.length > DRUG_SHOW
-                  ? `<span class="hidden">, ${escAttr(drugs.slice(DRUG_SHOW).join(', '))}</span> <button type="button" class="more-chip" onclick="const s=this.previousElementSibling;const h=s.classList.toggle('hidden');this.textContent=h?'+${drugs.length - DRUG_SHOW} รายการ':'ย่อ'">+${drugs.length - DRUG_SHOW} รายการ</button>`
-                  : '');
+            const drugCount = String(r.Resistant_Drugs || '').split(/\s*,\s*/).map(x => x.trim()).filter(Boolean).length;
             const wm = /^([A-Za-z]{2,5})\s+(.+)$/.exec(String(r.Ward || ''));
             const wardHtml = wm
               ? `<div class="font-bold text-slate-900">${escAttr(wm[1])}</div><div class="cell-sub">${escAttr(wm[2])}</div>`
@@ -1598,7 +1658,7 @@
             const stRaw = String(r.Patient_Status || '');
             const stShort = stRaw.replace(/^Admit\s*-\s*/, '');
             const stCls = stRaw.includes('รอประสาน') ? 'bg-rose-50 text-rose-700 border border-rose-200'
-              : stRaw.includes('แยกโรคแล้ว') ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+              : stRaw.includes('แยกโรค') ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
               : 'bg-slate-100 text-slate-700 border border-slate-200';
             const hasLos = (r.LOS_Days === 0 || r.LOS_Days) && r.LOS_Days !== '';
             return `
@@ -1619,13 +1679,7 @@
                   <div class="cell-sub">${escAttr(r.Specimen_Type || '-')}</div>
                 </td>
                 <td>
-                  <div class="flex items-center gap-2 mb-1">${mdroBadgeHtml(r.MDRO_Group)}${drugs.length ? `<span class="cell-sub nowrap">ดื้อ ${drugs.length} ชนิด</span>` : ''}</div>
-                  <div class="text-[11px] text-rose-700 font-medium leading-snug">${drugHtml}</div>
-                </td>
-                <td class="tc">
-                  ${r.Result_Image
-                    ? `<button onclick="requestImage(${r.id})" class="file-btn"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>ดูไฟล์ <span class="px-1 rounded bg-teal-600 text-white text-[10px] font-bold">${fileTag(r.Result_Image)}</span></button>`
-                    : '<span class="cell-sub">ไม่มีไฟล์ผล</span>'}
+                  <div class="flex items-center gap-2">${mdroBadgeHtml(r.MDRO_Group)}${drugCount ? `<span class="cell-sub nowrap">ดื้อ ${drugCount} ชนิด</span>` : ''}</div>
                 </td>
                 <td class="tc">
                   ${isPending
@@ -1645,7 +1699,7 @@
               </tr>
             `;
           }).join('')
-        : '<tr><td colspan="9" class="py-8 text-center text-slate-400">ไม่พบข้อมูลตามเงื่อนไขที่เลือก</td></tr>';
+        : '<tr><td colspan="8" class="py-8 text-center text-slate-400">ไม่พบข้อมูลตามเงื่อนไขที่เลือก</td></tr>';
     }
 
     // PDPA Passcode Gate before opening deep-dive clinical data
@@ -1664,20 +1718,137 @@
       document.getElementById('passcodeModal').classList.add('hidden');
     }
 
+    // รหัสที่ปลดล็อกสำเร็จ เก็บในหน่วยความจำเท่านั้น ใช้ส่งให้ Apps Script ตรวจซ้ำฝั่งเซิร์ฟเวอร์ (60 นาที)
+    let deepPass = '', deepPassAt = 0;
+    function getDeepPass() { return (deepPass && Date.now() - deepPassAt < 60 * 60 * 1000) ? deepPass : ''; }
+    // Apps Script ฉบับเก่าไม่รู้จักคำสั่งใหม่ → ใช้ข้อมูลที่หน้าเว็บมีอยู่แทน (ไม่ให้ระบบพัง ระหว่างอัปเกรดทีละฝั่ง)
+    const isUnsupported = d => !!(d && d.status === 'error' && /ไม่รองรับคำสั่ง/.test(d.message || ''));
+
+    // ชื่อคอลัมน์ในชีตอาจต่างกันเล็กน้อย จึงลองหลายชื่อ (ถ้าชื่อหัวตารางของคุณไม่อยู่ในรายการ ให้เพิ่มที่นี่)
+    const PATIENT_FIELD_ALIASES = {
+      Prefix:     ['Prefix', 'Title', 'Name_Prefix', 'Patient_Prefix', 'คำนำหน้า', 'คำนำหน้าชื่อ'],
+      First_Name: ['First_Name', 'FirstName', 'Patient_FirstName', 'Name', 'ชื่อ'],
+      Last_Name:  ['Last_Name', 'LastName', 'Surname', 'Patient_LastName', 'นามสกุล', 'สกุล'],
+      Age:        ['Age', 'Patient_Age', 'อายุ']
+    };
+    function pickField(obj, aliases) {
+      for (const k of aliases) {
+        if (obj && obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '') return String(obj[k]).trim();
+      }
+      return '';
+    }
+    function applyPatientIdentity(rec, d) {
+      // Patient_Name ช่องเดียว (ชื่อ+สกุล) → แยกที่ช่องว่างแรก ถ้าไม่มีคอลัมน์แยก
+      let fn = pickField(d, PATIENT_FIELD_ALIASES.First_Name);
+      let ln = pickField(d, PATIENT_FIELD_ALIASES.Last_Name);
+      const full = pickField(d, ['Patient_Name', 'Full_Name', 'FullName', 'ชื่อ-สกุล']);
+      if (full && !ln) { const i = full.indexOf(' '); fn = i > 0 ? full.slice(0, i) : full; ln = i > 0 ? full.slice(i + 1).trim() : ''; }
+      rec.Prefix = pickField(d, PATIENT_FIELD_ALIASES.Prefix);
+      rec.First_Name = fn; rec.Last_Name = ln;
+      rec.Age = pickField(d, PATIENT_FIELD_ALIASES.Age);
+    }
+
+    // ดึงข้อมูลเชิงลึกของเคสจากเซิร์ฟเวอร์ (หน้าเว็บหลักไม่ได้รับข้อมูลนี้) ต้องมีรหัสผ่านที่ถูกต้อง
+    async function loadCaseDetail(id) {
+      const rec = mdroRecords.find(r => r.id === id);
+      if (!rec) return false;
+      if (!gasEndpoint) return true; // โหมดทดลอง (ไม่เชื่อมชีต)
+      try {
+        const res = await fetch(gasEndpoint, { method: 'POST', body: JSON.stringify({ action: 'detail', rowNumber: id, pass: getDeepPass() }) });
+        const data = await res.json();
+        if (isUnsupported(data)) return true;
+        if (!data || data.status !== 'ok' || !data.record) throw new Error((data && data.message) || 'ดึงข้อมูลเชิงลึกไม่สำเร็จ');
+        const d = data.record;
+        rec.HN = d.HN || rec.HN;
+        applyPatientIdentity(rec, d);
+        rec.Verified_By = String(d.Verified_By || '').trim();
+        rec.Verified_At = String(d.Verified_At || '').trim();
+        rec.Admit_Date = normalizeDate(d.Admit_Date);
+        rec.LOS_Days = (d.LOS_Days === 0 || d.LOS_Days) ? d.LOS_Days : '';
+        rec.Origin = (d.Origin === 'HAI' || d.Origin === 'CAI') ? d.Origin : 'ยังไม่จำแนก';
+        rec.Patient_Status = String(d.Patient_Status || '').trim() || rec.Patient_Status || DEFAULT_STATUS;
+        rec.Clinical_Summary = d.Clinical_Summary || '';
+        rec.Presenting_Symptoms = d.Presenting_Symptoms || '';
+        rec.Diagnosis = d.Diagnosis || '';
+        rec.IC_Note = d.IC_Note || '';
+        return true;
+      } catch (e) {
+        alert('เปิดข้อมูลเชิงลึกไม่ได้: ' + (e && e.message ? e.message : e));
+        return false;
+      }
+    }
+
     async function verifyPasscode() {
       const entered = document.getElementById('passcodeInput').value;
       let ok = false;
       try { ok = (await sha256Hex(PASSCODE_SALT + entered)) === PASSCODE_HASH; } catch (e) { console.warn('crypto unavailable', e); }
       if (ok) {
+        deepPass = entered; deepPassAt = Date.now();
         const id = pendingCaseIdForUnlock;
         const action = pendingAction;
         closePasscodeModal();
         if (action === 'export') exportCsv();
         else if (action === 'image') openImageViewer(id);
-        else openDrawer(id);
+        else if (await loadCaseDetail(id)) openDrawer(id);
       } else {
         document.getElementById('passcodeError').classList.remove('hidden');
       }
+    }
+
+    // ===== ข้อมูลเชิงลึก: โหมดฟอร์ม =====
+    // new = เคส Pending (กรอกได้) | locked = Verified แล้ว (อ่านอย่างเดียว) | edit = กำลังแก้ไขเคสที่ Verified
+    let drawerMode = 'new';
+    const DRAWER_FIELDS = ['editAdmitDate', 'editLos', 'editOrigin', 'editSymptoms', 'editDx', 'editClinicalSummary',
+      'editIcNote', 'editFollowupStatus', 'editFollowupStatusOther', 'editVerifiedBy', 'drawerImageFile', 'drawerLosCalc'];
+
+    function setDrawerMode(mode) {
+      drawerMode = mode;
+      const lock = mode === 'locked';
+      DRAWER_FIELDS.forEach(id => { const el = document.getElementById(id); if (el) el.disabled = lock; });
+      document.getElementById('drawerImageLabel').classList.toggle('lock-dim', lock);
+      const show = (id, on) => document.getElementById(id).classList.toggle('hidden', !on);
+      show('btnDrawerEdit', mode === 'locked');
+      show('btnDrawerUnverify', mode === 'locked');
+      show('btnDrawerCancelEdit', mode === 'edit');
+      show('btnDrawerSave', mode !== 'locked');
+      renderDrawerBadge();
+    }
+
+    function renderDrawerBadge() {
+      const rec = mdroRecords.find(r => r.id === selectedCaseId);
+      const el = document.getElementById('drawerStatusBadge');
+      if (!rec || !el) return;
+      const pill = (bg, fg, bd, txt) => `<span class="drawer-pill" style="background:${bg};color:${fg};border-color:${bd}">${txt}</span>`;
+      const hint = t => `<div style="color:#64748b;font-weight:400;margin-top:4px">${t}</div>`;
+      if (drawerMode === 'new') {
+        el.innerHTML = pill('#fffbeb', '#92400e', '#fde68a', 'สถานะ: รอตรวจสอบ (Pending)')
+          + hint('กดบันทึกข้อมูลแล้วจะเปลี่ยนเป็น Verified อัตโนมัติ');
+      } else if (drawerMode === 'edit') {
+        el.innerHTML = pill('#f0f9ff', '#075985', '#bae6fd', 'กำลังแก้ไข (ยังไม่บันทึก)')
+          + hint('กด “ยกเลิกการแก้ไข” เพื่อกลับเป็นค่าเดิม');
+      } else {
+        const who = rec.Verified_By ? ` โดย ${escAttr(rec.Verified_By)}` : '';
+        const when = rec.Verified_At ? ` • ${escAttr(rec.Verified_At)}` : '';
+        el.innerHTML = pill('#ecfdf5', '#065f46', '#a7f3d0', `✓ Verified${who}${when}`);
+      }
+    }
+
+    function fillDrawerForm(rec) {
+      const okDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''));
+      document.getElementById('editAdmitDate').value = okDate(rec.Admit_Date) ? rec.Admit_Date : '';
+      const losEl = document.getElementById('editLos');
+      losEl.value = (rec.LOS_Days === 0 || rec.LOS_Days) && rec.LOS_Days !== '-' ? rec.LOS_Days : '';
+      losEl.dataset.manual = losEl.value !== '' ? '1' : '';
+      document.getElementById('editOrigin').value = (rec.Origin === 'HAI' || rec.Origin === 'CAI') ? rec.Origin : 'ยังไม่จำแนก';
+      document.getElementById('editClinicalSummary').value = rec.Clinical_Summary || '';
+      document.getElementById('editSymptoms').value = rec.Presenting_Symptoms || '';
+      document.getElementById('editDx').value = rec.Diagnosis || '';
+      setSelVal('editFollowupStatus', rec.Patient_Status);
+      document.getElementById('editIcNote').value = rec.IC_Note || '';
+      let lastVerifier = '';
+      try { lastVerifier = localStorage.getItem('mdro_verifier') || ''; } catch (e) {}
+      document.getElementById('editVerifiedBy').value = rec.Verified_By || (rec.Verified_Flag === 'Verified' ? '' : lastVerifier);
+      document.getElementById('drawerError').classList.add('hidden');
     }
 
     function openDrawer(id) {
@@ -1688,31 +1859,21 @@
       document.getElementById('drawerMdroBadge').textContent = rec.MDRO_Group;
       document.getElementById('drawerTitle').textContent = `ข้อมูลเชิงลึกผู้ป่วย HN: ${rec.HN || '-'}`;
       document.getElementById('drawerRecordedBy').textContent = `ผู้บันทึก: ${rec.Recorded_By}`;
+      document.getElementById('dPrefix').textContent = rec.Prefix || '-';
+      document.getElementById('dFirstName').textContent = rec.First_Name || '-';
+      document.getElementById('dLastName').textContent = rec.Last_Name || '-';
+      document.getElementById('dAge').textContent = rec.Age ? (/^\d+(\.\d+)?$/.test(rec.Age) ? rec.Age + ' ปี' : rec.Age) : '-';
       document.getElementById('dCollectionDate').textContent = rec.Collection_Date || '-';
       document.getElementById('dWard').textContent = rec.Ward || '-';
       document.getElementById('dSpecimen').textContent = rec.Specimen_Type || '-';
       document.getElementById('dOrganism').textContent = rec.Organism || '-';
-      document.getElementById('dOrigin').textContent = rec.Origin || 'ยังไม่จำแนก';
       document.getElementById('dDrugs').textContent = rec.Resistant_Drugs || '-';
-
-      const okDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''));
-      document.getElementById('editAdmitDate').value = okDate(rec.Admit_Date) ? rec.Admit_Date : '';
-      const losEl = document.getElementById('editLos');
-      losEl.value = (rec.LOS_Days === 0 || rec.LOS_Days) && rec.LOS_Days !== '-' ? rec.LOS_Days : '';
-      losEl.dataset.manual = losEl.value !== '' ? '1' : '';
-      document.getElementById('editOrigin').value = (rec.Origin === 'HAI' || rec.Origin === 'CAI') ? rec.Origin : 'ยังไม่จำแนก';
-      document.getElementById('editClinicalSummary').value = rec.Clinical_Summary || '';
-      document.getElementById('editSymptoms').value = rec.Presenting_Symptoms || '';
-      document.getElementById('editDx').value = rec.Diagnosis || '';
       document.getElementById('dRepeat').textContent = (rec.Repeat_Count && rec.Repeat_Count > 1) ? `พบซ้ำ (${rec.Repeat_Count} ครั้ง)` : 'ครั้งแรก';
-      document.getElementById('drawerError').classList.add('hidden');
 
-      document.getElementById('editVerifiedFlag').value = rec.Verified_Flag;
-      setSelVal('editFollowupStatus', rec.Patient_Status);
-      document.getElementById('editIcNote').value = rec.IC_Note || '';
-
+      fillDrawerForm(rec);
       drawerImageDraft = null;
       renderDrawerImage(rec.Result_Image);
+      setDrawerMode(rec.Verified_Flag === 'Verified' ? 'locked' : 'new');
       document.getElementById('patientDrawer').classList.remove('hidden');
     }
 
@@ -1720,6 +1881,45 @@
       document.getElementById('patientDrawer').classList.add('hidden');
       selectedCaseId = null;
       drawerImageDraft = null;
+    }
+
+    function startEditDrawer() { setDrawerMode('edit'); }
+
+    function cancelEditDrawer() {
+      const rec = mdroRecords.find(r => r.id === selectedCaseId);
+      if (!rec) return;
+      drawerImageDraft = null;
+      fillDrawerForm(rec);
+      renderDrawerImage(rec.Result_Image);
+      setDrawerMode('locked');
+    }
+
+    // ส่งการแก้ไขไปชีต (ใช้ร่วมกันทั้งปุ่มบันทึกและปุ่มยกเลิกการยืนยัน)
+    function persistUpdate(rec, updates) {
+      if (!gasEndpoint) return;
+      fetch(gasEndpoint, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'update', pass: getDeepPass(), rowNumber: rec.id, recordId: rec.Record_ID || '', updates })
+      })
+        .then(r => r.json().catch(() => ({})))
+        .then(d => {
+          if (d && d.status === 'error') alert('บันทึกลงชีตไม่สำเร็จ: ' + d.message + '\nข้อมูลบนหน้าจอจะกลับเป็นค่าเดิมเมื่อรีเฟรช กรุณาเปิดข้อมูลเชิงลึกใหม่แล้วบันทึกอีกครั้ง');
+          else if (d && d.skipped && d.skipped.length) alert('บันทึกแล้ว แต่บางช่องไม่ถูกเก็บ (ไม่มีคอลัมน์ในชีต): ' + d.skipped.join(', '));
+        })
+        .catch(err => { console.warn('GAS update error:', err); alert('เชื่อมต่อ Google Sheets ไม่ได้ ข้อมูลที่แก้ยังไม่ถูกบันทึก'); });
+    }
+
+    // ยกเลิกการยืนยัน: กลับเป็น Pending (ล้างชื่อผู้บันทึกเชิงลึก/เวลา) ข้อมูลอื่นยังอยู่ แก้ไขแล้วบันทึกใหม่ได้
+    function unverifyDrawer() {
+      const rec = mdroRecords.find(r => r.id === selectedCaseId);
+      if (!rec) return;
+      if (!confirm('ยกเลิกการยืนยัน (Verified) เคสนี้?\nเคสจะกลับเป็น Pending เพื่อให้แก้ไขและบันทึกใหม่ได้')) return;
+      rec.Verified_Flag = 'Pending';
+      rec.Verified_By = '';
+      rec.Verified_At = '';
+      persistUpdate(rec, { Verified_Flag: 'Pending', Verified_By: '' });
+      closeDrawer();
+      renderAll();
     }
 
     // คำนวณวันนอนจากวันที่ Admit ถึงวันที่เก็บสิ่งส่งตรวจ (ไม่ทับค่าที่กรอกเอง เว้นแต่กดปุ่มคำนวณ)
@@ -1734,41 +1934,69 @@
       if (d >= 0) { losEl.value = d; losEl.dataset.manual = force ? '1' : ''; }
     }
 
+    // กดบันทึก = ยืนยันเคส (Verified) อัตโนมัติ จึงต้องกรอกข้อมูลชั้นที่ 2 ให้ครบก่อน
     function saveDrawerChanges() {
       const rec = mdroRecords.find(r => r.id === selectedCaseId);
       if (!rec) return;
-      const newVerified = document.getElementById('editVerifiedFlag').value;
       const admit = document.getElementById('editAdmitDate').value;
       const losRaw = document.getElementById('editLos').value.trim();
       const origin = document.getElementById('editOrigin').value;
-      const errEl = document.getElementById('drawerError');
       const statusVal = selVal('editFollowupStatus');
-      if (!statusVal) {
-        errEl.textContent = 'กรุณาระบุสถานะผู้ป่วย / การแยกโรค';
+      const verifier = document.getElementById('editVerifiedBy').value.trim().replace(/\s+/g, ' ');
+      const errEl = document.getElementById('drawerError');
+
+      const miss = [];
+      if (!admit) miss.push('วันที่ Admit');
+      if (losRaw === '' || Number(losRaw) < 0) miss.push('วันนอน (LOS)');
+      if (origin !== 'HAI' && origin !== 'CAI') miss.push('แหล่งติดเชื้อ HAI/CAI');
+      if (!statusVal) miss.push('สถานะผู้ป่วย / การแยกโรค');
+      if (!verifier) miss.push('ผู้บันทึกข้อมูลเชิงลึก');
+      if (miss.length) {
+        errEl.textContent = 'ยังบันทึกไม่ได้ กรุณากรอก: ' + miss.join(', ');
         errEl.classList.remove('hidden');
         return;
       }
-
-      // ก่อนเปลี่ยนเป็น Verified ต้องมีข้อมูลชั้นที่ 2 ครบ
-      if (newVerified === 'Verified') {
-        const miss = [];
-        if (!admit) miss.push('วันที่ Admit');
-        if (losRaw === '' || Number(losRaw) < 0) miss.push('วันนอน (LOS)');
-        if (origin !== 'HAI' && origin !== 'CAI') miss.push('แหล่งติดเชื้อ HAI/CAI');
-        if (miss.length) {
-          errEl.textContent = 'ยังเปลี่ยนเป็น Verified ไม่ได้ กรุณากรอก: ' + miss.join(', ');
-          errEl.classList.remove('hidden');
-          return;
-        }
-      }
       errEl.classList.add('hidden');
+      openSaveConfirm(rec, { admit, losRaw, origin, statusVal, verifier });
+    }
 
-      rec.Verified_Flag = newVerified;
+    function openSaveConfirm(rec, v) {
+      const row = (k, val, extra) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 0"><dt style="color:#64748b">${k}</dt><dd style="font-weight:600;color:#0f172a;text-align:right">${escAttr(val)}${extra || ''}</dd></div>`;
+      const isNewStatus = !STATUS_LIST.includes(v.statusVal);
+      document.getElementById('saveConfirmBody').innerHTML =
+        row('HN', rec.HN || '-')
+        + row('วันที่ Admit', v.admit)
+        + row('วันนอน (LOS)', v.losRaw + ' วัน')
+        + row('แหล่งติดเชื้อ', v.origin)
+        + row('สถานะผู้ป่วย', v.statusVal, isNewStatus ? ' <span style="color:#0369a1;font-weight:500">(ใหม่ — จะเพิ่มในรายการ)</span>' : '')
+        + row('ผู้บันทึกข้อมูลเชิงลึก', v.verifier);
+      const m = document.getElementById('saveConfirmModal');
+      m.classList.remove('hidden'); m.style.display = 'flex';
+    }
+    function closeSaveConfirm() {
+      const m = document.getElementById('saveConfirmModal');
+      m.classList.add('hidden'); m.style.display = 'none';
+    }
+
+    function commitSaveDrawer() {
+      closeSaveConfirm();
+      const rec = mdroRecords.find(r => r.id === selectedCaseId);
+      if (!rec) return;
+      const admit = document.getElementById('editAdmitDate').value;
+      const losRaw = document.getElementById('editLos').value.trim();
+      const origin = document.getElementById('editOrigin').value;
+      const statusVal = selVal('editFollowupStatus');
+      const verifier = document.getElementById('editVerifiedBy').value.trim().replace(/\s+/g, ' ');
+
+      rec.Verified_Flag = 'Verified';
+      rec.Verified_By = verifier;
+      rec.Verified_At = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Bangkok' }).slice(0, 16);
+      try { localStorage.setItem('mdro_verifier', verifier); } catch (e) {}
       rec.Patient_Status = statusVal;
       rememberOption('Status_List', STATUS_LIST, statusVal);
       rec.IC_Note = document.getElementById('editIcNote').value;
       rec.Admit_Date = admit;
-      rec.LOS_Days = losRaw === '' ? '' : Number(losRaw);
+      rec.LOS_Days = Number(losRaw);
       rec.Origin = origin;
       rec.Clinical_Summary = document.getElementById('editClinicalSummary').value.trim();
       rec.Presenting_Symptoms = document.getElementById('editSymptoms').value.trim();
@@ -1776,31 +2004,19 @@
       const imageChanged = drawerImageDraft !== null;
       if (imageChanged) rec.Result_Image = drawerImageDraft;
 
-      if (gasEndpoint) {
-        fetch(gasEndpoint, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'update',
-            rowNumber: rec.id,
-            recordId: rec.Record_ID || '',
-            updates: {
-              Verified_Flag: rec.Verified_Flag,
-              Patient_Status: rec.Patient_Status,
-              IC_Note: rec.IC_Note,
-              Admit_Date: rec.Admit_Date,
-              LOS_Days: rec.LOS_Days,
-              Origin: rec.Origin === 'ยังไม่จำแนก' ? '' : rec.Origin,
-              Clinical_Summary: rec.Clinical_Summary,
-              Presenting_Symptoms: rec.Presenting_Symptoms,
-              Diagnosis: rec.Diagnosis,
-              ...(imageChanged ? { Lab_Image: rec.Result_Image } : {})
-            }
-          })
-        })
-          .then(r => r.json().catch(() => ({})))
-          .then(d => { if (d && d.status === 'error') alert('บันทึกลงชีตไม่สำเร็จ: ' + d.message); })
-          .catch(err => console.warn('GAS update error:', err));
-      }
+      persistUpdate(rec, {
+        Verified_Flag: 'Verified',
+        Verified_By: rec.Verified_By,
+        Patient_Status: rec.Patient_Status,
+        IC_Note: rec.IC_Note,
+        Admit_Date: rec.Admit_Date,
+        LOS_Days: rec.LOS_Days,
+        Origin: rec.Origin,
+        Clinical_Summary: rec.Clinical_Summary,
+        Presenting_Symptoms: rec.Presenting_Symptoms,
+        Diagnosis: rec.Diagnosis,
+        ...(imageChanged ? { Lab_Image: rec.Result_Image } : {})
+      });
 
       closeDrawer();
       renderAll();
@@ -1930,13 +2146,19 @@
       if (fetchedImageCache.has(cleanRef)) return fetchedImageCache.get(cleanRef);
       if (!gasEndpoint) throw new Error('ยังไม่ได้เชื่อมชีต จึงเปิดไฟล์จาก Drive ไม่ได้');
 
-      const sep = gasEndpoint.includes('?') ? '&' : '?';
-      const url = `${gasEndpoint}${sep}action=getImage&ref=${encodeURIComponent(cleanRef)}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('GAS ตอบกลับ HTTP ' + res.status);
-      let data;
-      try { data = await res.json(); }
-      catch (e) { throw new Error('GAS ไม่ได้ตอบเป็น JSON — ตรวจสอบว่า Deploy เป็น "Anyone" และ Deploy เวอร์ชันใหม่แล้ว'); }
+      const pass = getDeepPass();
+      if (!pass) throw new Error('รหัสผ่านหมดอายุ กรุณาปิดแล้วเปิดข้อมูลเชิงลึกใหม่');
+      const readJson = async res => {
+        if (!res.ok) throw new Error('GAS ตอบกลับ HTTP ' + res.status);
+        try { return await res.json(); }
+        catch (e) { throw new Error('GAS ไม่ได้ตอบเป็น JSON — ตรวจสอบว่า Deploy เป็น "Anyone" และ Deploy เวอร์ชันใหม่แล้ว'); }
+      };
+      // ส่งแบบ POST เพื่อไม่ให้รหัสผ่านไปอยู่ใน URL
+      let data = await readJson(await fetch(gasEndpoint, { method: 'POST', body: JSON.stringify({ action: 'getImage', ref: cleanRef, pass }) }));
+      if (isUnsupported(data)) { // Apps Script ฉบับเก่า รองรับเฉพาะ GET
+        const sep = gasEndpoint.includes('?') ? '&' : '?';
+        data = await readJson(await fetch(`${gasEndpoint}${sep}action=getImage&ref=${encodeURIComponent(cleanRef)}`));
+      }
       const resolved = (data && (data.imageUrl || data.dataUrl || data.url)) || '';
       if (!resolved || (data && data.status === 'error')) throw new Error((data && data.message) || 'ไม่พบไฟล์ผล');
       const fixed = fixDataMime(resolved, cleanRef);
@@ -2088,11 +2310,11 @@
       setTimeout(() => document.getElementById('passcodeInput').focus(), 50);
     }
 
-    function exportCsv() {
+    async function exportCsv() {
       const cols = [
-        ['Collection_Date', 'วันที่เก็บสิ่งส่งตรวจ'], ['HN', 'HN'], ['Ward', 'วอร์ด'],
+        ['Collection_Date', 'วันที่เก็บสิ่งส่งตรวจ'], ['HN', 'HN'], ['Prefix', 'คำนำหน้า'], ['First_Name', 'ชื่อ'], ['Last_Name', 'นามสกุล'], ['Age', 'อายุ'], ['Ward', 'วอร์ด'],
         ['Specimen_Type', 'ชนิดตัวอย่าง'], ['Organism', 'เชื้อที่พบ'], ['MDRO_Group', 'กลุ่มดื้อยา'],
-        ['Resistant_Drugs', 'ยาที่ดื้อ'], ['Recorded_By', 'ผู้บันทึก'], ['Verified_Flag', 'สถานะตรวจทาน'],
+        ['Resistant_Drugs', 'ยาที่ดื้อ'], ['Recorded_By', 'ผู้บันทึก'], ['Verified_Flag', 'สถานะตรวจทาน'], ['Verified_By', 'ผู้บันทึกข้อมูลเชิงลึก'], ['Verified_At', 'เวลาบันทึกข้อมูลเชิงลึก'],
         ['Admit_Date', 'วันที่ Admit'], ['LOS_Days', 'LOS (วัน)'], ['Origin', 'แหล่งติดเชื้อ (HAI/CAI)'],
         ['Patient_Status', 'สถานะผู้ป่วย'], ['Presenting_Symptoms', 'อาการนำ/แรกรับ'], ['Diagnosis', 'Dx'],
         ['Clinical_Summary', 'สรุปอาการ/หัตถการ'],
@@ -2100,11 +2322,36 @@
       ];
       const esc = v => {
         const t = String(v === undefined || v === null ? '' : v);
-        return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+        const u = /^[=+\-@]/.test(t) && isNaN(Number(t)) ? "'" + t : t;
+        return /[",\n\r]/.test(u) ? '"' + u.replace(/"/g, '""') + '"' : u;
       };
+      // เชื่อมชีตอยู่: ขอข้อมูลเต็มจากเซิร์ฟเวอร์ (หน้าเว็บหลักมี HN แบบปิดบังเท่านั้น) ต้องผ่านรหัสผ่าน
+      let rows = mdroRecords;
+      if (gasEndpoint) {
+        try {
+          const res = await fetch(gasEndpoint, { method: 'POST', body: JSON.stringify({ action: 'export', pass: getDeepPass() }) });
+          const data = await res.json();
+          if (!isUnsupported(data)) {
+            if (!data || data.status !== 'ok' || !Array.isArray(data.records)) throw new Error((data && data.message) || 'ดึงข้อมูลไม่สำเร็จ');
+            rows = data.records.map(r => {
+              const idn = {}; applyPatientIdentity(idn, r);
+              return {
+              ...r, ...idn,
+              Collection_Date: normalizeDate(r.Collection_Date),
+              Admit_Date: normalizeDate(r.Admit_Date),
+              MDRO_Group: normGroup(r.MDRO_Group),
+              Origin: r.Origin || '',
+              Repeat_Count: r.Repeat_Count || 1
+            }; });
+          }
+        } catch (e) {
+          alert('นำออกข้อมูลไม่สำเร็จ: ' + (e && e.message ? e.message : e));
+          return;
+        }
+      }
       const lines = [cols.map(c => esc(c[1])).join(',')];
-      mdroRecords.forEach(r => {
-        lines.push(cols.map(([key]) => esc(key === 'HN' ? formatHn(r.HN) : r[key])).join(','));
+      rows.forEach(r => {
+        lines.push(cols.map(([key]) => esc(r[key])).join(','));
       });
       const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -2166,7 +2413,7 @@
         Admit_Date: '',
         LOS_Days: '',
         Origin: 'ยังไม่จำแนก',
-        Patient_Status: 'Admit - รอประสานตึก',
+        Patient_Status: DEFAULT_STATUS,
         Clinical_Summary: '',
         Presenting_Symptoms: '',
         Diagnosis: '',
