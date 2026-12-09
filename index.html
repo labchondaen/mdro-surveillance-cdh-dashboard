@@ -146,9 +146,12 @@
     .border-indigo-300 { border-color: #a5b4fc; }
     @media (min-width: 640px) { .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     /* ---------- ตารางรายการเคส: คอลัมน์สมดุล อ่านง่าย ---------- */
-    .case-table { width: 100%; min-width: 1060px; table-layout: fixed; border-collapse: collapse; }
-    .case-table th { padding: .7rem .85rem; vertical-align: middle; line-height: 1.25; }
-    .case-table td { padding: .75rem .85rem; vertical-align: middle; }
+    .case-table { width: 100%; min-width: 1120px; table-layout: fixed; border-collapse: collapse; }
+    .case-table th { padding: .8rem 1rem; vertical-align: middle; line-height: 1.3; }
+    .case-table td { padding: .9rem 1rem; vertical-align: middle; }
+    .case-table th:first-child, .case-table td:first-child { padding-left: 1.5rem; }
+    .case-table th:last-child, .case-table td:last-child { padding-right: 1.5rem; }
+    .case-table .drug-cell { display: flex; align-items: center; gap: .5rem; flex-wrap: nowrap; }
     .case-table th.tc, .case-table td.tc { text-align: center; }
     .case-table .nowrap { white-space: nowrap; }
     .case-table .cell-sub { font-size: 11px; color: #64748b; line-height: 1.3; }
@@ -181,6 +184,20 @@
   @media (min-width:640px) { .sm\:grid-cols-4 { grid-template-columns:repeat(4,minmax(0,1fr)); } }
   #patientDrawer .lock-dim { opacity:.4; pointer-events:none; }
 
+  /* ===== ตรวจความครบถ้วนแบบไม่ใช้ * และหน้าต่างยืนยัน ===== */
+  .nc-error{padding:.55rem .75rem;border-radius:.5rem;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;font-weight:600;line-height:1.5}
+  .nc-info{padding:.55rem .75rem;border-radius:.5rem;border:1px solid #a7f3d0;background:#ecfdf5;color:#047857;font-weight:600;line-height:1.5}
+  html.dark .nc-info{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.38);color:#6ee7b7}
+  .nc-invalid{border-color:#e11d48 !important;box-shadow:0 0 0 3px rgba(225,29,72,.14)}
+  .nc-confirm-list{border:1px solid #e2e8f0;border-radius:.6rem;overflow:hidden}
+  .nc-confirm-list > div{display:flex;gap:.75rem;padding:.45rem .75rem;border-bottom:1px solid #f1f5f9}
+  .nc-confirm-list > div:last-child{border-bottom:0}
+  .nc-confirm-list dt{width:6.5rem;flex-shrink:0;color:#64748b}
+  .nc-confirm-list dd{flex:1;min-width:0;font-weight:600;color:#0f172a;word-break:break-word}
+  html.dark .nc-error{background:rgba(244,63,94,.14);border-color:rgba(244,63,94,.38);color:#fda4af}
+  html.dark .nc-confirm-list{border-color:#334155}
+  html.dark .nc-confirm-list > div{border-bottom-color:#1e293b}
+  html.dark .nc-confirm-list dd{color:#e2e8f0}
   /* ===== ฟอร์มเพิ่มเคส (โครงเดียวกับฟอร์มบนแอปชีต) ===== */
   .nc-stepper{display:flex;align-items:stretch;border:1px solid #cbd5e1;border-radius:.5rem;overflow:hidden;background:#fff}
   .nc-stepper input{flex:1;min-width:0;border:0;padding:.45rem .65rem;outline:none;background:transparent}
@@ -579,12 +596,12 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
         <div class="overflow-x-auto">
           <table class="case-table text-left">
             <colgroup>
-              <col style="width:112px"><col style="width:124px"><col style="width:170px"><col>
-              <col style="width:190px"><col style="width:100px"><col style="width:150px"><col style="width:118px">
+              <col style="width:10%"><col style="width:11%"><col style="width:10%"><col style="width:22%">
+              <col style="width:15%"><col style="width:11%"><col style="width:12%"><col style="width:9%">
             </colgroup>
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600">
-                <th>สถานะ</th>
+                <th class="tc">สถานะ</th>
                 <th>วันที่ / HN (ปกปิด)</th>
                 <th>วอร์ด</th>
                 <th>เชื้อ &amp; ตัวอย่าง</th>
@@ -912,14 +929,16 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
         <h3 class="text-sm font-bold">เพิ่มเคสเชื้อดื้อยา</h3>
         <button onclick="closeNewCaseModal()" class="text-slate-400 hover:text-white">✕</button>
       </div>
-      <div class="p-5 space-y-3 text-xs overflow-y-auto">
+      <div id="newFormScroll" class="p-5 space-y-3 text-xs overflow-y-auto">
+        <div id="newFormInfo" class="nc-info hidden" role="status"></div>
+        <div id="newFormError" class="nc-error hidden" role="alert"></div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">วันที่เก็บตัวอย่าง</label>
             <input id="newDate" type="date" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">HN <span class="text-rose-600">*</span></label>
+            <label class="block font-semibold text-slate-700 mb-1">HN</label>
             <input id="newHn" type="text" placeholder="เช่น 67-004512" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
           </div>
         </div>
@@ -949,26 +968,26 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">จุดที่ส่ง <span class="text-rose-600">*</span></label>
+            <label class="block font-semibold text-slate-700 mb-1">จุดที่ส่ง</label>
             <select id="newWard" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></select>
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">ชนิดตัวอย่าง <span class="text-rose-600">*</span></label>
+            <label class="block font-semibold text-slate-700 mb-1">ชนิดตัวอย่าง</label>
             <select id="newSpecimen" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></select>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">เชื้อที่พบ <span class="text-rose-600">*</span></label>
+            <label class="block font-semibold text-slate-700 mb-1">เชื้อที่พบ</label>
             <select id="newOrganism" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></select>
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">ชนิดดื้อยา <span class="text-rose-600">*</span></label>
+            <label class="block font-semibold text-slate-700 mb-1">ชนิดดื้อยา</label>
             <select id="newMdro" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></select>
           </div>
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">รายการดื้อยา <span class="text-rose-600">*</span> <span class="font-normal text-slate-500">(เลือกได้หลายรายการ)</span></label>
+          <label class="block font-semibold text-slate-700 mb-1">รายการดื้อยา <span class="font-normal text-slate-500">(เลือกได้หลายรายการ)</span></label>
           <div id="newDrugField" class="nc-drugfield" onclick="toggleDrugPanel()">
             <div id="newDrugChips" class="nc-chips"></div>
             <button type="button" class="nc-plus" aria-label="เลือกรายการยา" onclick="event.stopPropagation(); toggleDrugPanel()">+</button>
@@ -983,7 +1002,7 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
           </div>
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">แนบภาพ <span class="text-rose-600">*</span> <span class="font-normal text-slate-500">(ถ่ายภาพ / JPG / PNG / PDF ไม่เกิน 5 MB)</span></label>
+          <label class="block font-semibold text-slate-700 mb-1">แนบภาพ <span class="font-normal text-slate-500">(ถ่ายภาพ / JPG / PNG / PDF ไม่เกิน 5 MB)</span></label>
           <label id="newAttach" class="nc-attach">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             <span id="newImageName">แตะเพื่อถ่ายภาพ หรือเลือกไฟล์</span>
@@ -991,13 +1010,29 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
           </label>
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">หน่วยงานผู้บันทึก <span class="text-rose-600">*</span></label>
+          <label class="block font-semibold text-slate-700 mb-1">หน่วยงานผู้บันทึก</label>
           <select id="newRecorder" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></select>
         </div>
       </div>
-      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-end gap-2">
         <button onclick="closeNewCaseModal()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold">ยกเลิก</button>
-        <button onclick="submitNewCase()" class="px-4 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">บันทึก (Pending)</button>
+        <button onclick="submitNewCase('more')" class="px-3.5 py-1.5 rounded-lg border border-teal-600 text-teal-700 hover:bg-teal-50 text-xs font-semibold" title="บันทึกเชื้อนี้ แล้วเพิ่มเชื้ออื่นของผู้ป่วยรายเดิมในสิ่งส่งตรวจเดียวกัน">+ บันทึกแล้วเพิ่มเชื้อ</button>
+        <button onclick="submitNewCase('save')" class="px-4 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ยืนยันก่อนบันทึกเคสใหม่ -->
+  <div id="newCaseConfirm" class="fixed inset-0 z-[60] hidden bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl overflow-hidden">
+      <div class="px-5 pt-5 pb-3">
+        <h3 id="newConfirmTitle" class="text-base font-bold text-slate-900">ยืนยันการบันทึกเคส?</h3>
+        <p id="newConfirmNote" class="text-xs text-slate-500 mt-1">กรุณาตรวจสอบข้อมูลก่อนบันทึก เคสจะอยู่ในสถานะรอทวนสอบ (Pending) จนกว่า IC จะยืนยันผล</p>
+      </div>
+      <dl id="newConfirmList" class="nc-confirm-list mx-5 mb-4 text-xs"></dl>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button id="newConfirmBack" onclick="closeNewCaseConfirm()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold">ตรวจสอบอีกครั้ง</button>
+        <button id="newConfirmOk" onclick="confirmNewCase()" class="px-4 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">ยืนยันบันทึก</button>
       </div>
     </div>
   </div>
@@ -1191,6 +1226,42 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
       }
       if ([...el.options].some(o => o.value === cur)) el.value = cur;
     }
+    // ===== ครั้งที่พบ (Repeat_Count) =====
+    // พบซ้ำ = ผู้ป่วยคนเดิม (HN) พบเชื้อชนิดเดียวกันหลายครั้ง ไม่ว่าสิ่งส่งตรวจจะชนิดเดียวกันหรือต่างกัน
+    // ค่าที่ได้คือ "ลำดับครั้งที่พบ" ของแถวนั้น: 1 = ครั้งแรก, 2 = ครั้งที่สอง, 3 = ครั้งที่สาม ...
+    // หนึ่งครั้ง = หนึ่งการส่งตรวจ (วันที่เก็บ + ชนิดตัวอย่าง) แถวซ้ำของเชื้อเดิมในการส่งตรวจเดียวกันนับเป็นครั้งเดียว
+    function episodeKey(r) {
+      return [String(r.Collection_Date || '').trim().slice(0, 10), String(r.Specimen_Type || '').trim().toLowerCase()].join('|');
+    }
+    function calcRepeatCounts(list) {
+      const clean = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toLowerCase();
+      const groups = {};
+      list.forEach(r => {
+        const hn = String(r.HN === undefined || r.HN === null ? '' : r.HN).trim();
+        if (!hn) return;
+        const gk = hn + '||' + clean(r.Organism);
+        (groups[gk] = groups[gk] || {})[episodeKey(r)] = true;
+      });
+      const order = {};
+      Object.keys(groups).forEach(gk => {
+        const keys = Object.keys(groups[gk]).sort((x, y) => {
+          const dx = x.split('|')[0] || '9999', dy = y.split('|')[0] || '9999';
+          return dx === dy ? (x < y ? -1 : x > y ? 1 : 0) : (dx < dy ? -1 : 1);
+        });
+        order[gk] = {}; keys.forEach((k, i) => { order[gk][k] = i + 1; });
+      });
+      return { get: r => {
+        const hn = String(r.HN === undefined || r.HN === null ? '' : r.HN).trim();
+        const o = hn && order[hn + '||' + clean(r.Organism)];
+        return (o && o[episodeKey(r)]) || 1;
+      } };
+    }
+    function refreshRepeatCounts() {
+      const rc = calcRepeatCounts(mdroRecords);
+      mdroRecords.forEach(r => { r.Repeat_Count = rc.get(r); });
+    }
+    function repeatLabel(n) { return n > 1 ? `พบซ้ำ (ครั้งที่ ${n})` : 'ครั้งแรก'; }
+
     function populateLists() {
       fillSelect('filterWard', WARD_LIST, '<option value="ALL">ทุกวอร์ด</option>');
       fillSelect('filterMdro', MDRO_LIST, '<option value="ALL">ทุกกลุ่ม</option>');
@@ -1313,10 +1384,8 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
           .then(data => {
             if (data && data.lists) applyLists(data.lists);
             if (data && Array.isArray(data.records)) {
-              const hnCounts = {};
-              data.records.forEach(r => {
-                if (r.HN) hnCounts[r.HN] = (hnCounts[r.HN] || 0) + 1;
-              });
+              // ตัวสำรอง: ปกติเซิร์ฟเวอร์ส่ง Repeat_Count (ลำดับครั้งที่พบเชื้อชนิดเดียวกัน) มาให้แล้ว
+              const hnCounts = calcRepeatCounts(data.records);
               data.records.forEach(r => { const st = String(r.Patient_Status || '').trim(); if (st && !STATUS_LIST.includes(st)) STATUS_LIST.push(st); });
               fillSelect('editFollowupStatus', STATUS_LIST); ensureOther('editFollowupStatus');
               mdroRecords = data.records.map((r, idx) => ({
@@ -1341,7 +1410,7 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
                 Presenting_Symptoms: r.Presenting_Symptoms || '',
                 Diagnosis: r.Diagnosis || '',
                 IC_Note: r.IC_Note || '',
-                Repeat_Count: r.Repeat_Count || hnCounts[r.HN] || 1
+                Repeat_Count: r.Repeat_Count || hnCounts.get(r) || 1
               }));
               renderAll();
             }
@@ -1870,7 +1939,7 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
             const los = losForRow(r);
             return `
               <tr class="hover:bg-slate-50/90 transition ${isPending ? 'bg-amber-50/30' : ''}">
-                <td>
+                <td class="tc">
                   ${isPending
                     ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">Pending</span>'
                     : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Verified</span>'}
@@ -1886,7 +1955,7 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
                   <div class="cell-sub">${escAttr(r.Specimen_Type || '-')}</div>
                 </td>
                 <td>
-                  <div class="flex items-center gap-2">${mdroBadgeHtml(r.MDRO_Group)}${drugCount ? `<span class="cell-sub nowrap">ดื้อ ${drugCount} ชนิด</span>` : ''}</div>
+                  <div class="drug-cell">${mdroBadgeHtml(r.MDRO_Group)}${drugCount ? `<span class="cell-sub nowrap">ดื้อ ${drugCount} ชนิด</span>` : ''}</div>
                 </td>
                 <td class="tc">
                   ${isPending
@@ -2100,7 +2169,7 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
       setText('dSpecimen', rec.Specimen_Type || '-');
       setText('dOrganism', rec.Organism || '-');
       setText('dDrugs', rec.Resistant_Drugs || '-');
-      setText('dRepeat', (rec.Repeat_Count && rec.Repeat_Count > 1) ? `พบซ้ำ (${rec.Repeat_Count} ครั้ง)` : 'ครั้งแรก');
+      setText('dRepeat', repeatLabel(Number(rec.Repeat_Count) || 1));
 
       fillDrawerForm(rec);
       drawerImageDraft = null;
@@ -2369,7 +2438,7 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
       } else {
         rows.push(row('สัญญาณ cluster', pill('green', 'ไม่พบเคสร่วมใน 14 วัน')));
       }
-      rows.push(row('ประวัติซ้ำ (อัตโนมัติ)', (rec.Repeat_Count && rec.Repeat_Count > 1) ? `พบซ้ำ (${rec.Repeat_Count} ครั้ง)` : 'ครั้งแรก'));
+      rows.push(row('ประวัติซ้ำ (อัตโนมัติ)', repeatLabel(Number(rec.Repeat_Count) || 1)));
       box.innerHTML = `<dl style="margin:0">${rows.join('')}</dl>`;
     }
     function useSuggestedOrigin(v) {
@@ -2798,7 +2867,7 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
         ['Admission_History', 'เคยรักษา รพ. ภายใน 1 ปี'], ['Admission_Infection', 'การติดเชื้อแรกรับ'], ['Device_Log', 'หัตถการ/อุปกรณ์ (วัน)'], ['Surgery_Log', 'การผ่าตัด'], ['Symptom_Log', 'อาการผิดปกติระหว่างรักษา'], ['Abx_Log', 'ยาปฏิชีวนะ (วัน)'], ['Cxr_Log', 'Chest X-ray'], ['HAI_Summary', 'สรุปผลเฝ้าระวัง'], ['HAI_System', 'ติดเชื้อที่ระบบ'], ['HAI_Date', 'วันที่ติดเชื้อ'],
         ['Patient_Status', 'สถานะผู้ป่วย'], ['Presenting_Symptoms', 'อาการนำ/แรกรับ'], ['Diagnosis', 'Dx'],
         ['Clinical_Summary', 'สรุปอาการ/หัตถการ'],
-        ['IC_Note', 'IC note'], ['Repeat_Count', 'จำนวนครั้งที่พบ']
+        ['IC_Note', 'IC note'], ['Repeat_Count', 'ครั้งที่พบเชื้อ (ชนิดเดียวกัน)']
       ];
       const esc = v => {
         const t = String(v === undefined || v === null ? '' : v);
@@ -2917,7 +2986,10 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
     function openNewCaseModal() {
       ['newHn', 'newName', 'newMdro', 'newRecorder', 'newPrefix', 'newDrugSearch', 'newDrugCustom']
         .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-      document.getElementById('newDate').value = todayStr();
+      document.getElementById('newDate').value = ''; // เคสใหม่: ว่างไว้ให้ผู้ใช้เลือกเอง
+      clearNewFormErrors();
+      newCaseSavedOrgs = [];
+      setNewInfo('');
       document.getElementById('newAge').value = 0;
       setAgeUnit('ปี');
       ['newWard', 'newSpecimen', 'newOrganism'].forEach(id => setSelVal(id, ''));
@@ -2929,28 +3001,105 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
     }
 
     function closeNewCaseModal() {
+      closeNewCaseConfirm();
       document.getElementById('newCaseModal').classList.add('hidden');
     }
 
-    async function submitNewCase() {
+    // ---------- ตรวจความครบถ้วน (ไม่แสดง * แต่ไม่ยอมให้บันทึกถ้าข้อมูลไม่ครบ) ----------
+    function clearNewFormErrors() {
+      document.querySelectorAll('#newCaseModal .nc-invalid').forEach(el => el.classList.remove('nc-invalid'));
+      const b = document.getElementById('newFormError');
+      if (b) { b.classList.add('hidden'); b.textContent = ''; }
+    }
+
+    // เอากรอบแดงออกทันทีเมื่อผู้ใช้แก้ช่องนั้น
+    ['input', 'change', 'click'].forEach(ev => document.addEventListener(ev, e => {
+      const t = e.target && e.target.closest ? e.target.closest('#newCaseModal .nc-invalid') : null;
+      if (t) t.classList.remove('nc-invalid');
+    }));
+
+    function validateNewCase() {
+      const checks = [
+        ['วันที่เก็บตัวอย่าง', 'newDate', () => !!document.getElementById('newDate').value],
+        ['HN', 'newHn', () => !!document.getElementById('newHn').value.trim()],
+        ['จุดที่ส่ง', 'newWard', () => !!selVal('newWard')],
+        ['ชนิดตัวอย่าง', 'newSpecimen', () => !!selVal('newSpecimen')],
+        ['เชื้อที่พบ', 'newOrganism', () => !!selVal('newOrganism')],
+        ['ชนิดดื้อยา', 'newMdro', () => !!document.getElementById('newMdro').value],
+        ['รายการดื้อยา (อย่างน้อย 1 รายการ)', 'newDrugField', () => newDrugSel.size > 0],
+        ['แนบภาพ', 'newAttach', () => !!document.getElementById('newImageFile').files[0]],
+        ['หน่วยงานผู้บันทึก', 'newRecorder', () => !!document.getElementById('newRecorder').value]
+      ];
+      clearNewFormErrors();
+      const bad = checks.filter(c => !c[2]());
+      if (!bad.length) return true;
+      bad.forEach(c => { const el = document.getElementById(c[1]); if (el) el.classList.add('nc-invalid'); });
+      const box = document.getElementById('newFormError');
+      box.textContent = 'กรุณากรอกให้ครบ: ' + bad.map(c => c[0]).join(', ');
+      box.classList.remove('hidden');
+      const first = document.getElementById(bad[0][1]);
+      if (first) { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (first.focus && first.tagName !== 'LABEL' && first.tagName !== 'DIV') first.focus({ preventScroll: true }); }
+      return false;
+    }
+
+    // กดบันทึก → ตรวจความครบถ้วน → แสดงหน้าต่างยืนยัน
+    let newCaseMode = 'save';
+    let newCaseSavedOrgs = [];
+    function setNewInfo(msg) {
+      const b = document.getElementById('newFormInfo');
+      if (!b) return;
+      b.textContent = msg || '';
+      b.classList.toggle('hidden', !msg);
+    }
+
+    function submitNewCase(mode) {
+      newCaseMode = mode === 'more' ? 'more' : 'save';
+      if (!validateNewCase()) return;
+      const esc = v => escAttr(String(v || '-'));
+      const person = [document.getElementById('newPrefix').value, document.getElementById('newName').value.trim()].filter(Boolean).join(' ');
+      const img = document.getElementById('newImageFile').files[0];
+      const rows = [
+        ['วันที่เก็บ', fmtThaiDate(document.getElementById('newDate').value)],
+        ['HN', document.getElementById('newHn').value.trim()],
+        ['ชื่อ-นามสกุล', person],
+        ['จุดที่ส่ง', selVal('newWard')],
+        ['ชนิดตัวอย่าง', selVal('newSpecimen')],
+        ['เชื้อที่พบ', selVal('newOrganism')],
+        ['ชนิดดื้อยา', document.getElementById('newMdro').value],
+        ['รายการดื้อยา', newDrugSel.size + ' รายการ'],
+        ['ไฟล์แนบ', img ? img.name : '-'],
+        ['ผู้บันทึก', document.getElementById('newRecorder').value]
+      ];
+      document.getElementById('newConfirmList').innerHTML = rows.map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('');
+      const more = newCaseMode === 'more';
+      document.getElementById('newConfirmTitle').textContent = more ? 'บันทึกเชื้อนี้ แล้วเพิ่มเชื้อถัดไป?' : 'ยืนยันการบันทึกเคส?';
+      document.getElementById('newConfirmNote').textContent = more
+        ? 'ข้อมูลผู้ป่วย สิ่งส่งตรวจ และไฟล์แนบจะคงไว้ให้ ท่านกรอกเฉพาะเชื้อที่พบ ชนิดดื้อยา และรายการดื้อยาของเชื้อถัดไป'
+        : 'กรุณาตรวจสอบข้อมูลก่อนบันทึก เคสจะอยู่ในสถานะรอทวนสอบ (Pending) จนกว่า IC จะยืนยันผล';
+      document.getElementById('newConfirmOk').textContent = more ? 'ยืนยัน แล้วเพิ่มเชื้อ' : 'ยืนยันบันทึก';
+      document.getElementById('newCaseConfirm').classList.remove('hidden');
+    }
+
+    function closeNewCaseConfirm() {
+      document.getElementById('newCaseConfirm').classList.add('hidden');
+    }
+
+    let newCaseSaving = false;
+    async function confirmNewCase() {
+      if (newCaseSaving) return;
+      newCaseSaving = true;
+      const ok = document.getElementById('newConfirmOk');
+      ok.disabled = true; ok.textContent = 'กำลังบันทึก…';
+      try { await saveNewCase(); }
+      finally { newCaseSaving = false; ok.disabled = false; ok.textContent = newCaseMode === 'more' ? 'ยืนยัน แล้วเพิ่มเชื้อ' : 'ยืนยันบันทึก'; }
+    }
+
+    async function saveNewCase() {
       const hn = document.getElementById('newHn').value.trim();
       const imgFile = document.getElementById('newImageFile').files[0];
-      const missing = [];
-      if (!hn) missing.push('HN');
-      if (!selVal('newWard')) missing.push('จุดที่ส่ง');
-      if (!selVal('newSpecimen')) missing.push('ชนิดตัวอย่าง');
-      if (!selVal('newOrganism')) missing.push('เชื้อที่พบ');
-      if (!document.getElementById('newMdro').value) missing.push('ชนิดดื้อยา');
-      if (!newDrugSel.size) { missing.push('รายการดื้อยา (อย่างน้อย 1 รายการ)'); toggleDrugPanel(true); }
-      if (!imgFile) missing.push('แนบภาพ');
-      if (!document.getElementById('newRecorder').value) missing.push('หน่วยงานผู้บันทึก');
-      if (missing.length) {
-        alert('กรุณากรอกให้ครบ: ' + missing.join(', '));
-        return;
-      }
       let resultImage = '';
       try { resultImage = await readAttachment(imgFile); }
-      catch (e) { alert((e && e.message ? e.message + '\n' : '') + 'รองรับไฟล์ PDF (ไม่เกิน 5 MB), JPG และ PNG'); return; }
+      catch (e) { closeNewCaseConfirm(); alert((e && e.message ? e.message + '\n' : '') + 'รองรับไฟล์ PDF (ไม่เกิน 5 MB), JPG และ PNG'); return; }
 
       // ชื่อ-นามสกุลช่องเดียว → แยกที่ช่องว่างแรก (เหมือนที่ระบบอ่านจากชีต)
       const full = document.getElementById('newName').value.trim().replace(/\s+/g, ' ');
@@ -2965,7 +3114,7 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
       const newObj = {
         id: Date.now(),
         Result_Image: resultImage,
-        Collection_Date: document.getElementById('newDate').value || todayStr(),
+        Collection_Date: document.getElementById('newDate').value,
         HN: hn,
         Prefix: document.getElementById('newPrefix').value,
         First_Name: firstName,
@@ -3008,9 +3157,27 @@ html.dark .rep-row{border-bottom-color:#2a3a55}
           .catch(err => console.warn('GAS create error:', err));
       } else {
         mdroRecords.unshift(newObj);
+        refreshRepeatCounts();
         renderAll();
       }
 
+      closeNewCaseConfirm();
+      if (newCaseMode === 'more') {
+        // คงข้อมูลผู้ป่วย/สิ่งส่งตรวจ/ไฟล์แนบไว้ ล้างเฉพาะเชื้อ ชนิดดื้อยา และรายการดื้อยา
+        newCaseSavedOrgs.push(newObj.Organism);
+        setNewInfo(`✓ บันทึกเชื้อที่ ${newCaseSavedOrgs.length} แล้ว: ${newObj.Organism} (${newObj.MDRO_Group}) • ผู้ป่วย HN ${newObj.HN} — กรอกเชื้อถัดไปได้เลย`);
+        setSelVal('newOrganism', '');
+        const og = document.getElementById('newOrganismOther'); if (og) { og.value = ''; og.classList.add('hidden'); }
+        document.getElementById('newMdro').value = '';
+        newDrugSel = new Set();
+        document.getElementById('newDrugSearch').value = '';
+        renderDrugBox();
+        toggleDrugPanel(false);
+        clearNewFormErrors();
+        const sc = document.getElementById('newFormScroll'); if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => { const o = document.getElementById('newOrganism'); if (o) o.focus({ preventScroll: true }); }, 250);
+        return;
+      }
       closeNewCaseModal();
     }
 
