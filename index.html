@@ -212,7 +212,21 @@
   html.dark .nc-attach.has{background:rgba(20,184,166,.14);border-color:rgba(45,212,191,.5);color:#5eead4}
   html.dark .nc-chip{background:rgba(20,184,166,.18);border-color:rgba(45,212,191,.5);color:#5eead4}
   /* ===== ส่วนเฝ้าระวัง IC ในข้อมูลเชิงลึก ===== */
-  .ic-sec{border:1px solid #fecdd3;background:rgba(255,241,242,.45);border-radius:.75rem;padding:1rem}
+  .drawer-body>*{max-width:1180px;margin-left:auto;margin-right:auto}
+.rep-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr)) 30px;gap:.5rem;align-items:end;padding:.5rem 0;border-bottom:1px dashed #e2e8f0}
+.rep-c{grid-column:span 2}
+@media (max-width:640px){.rep-c{grid-column:auto}}
+.rep-row label span{display:block;font-size:11px;color:#64748b;margin-bottom:2px}
+.rep-in{width:100%;border:1px solid #cbd5e1;border-radius:.375rem;padding:.3rem .5rem;font-size:12px;background:#fff}
+.rep-ro{background:#f1f5f9}
+.rep-del{height:30px;border-radius:.375rem;color:#be123c;font-weight:700}.rep-del:hover{background:#fff1f2}
+.rep-add{margin-top:.5rem;font-weight:600;color:#0f766e;font-size:12px}.rep-add:hover{text-decoration:underline}
+.rep-add:disabled,.rep-del:disabled{opacity:.4;cursor:not-allowed}
+.ic-add{margin-top:.5rem;width:100%;border:1px dashed #94a3b8;border-radius:.375rem;padding:.3rem .5rem;font-size:12px;background:transparent}
+html.dark .rep-in{background:#0f172a;border-color:#2a3a55;color:#f1f5f9}
+html.dark .rep-ro{background:#16213a}
+html.dark .rep-row{border-bottom-color:#2a3a55}
+.ic-sec{border:1px solid #fecdd3;background:rgba(255,241,242,.45);border-radius:.75rem;padding:1rem}
   .ic-card{background:#fff;border:1px solid #fecdd3;border-radius:.5rem;padding:.75rem}
   .ic-sub{font-weight:700;color:#9f1239;margin-bottom:.5rem;display:block}
   .ic-checks{display:grid;grid-template-columns:1fr;gap:.35rem .75rem}
@@ -638,7 +652,7 @@
 
   <!-- Patient Deep-Dive Drawer -->
   <div id="patientDrawer" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex justify-end">
-    <div class="bg-white w-full max-w-2xl h-full shadow-2xl flex flex-col overflow-hidden">
+    <div class="bg-white w-full h-full shadow-2xl flex flex-col overflow-hidden">
       <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
         <div>
           <div class="flex items-center gap-2">
@@ -650,7 +664,7 @@
         <button onclick="closeDrawer()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
       </div>
 
-      <div class="p-5 overflow-y-auto flex-1 space-y-4 text-xs">
+      <div class="drawer-body p-5 sm:p-8 overflow-y-auto flex-1 space-y-4 text-[13px]">
 
         <!-- 1) ข้อมูลผู้ป่วย -->
         <section class="rounded-xl border border-slate-200 p-4 bg-white">
@@ -666,7 +680,7 @@
         <!-- 2) ข้อมูลผลตรวจ -->
         <section class="rounded-xl border border-slate-200 p-4 bg-slate-50/70">
           <div class="flex items-center justify-between mb-3">
-            <h4 class="font-bold text-slate-800 text-sm">ข้อมูลผลตรวจ (Raw_MDRO)</h4>
+            <h4 class="font-bold text-slate-800 text-sm">ข้อมูลผลตรวจ</h4>
             <span id="drawerRecordedBy" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-medium">ผู้บันทึก: -</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -699,16 +713,16 @@
         <!-- 4) ข้อมูลการรักษา -->
         <section class="rounded-xl border border-purple-200 p-4 bg-purple-50/40">
           <div class="flex items-center justify-between mb-3 gap-2">
-            <h4 class="font-bold text-purple-950 text-sm">ข้อมูลการรักษา (HOSxP) • ชั้นที่ 2</h4>
-            <span class="text-slate-500 text-right">กรอกครบแล้วกด “บันทึกข้อมูล”</span>
+            <h4 class="font-bold text-purple-950 text-sm">ข้อมูลการรักษา</h4>
+            
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
             <div class="bg-white p-2.5 rounded-lg border border-purple-100">
-              <label for="editAdmitDate" class="text-slate-500 block mb-1">วันที่ Admit <span class="text-rose-600">*</span></label>
+              <label for="editAdmitDate" class="text-slate-500 block mb-1">วันที่ Admit</label>
               <input id="editAdmitDate" type="date" oninput="refreshDrawerCalc()" class="w-full rounded-md border border-slate-300 px-2 py-1 text-xs">
             </div>
             <div class="bg-white p-2.5 rounded-lg border border-purple-100">
-              <label for="editDcDate" class="text-slate-500 block mb-1">วันที่ D/C <span id="dcReq" class="text-rose-600 hidden">*</span></label>
+              <label for="editDcDate" class="text-slate-500 block mb-1">วันที่ D/C</label>
               <input id="editDcDate" type="date" oninput="refreshDrawerCalc()" class="w-full rounded-md border border-slate-300 px-2 py-1 text-xs">
               <span id="dcHint" class="text-[11px] text-slate-400 block mt-1">เปิดเมื่อสถานะ “จำหน่ายแล้ว”</span>
             </div>
@@ -718,7 +732,7 @@
               <span class="text-[11px] text-slate-400 block mt-1">D/C − Admit (ยังนอน = วันนี้ − Admit)</span>
             </div>
             <div class="bg-white p-2.5 rounded-lg border border-purple-100">
-              <label for="editOrigin" class="text-slate-500 block mb-1">แหล่งติดเชื้อ <span class="text-rose-600">*</span></label>
+              <label for="editOrigin" class="text-slate-500 block mb-1">แหล่งติดเชื้อ</label>
               <select id="editOrigin" onchange="refreshDrawerCalc()" class="w-full rounded-md border border-slate-300 px-2 py-1 text-xs bg-white">
                 <option value="ยังไม่จำแนก">ยังไม่จำแนก</option>
                 <option value="HAI">HAI (ในโรงพยาบาล)</option>
@@ -727,9 +741,27 @@
             </div>
           </div>
           <div class="bg-white p-3 rounded-lg border border-purple-100 mb-3">
-            <label class="block font-semibold text-slate-700 mb-1">สถานะผู้ป่วย / การแยกโรค <span class="text-rose-600">*</span></label>
+            <label class="block font-semibold text-slate-700 mb-1">สถานะผู้ป่วย / การแยกโรค</label>
             <select id="editFollowupStatus" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white font-semibold"></select>
           </div>
+          <details class="rounded-lg border border-purple-200 bg-white mb-3">
+            <summary class="cursor-pointer select-none px-3 py-2 font-semibold text-purple-900">เกณฑ์ตัดสิน HAI / CAI <span class="font-normal text-slate-500">(กดเพื่อดูรายละเอียด)</span></summary>
+            <div class="px-4 pb-3 pt-1 text-slate-700 leading-relaxed space-y-1.5">
+              <p>นับวัน Admit เป็นวันนอนที่ 1 แล้วดู “วันเกิดเหตุการณ์” (Date of Event) ของการติดเชื้อ</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><b class="text-sky-700">CAI (Present on Admission)</b> วันเกิดเหตุการณ์อยู่ในช่วง 2 วันก่อน Admit, วัน Admit หรือวันถัดไป (วันนอนที่ 1–2)</li>
+                <li><b class="text-rose-700">HAI</b> วันเกิดเหตุการณ์ตรงกับวันนอนที่ 3 เป็นต้นไป</li>
+                <li>วันเกิดเหตุการณ์ คือวันที่พบองค์ประกอบแรกของเกณฑ์วินิจฉัยภายในกรอบ 7 วัน (วันที่ผลตรวจบวก ±3 วัน) จึงไม่จำเป็นต้องตรงกับวันเก็บเชื้อเสมอไป</li>
+                <li>ผลเพาะเชื้อ/swab คัดกรองตอนแรกรับที่ไม่มีอาการ ไม่นับเป็นการติดเชื้อ ให้เลือก Colonization</li>
+                <li>ทารกแรกเกิด: วันที่ 1–2 = POA, วันที่ 3 ขึ้นไป = HAI</li>
+                <li>SSI ติดตามหลังผ่าตัด 30 หรือ 90 วันตามชนิดหัตถการ • CLABSI/CAUTI ต้องคาอุปกรณ์เกิน 2 วันปฏิทิน ณ วันเกิดเหตุการณ์</li>
+              </ul>
+              <p class="text-slate-500">ค่าที่ระบบแนะนำด้านล่างดูจากวันเก็บเชื้อเท่านั้น ผู้ควบคุมการติดเชื้อต้องยืนยันจากอาการและประวัติอีกครั้ง</p>
+              <p class="text-slate-500">อ้างอิง: CDC/NHSN Patient Safety Component Manual ฉบับ มกราคม 2026
+                <a class="text-teal-700 underline" target="_blank" rel="noopener" href="https://www.cdc.gov/nhsn/pdfs/pscmanual/2psc_identifyinghais_nhsncurrent.pdf">บทที่ 2 (นิยาม POA/HAI)</a> •
+                <a class="text-teal-700 underline" target="_blank" rel="noopener" href="https://www.cdc.gov/nhsn/pdfs/pscmanual/17pscnosinfdef_current.pdf">บทที่ 17 (เกณฑ์แต่ละตำแหน่ง)</a></p>
+            </div>
+          </details>
           <div id="drawerCalcBox" class="ic-calc mb-3"></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
             <div class="bg-white p-3 rounded-lg border border-purple-100">
@@ -741,84 +773,75 @@
               <textarea id="editDx" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white" placeholder="เช่น Pneumonia with respiratory failure"></textarea>
             </div>
           </div>
-          <div class="bg-white p-3 rounded-lg border border-purple-100 mb-3">
-            <label for="editClinicalSummary" class="text-slate-500 block mb-1">สรุปอาการ / หัตถการ <span class="text-slate-400">(เช่น ท่อช่วยหายใจ สายสวนปัสสาวะ แผลผ่าตัด/แผลกดทับ)</span></label>
-            <textarea id="editClinicalSummary" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white"></textarea>
-          </div>
-          <div class="bg-white p-3 rounded-lg border border-purple-100">
+                    <div class="bg-white p-3 rounded-lg border border-purple-100">
             <label for="editIcNote" class="text-slate-500 block mb-1">IC note <span class="text-slate-400">(วันที่แจ้งวอร์ด/IC การประสานแยกโรค ข้อควรระวังเวรถัดไป)</span></label>
-            <textarea id="editIcNote" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white"></textarea>
+            <textarea id="editIcNote" rows="4" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white"></textarea>
           </div>
         </section>
 
         <!-- 4.5) เฝ้าระวังและควบคุมการติดเชื้อ (IC) -->
         <section id="icSection" class="ic-sec space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="font-bold text-rose-950 text-sm">เฝ้าระวังและควบคุมการดื้อยา (IC Surveillance)</h4>
-            <span class="text-slate-500 text-right">ไม่บังคับ • กรอกเท่าที่ทราบ</span>
+          <h4 class="font-bold text-rose-950 text-sm">เฝ้าระวังและควบคุมการดื้อยา (IC Surveillance)</h4>
+
+          <div class="ic-card">
+            <span class="ic-sub">ประวัติก่อนมาและแรกรับ</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label for="editPrevAdm" class="text-slate-500 block mb-1">เคยรักษาในโรงพยาบาลภายใน 1 ปี (เมื่อ / ด้วยโรค)</label>
+                <input id="editPrevAdm" type="text" maxlength="200" placeholder="เช่น ต.ค. 2569 ด้วยโรคปอดอักเสบ หรือ ไม่เคย" class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs bg-white"></div>
+              <div><label for="editAdmInf" class="text-slate-500 block mb-1">ขณะแรกรับมีการติดเชื้อหรือไม่ (อวัยวะ/ระบบ และเชื้อที่พบ)</label>
+                <input id="editAdmInf" type="text" maxlength="200" placeholder="เช่น ไม่มี หรือ มี UTI พบ E. coli" class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs bg-white"></div>
+            </div>
           </div>
 
           <div class="ic-card">
-            <span class="ic-sub">1) จำแนกการติดเชื้อ</span>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
-              <div>
-                <label for="editInfStatus" class="text-slate-500 block mb-1">Infection / Colonization</label>
+            <span class="ic-sub">จำแนกการติดเชื้อ</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div><label for="editInfStatus" class="text-slate-500 block mb-1">Infection / Colonization</label>
                 <select id="editInfStatus" onchange="refreshDrawerCalc()" class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs bg-white">
-                  <option value="">ยังไม่ระบุ</option>
-                  <option value="Infection">Infection (ติดเชื้อ มีอาการ)</option>
-                  <option value="Colonization">Colonization (พาหะ ไม่มีอาการ)</option>
-                </select>
-              </div>
-              <div>
-                <label for="editPurpose" class="text-slate-500 block mb-1">วัตถุประสงค์การส่งตรวจ</label>
+                  <option value="">ยังไม่ระบุ</option><option value="Infection">Infection (ติดเชื้อ มีอาการ)</option><option value="Colonization">Colonization (พาหะ ไม่มีอาการ)</option></select></div>
+              <div><label for="editPurpose" class="text-slate-500 block mb-1">วัตถุประสงค์การส่งตรวจ</label>
                 <select id="editPurpose" class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs bg-white">
-                  <option value="">ยังไม่ระบุ</option>
-                  <option value="Clinical">Clinical culture (สงสัยติดเชื้อ)</option>
-                  <option value="Screening">Active screening (คัดกรอง)</option>
-                </select>
-              </div>
-              <div>
-                <label for="editSite" class="text-slate-500 block mb-1">ตำแหน่งที่ติดเชื้อ</label>
-                <select id="editSite" onchange="refreshDrawerCalc()" class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs bg-white"></select>
-              </div>
+                  <option value="">ยังไม่ระบุ</option><option value="Clinical">Clinical culture (สงสัยติดเชื้อ)</option><option value="Screening">Active screening (คัดกรอง)</option></select></div>
+              <div><label for="editSite" class="text-slate-500 block mb-1">ตำแหน่งที่ติดเชื้อ</label>
+                <select id="editSite" onchange="refreshDrawerCalc()" class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs bg-white"></select></div>
             </div>
-            <span class="text-slate-500 block mb-1">อุปกรณ์/สายที่คาอยู่ ณ ช่วงติดเชื้อ</span>
-            <div id="icDevices" class="ic-checks" onchange="refreshDrawerCalc()"></div>
           </div>
 
+          <div class="ic-card"><span class="ic-sub">หัตถการ / การใช้เครื่องมือในการรักษาพยาบาล</span><div id="logDevice" data-log="Device_Log"></div></div>
+          <div class="ic-card"><span class="ic-sub">บันทึกการผ่าตัด</span><div id="logSurgery" data-log="Surgery_Log"></div></div>
+          <div class="ic-card"><span class="ic-sub">อาการผิดปกติระหว่างรักษาในโรงพยาบาล</span><div id="logSymptom" data-log="Symptom_Log"></div></div>
+          <div class="ic-card"><span class="ic-sub">การใช้ยาปฏิชีวนะ</span><div id="logAbx" data-log="Abx_Log"></div></div>
+          <div class="ic-card"><span class="ic-sub">Chest X-ray</span><div id="logCxr" data-log="Cxr_Log"></div></div>
+
           <div class="ic-card">
-            <span class="ic-sub">2) ปัจจัยเสี่ยง</span>
+            <span class="ic-sub">ปัจจัยเสี่ยง</span>
             <div id="icRisks" class="ic-checks" onchange="refreshDrawerCalc()"></div>
-            <div class="mt-3">
-              <label for="editAbx" class="text-slate-500 block mb-1">ยาปฏิชีวนะที่ได้รับขณะนี้ / ก่อนพบเชื้อ</label>
-              <input id="editAbx" type="text" maxlength="200" placeholder="เช่น Meropenem + Colistin (เริ่ม 5 ธ.ค.)" class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs bg-white">
-            </div>
           </div>
 
           <div class="ic-card">
-            <span class="ic-sub">3) ไทม์ไลน์การแยกโรค</span>
+            <span class="ic-sub">ไทม์ไลน์การแยกโรค</span>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
-              <div>
-                <label for="editReportDate" class="text-slate-500 block mb-1">วันที่แล็บรายงานผล</label>
-                <input id="editReportDate" type="date" oninput="refreshDrawerCalc()" class="w-full rounded-md border border-slate-300 px-2 py-1 text-xs">
-              </div>
-              <div>
-                <label for="editIsoDate" class="text-slate-500 block mb-1">วันที่เริ่มแยกโรค</label>
-                <input id="editIsoDate" type="date" oninput="refreshDrawerCalc()" class="w-full rounded-md border border-slate-300 px-2 py-1 text-xs">
-              </div>
-              <div>
-                <label for="editIsoType" class="text-slate-500 block mb-1">รูปแบบการแยก</label>
-                <select id="editIsoType" class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs bg-white">
-                  <option value="">ยังไม่ระบุ</option>
-                  <option value="ห้องแยกเดี่ยว">ห้องแยกเดี่ยว</option>
-                  <option value="Cohort">Cohort (รวมกลุ่มเชื้อเดียวกัน)</option>
-                  <option value="แยกเตียง/ไม่มีห้องแยก">แยกเตียง (ไม่มีห้องแยก)</option>
-                  <option value="ไม่ต้องแยก">ไม่ต้องแยก (ตามนโยบาย)</option>
-                </select>
-              </div>
+              <div><label for="editReportDate" class="text-slate-500 block mb-1">วันที่แล็บรายงานผล</label>
+                <input id="editReportDate" type="date" oninput="refreshDrawerCalc()" class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs bg-white"></div>
+              <div><label for="editIsoDate" class="text-slate-500 block mb-1">วันที่เริ่มแยกโรค</label>
+                <input id="editIsoDate" type="date" oninput="refreshDrawerCalc()" class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs bg-white"></div>
+              <div><label for="editIsoType" class="text-slate-500 block mb-1">รูปแบบการแยก</label>
+                <select id="editIsoType" class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs bg-white"></select></div>
             </div>
             <span class="text-slate-500 block mb-1">มาตรการที่ดำเนินการแล้ว</span>
             <div id="icMeasures" class="ic-checks"></div>
+          </div>
+
+          <div class="ic-card">
+            <span class="ic-sub">สรุปผลเฝ้าระวัง</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div><label for="editHaiSum" class="text-slate-500 block mb-1">ผลสรุป</label>
+                <select id="editHaiSum" class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs bg-white"><option value="">ยังไม่สรุป</option><option>ไม่มีการติดเชื้อในโรงพยาบาล</option><option>สรุปไม่ได้ / ไม่แน่ใจ</option><option>มีการติดเชื้อในโรงพยาบาล</option></select></div>
+              <div><label for="editHaiSys" class="text-slate-500 block mb-1">ติดเชื้อที่ระบบ/อวัยวะ</label>
+                <input id="editHaiSys" type="text" maxlength="100" class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs bg-white"></div>
+              <div><label for="editHaiDate" class="text-slate-500 block mb-1">เมื่อ (วันที่)</label>
+                <input id="editHaiDate" type="date" class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs bg-white"></div>
+            </div>
           </div>
         </section>
 
@@ -826,7 +849,7 @@
         <section class="rounded-xl border border-teal-200 p-4 bg-teal-50/40">
           <h4 class="font-bold text-teal-950 text-sm mb-3">ผู้บันทึก</h4>
           <div>
-            <label for="editVerifiedBy" class="block font-semibold text-slate-700 mb-1">ผู้บันทึกข้อมูลเชิงลึก <span class="text-rose-600">*</span></label>
+            <label for="editVerifiedBy" class="block font-semibold text-slate-700 mb-1">ผู้บันทึกข้อมูลเชิงลึก</label>
             <input id="editVerifiedBy" type="text" maxlength="100" placeholder="เช่น พย.สมใจ (IC)" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white">
           </div>
         </section>
@@ -1136,7 +1159,7 @@
     let MDRO_LIST = ['ESBL', 'CRAB', 'CRE', 'CRPA', 'VRE', 'MRSA'];
     const PREFIX_LIST = ['นาย', 'นาง', 'นางสาว', 'เด็กชาย', 'เด็กหญิง', 'ทารกชาย', 'ทารกหญิง', 'พระ', 'สามเณร'];
     // รายการตัวเลือกส่วนเฝ้าระวัง IC (ค่าที่บันทึกเป็นข้อความคั่นด้วย ", " ห้ามใส่เครื่องหมายจุลภาคในชื่อรายการ)
-    const IC_SITES = ['UTI (ทางเดินปัสสาวะ)', 'BSI (กระแสเลือด)', 'Pneumonia (ปอดอักเสบ)', 'SSI (แผลผ่าตัด)', 'Skin/Soft tissue (ผิวหนัง/แผล)', 'Intra-abdominal (ช่องท้อง)', 'CNS (ระบบประสาท)', 'อื่น ๆ'];
+    const IC_SITES = ['UTI (ทางเดินปัสสาวะ)', 'BSI (กระแสเลือด)', 'Pneumonia (ปอดอักเสบ)', 'SSI (แผลผ่าตัด)', 'Skin/Soft tissue (ผิวหนัง/แผล)', 'Intra-abdominal (ช่องท้อง)', 'CNS (ระบบประสาท)'];
     const IC_DEVICES = ['ท่อช่วยหายใจ/เครื่องช่วยหายใจ', 'Central line (CVC/PICC)', 'สายสวนปัสสาวะ (Foley)', 'Tracheostomy', 'สายระบาย/ICD', 'ไม่มีอุปกรณ์'];
     const IC_RISKS = ['Admit รพ. ภายใน 90 วัน', 'ได้รับยาปฏิชีวนะ ภายใน 90 วัน', 'ผ่าตัด/หัตถการ ภายใน 30 วัน', 'ส่งต่อจาก รพ.อื่น/สถานพยาบาลระยะยาว', 'พักรักษาใน ICU', 'ล้างไต/เคมีบำบัด/ภูมิคุ้มกันต่ำ', 'เคยพบเชื้อดื้อยามาก่อน', 'แผลกดทับ/แผลเรื้อรัง'];
     const IC_MEASURES = ['ติดป้าย Contact Precautions', 'อุปกรณ์เฉพาะราย', 'ทำความสะอาดจุดสัมผัสบ่อย', 'แจ้งทีมผู้ดูแล/ญาติ', 'แจ้งหน่วยที่รับส่งต่อ (กรณี Refer)', 'ทำความสะอาดห้องหลังจำหน่าย (Terminal)'];
@@ -1190,6 +1213,7 @@
       if (Array.isArray(l.MDRO_List) && l.MDRO_List.length) MDRO_LIST = l.MDRO_List;
       if (Array.isArray(l.Drug_List) && l.Drug_List.length) DRUG_LIST = l.Drug_List;
       if (Array.isArray(l.Status_List) && l.Status_List.length) STATUS_LIST = [...new Set([...DEFAULT_STATUS_LIST, ...l.Status_List])];
+      mergeIcLists(l);
       populateLists();
     }
 
@@ -1952,7 +1976,7 @@
         rec.LOS_Days = (d.LOS_Days === 0 || d.LOS_Days) ? d.LOS_Days : '';
         rec.Origin = (d.Origin === 'HAI' || d.Origin === 'CAI') ? d.Origin : 'ยังไม่จำแนก';
         IC_FIELDS.forEach(k => { rec[k] = String(d[k] === undefined || d[k] === null ? '' : d[k]).trim(); });
-        ['Result_Report_Date', 'Isolation_Start_Date'].forEach(k => { rec[k] = normalizeDate(rec[k]); });
+        ['Result_Report_Date', 'Isolation_Start_Date', 'HAI_Date'].forEach(k => { rec[k] = normalizeDate(rec[k]); });
         rec.Patient_Status = String(d.Patient_Status || '').trim() || rec.Patient_Status || DEFAULT_STATUS;
         rec.Clinical_Summary = d.Clinical_Summary || '';
         rec.Presenting_Symptoms = d.Presenting_Symptoms || '';
@@ -1986,17 +2010,18 @@
     // ===== ข้อมูลเชิงลึก: โหมดฟอร์ม =====
     // new = เคส Pending (กรอกได้) | locked = Verified แล้ว (อ่านอย่างเดียว) | edit = กำลังแก้ไขเคสที่ Verified
     let drawerMode = 'new';
-    const DRAWER_FIELDS = ['editAdmitDate', 'editDcDate', 'editOrigin', 'editSymptoms', 'editDx', 'editClinicalSummary',
+    const DRAWER_FIELDS = ['editAdmitDate', 'editDcDate', 'editOrigin', 'editSymptoms', 'editDx',
       'editIcNote', 'editFollowupStatus', 'editFollowupStatusOther', 'editVerifiedBy', 'drawerImageFile'];
     // ฟิลด์ IC ที่เก็บเป็นข้อความ (ชื่อคอลัมน์ในชีต)
     const IC_FIELDS = ['Infection_Status', 'Culture_Purpose', 'Infection_Site', 'Devices', 'Risk_Factors', 'Current_Antibiotics',
-      'Result_Report_Date', 'Isolation_Start_Date', 'Isolation_Type', 'IC_Measures'];
+      'Result_Report_Date', 'Isolation_Start_Date', 'Isolation_Type', 'IC_Measures',
+      'Admission_History', 'Admission_Infection', 'Device_Log', 'Symptom_Log', 'Abx_Log', 'Surgery_Log', 'Cxr_Log', 'HAI_Summary', 'HAI_System', 'HAI_Date'];
 
     function setDrawerMode(mode) {
       drawerMode = mode;
       const lock = mode === 'locked';
       DRAWER_FIELDS.forEach(id => { const el = document.getElementById(id); if (el) el.disabled = lock; });
-      document.querySelectorAll('#icSection input, #icSection select, #icSection textarea').forEach(el => { el.disabled = lock; });
+      document.querySelectorAll('#icSection input, #icSection select, #icSection textarea, #icSection button').forEach(el => { el.disabled = lock; });
       if (!lock) syncDcState();
       document.getElementById('drawerImageLabel').classList.toggle('lock-dim', lock);
       const show = (id, on) => document.getElementById(id).classList.toggle('hidden', !on);
@@ -2027,23 +2052,28 @@
     }
 
     function fillDrawerForm(rec) {
+      renderIcChecks();
       const okDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''));
       document.getElementById('editAdmitDate').value = okDate(rec.Admit_Date) ? rec.Admit_Date : '';
       document.getElementById('editDcDate').value = okDate(rec.Discharge_Date) ? rec.Discharge_Date : '';
       document.getElementById('editOrigin').value = (rec.Origin === 'HAI' || rec.Origin === 'CAI') ? rec.Origin : 'ยังไม่จำแนก';
-      document.getElementById('editClinicalSummary').value = rec.Clinical_Summary || '';
       document.getElementById('editSymptoms').value = rec.Presenting_Symptoms || '';
       document.getElementById('editDx').value = rec.Diagnosis || '';
       setSelVal('editFollowupStatus', rec.Patient_Status);
       document.getElementById('editIcNote').value = rec.IC_Note || '';
       document.getElementById('editInfStatus').value = rec.Infection_Status || '';
       document.getElementById('editPurpose').value = rec.Culture_Purpose || '';
-      document.getElementById('editSite').value = rec.Infection_Site || '';
-      document.getElementById('editAbx').value = rec.Current_Antibiotics || '';
+      setSelVal('editSite', rec.Infection_Site);
       document.getElementById('editReportDate').value = okDate(rec.Result_Report_Date) ? rec.Result_Report_Date : '';
       document.getElementById('editIsoDate').value = okDate(rec.Isolation_Start_Date) ? rec.Isolation_Start_Date : '';
-      document.getElementById('editIsoType').value = rec.Isolation_Type || '';
-      setChecks('icDevices', rec.Devices); setChecks('icRisks', rec.Risk_Factors); setChecks('icMeasures', rec.IC_Measures);
+      setSelVal('editIsoType', rec.Isolation_Type);
+      setChecks('icRisks', rec.Risk_Factors); setChecks('icMeasures', rec.IC_Measures);
+      Object.keys(LOGS).forEach(n => logFill(n, rec[n]));
+      document.getElementById('editPrevAdm').value = rec.Admission_History || '';
+      document.getElementById('editAdmInf').value = rec.Admission_Infection || '';
+      document.getElementById('editHaiSum').value = rec.HAI_Summary || '';
+      document.getElementById('editHaiSys').value = rec.HAI_System || '';
+      document.getElementById('editHaiDate').value = okDate(rec.HAI_Date) ? rec.HAI_Date : '';
       let lastVerifier = '';
       try { lastVerifier = localStorage.getItem('mdro_verifier') || ''; } catch (e) {}
       document.getElementById('editVerifiedBy').value = rec.Verified_By || (rec.Verified_Flag === 'Verified' ? '' : lastVerifier);
@@ -2155,18 +2185,112 @@
     function checkedVals(container) {
       return [...document.querySelectorAll(`#${container} input:checked`)].map(c => c.value);
     }
+
+
+    // ===== ตัวเลือกที่ผู้ใช้เพิ่มเองได้ (จดจำอัตโนมัติ: Master_Lists + localStorage ในเครื่อง) =====
+    const IC_ISO = ['ห้องแยกเดี่ยว', 'Cohort', 'แยกเตียง/ไม่มีห้องแยก', 'ไม่ต้องแยก'];
+    const DEVICE_LIST = ['สวนปัสสาวะเป็นครั้งคราว', 'คาสายสวนปัสสาวะ (Foley)', 'สวนล้างกระเพาะปัสสาวะ', 'ใส่สาย cut down', 'ใส่สายออกซิเจน', 'ใส่ท่อเจาะคอ (Tracheostomy)', 'ใส่ท่อหลอดลมคอ (ET tube)', 'เครื่องช่วยหายใจ', 'ใส่ท่อ ICD', 'ใส่สาย NG Tube', 'ให้เลือด/ผลิตภัณฑ์ของเลือด', 'ให้ I.V. fluid', 'Central line (CVC/PICC)', 'ทำแผล', 'Panendoscope', 'Cystoscope', 'Bronchoscope', 'Gastroscope', 'Peritoneal dialysis'];
+    const SYMPTOM_LIST = ['ไข้', 'แผลมีหนอง', 'ปัสสาวะขุ่น', 'ถ่ายอุจจาระเหลว'];
+    const ABX_LIST = ['Amoxicillin/Clavulanic Acid', 'Ampicillin/Sulbactam', 'Cefazolin', 'Ceftriaxone', 'Ceftazidime', 'Piperacillin/Tazobactam', 'Meropenem', 'Imipenem', 'Ertapenem', 'Colistin', 'Vancomycin', 'Amikacin', 'Gentamicin', 'Ciprofloxacin', 'Levofloxacin', 'Azithromycin', 'Doxycycline', 'Metronidazole', 'Clindamycin', 'Trimethoprim/Sulfamethoxazole', 'Fosfomycin'];
+    const PROC_LIST = [];
+    const LIST_ARRS = { IC_Site_List: IC_SITES, IC_Risk_List: IC_RISKS, IC_Measure_List: IC_MEASURES, IC_Iso_List: IC_ISO,
+      Device_List: DEVICE_LIST, Symptom_List: SYMPTOM_LIST, Abx_List: ABX_LIST, Procedure_List: PROC_LIST };
+    const LOGS = {
+      Device_Log:  { box: 'logDevice',  list: 'Device_List',    add: 'เพิ่มหัตถการ/อุปกรณ์', cols: [['type', 'ชนิดหัตถการ / อุปกรณ์', 'c'], ['start', 'วันเริ่ม', 'd'], ['stop', 'วันหยุด', 'd'], ['days', 'รวมวัน', 'n']] },
+      Surgery_Log: { box: 'logSurgery', list: 'Procedure_List', add: 'เพิ่มการผ่าตัด', cols: [['type', 'การผ่าตัด (Procedure)', 'c'], ['start', 'วันที่ผ่าตัด', 'd'], ['wound', 'ชนิดของแผล', 'w'], ['surgeon', 'แพทย์', 't'], ['mins', 'ระยะเวลา (นาที)', 'm'], ['asa', 'ASA class', 'a']] },
+      Symptom_Log: { box: 'logSymptom', list: 'Symptom_List',   add: 'เพิ่มอาการ', cols: [['type', 'อาการผิดปกติ', 'c'], ['start', 'ตั้งแต่', 'd'], ['stop', 'ถึง', 'd']] },
+      Abx_Log:     { box: 'logAbx',     list: 'Abx_List',       add: 'เพิ่มยาปฏิชีวนะ', cols: [['type', 'ยาปฏิชีวนะ', 'c'], ['start', 'วันเริ่ม', 'd'], ['stop', 'วันหยุด', 'd'], ['days', 'รวมวัน', 'n']] },
+      Cxr_Log:     { box: 'logCxr',     list: null,             add: 'เพิ่มผล Chest X-ray', cols: [['start', 'วันที่ตรวจ', 'd'], ['type', 'ผล', 'c']] }
+    };
+    Object.keys(LOGS).forEach(k => { LOGS[k].name = k; });
+    function mergeInto(a, b) { (b || []).forEach(x => { x = String(x || '').trim(); if (x && !a.some(y => y.toLowerCase() === x.toLowerCase())) a.push(x); }); }
+    function mergeIcLists(src) { Object.keys(LIST_ARRS).forEach(n => { if (src && Array.isArray(src[n])) mergeInto(LIST_ARRS[n], src[n]); }); }
+    try { mergeIcLists(JSON.parse(localStorage.getItem('mdro_custom') || '{}')); } catch (e) {}
+    function remember2(n, v) {
+      const a = LIST_ARRS[n]; v = String(v || '').trim().replace(/\s+/g, ' ').replace(/,/g, ' ');
+      if (!a || !v || v.length > 80 || a.some(x => x.toLowerCase() === v.toLowerCase())) return;
+      try { const st = JSON.parse(localStorage.getItem('mdro_custom') || '{}'); (st[n] = st[n] || []).push(v); localStorage.setItem('mdro_custom', JSON.stringify(st)); } catch (e) {}
+      rememberOption(n, a, v);
+      renderDatalists();
+    }
+    function chkHtml(x) { return `<label><input type="checkbox" value="${escAttr(x)}" class="rounded text-teal-600"><span>${escAttr(x)}</span></label>`; }
     function setChecks(container, csv) {
-      const set = new Set(String(csv || '').split(/\s*,\s*/).filter(Boolean));
-      document.querySelectorAll(`#${container} input`).forEach(c => { c.checked = set.has(c.value); });
+      const el = document.getElementById(container);
+      const vals = String(csv || '').split(/\s*,\s*/).filter(Boolean);
+      const have = new Set([...el.querySelectorAll('input')].map(c => c.value));
+      vals.filter(v => !have.has(v)).forEach(v => el.insertAdjacentHTML('beforeend', chkHtml(v)));
+      const set = new Set(vals);
+      el.querySelectorAll('input').forEach(c => { c.checked = set.has(c.value); });
+    }
+    function addCheckItem(id, listName, inp) {
+      const v = inp.value.trim().replace(/\s+/g, ' ').replace(/,/g, ' ');
+      if (!v) return;
+      const el = document.getElementById(id);
+      let box = [...el.querySelectorAll('input')].find(c => c.value.toLowerCase() === v.toLowerCase());
+      if (!box) { el.insertAdjacentHTML('beforeend', chkHtml(v)); box = el.lastElementChild.querySelector('input'); remember2(listName, v); }
+      box.checked = true; inp.value = ''; refreshDrawerCalc();
+    }
+    function renderDatalists() {
+      let h = document.getElementById('icDatalists');
+      if (!h) { h = document.createElement('div'); h.id = 'icDatalists'; h.className = 'hidden'; document.getElementById('icSection').appendChild(h); }
+      h.innerHTML = [...new Set(Object.values(LOGS).map(l => l.list).filter(Boolean))]
+        .map(n => `<datalist id="dl_${n}">${LIST_ARRS[n].map(x => `<option value="${escAttr(x)}">`).join('')}</datalist>`).join('');
     }
     function renderIcChecks() {
-      const mk = (id, arr) => {
-        document.getElementById(id).innerHTML = arr.map(x =>
-          `<label><input type="checkbox" value="${escAttr(x)}" class="rounded text-teal-600"><span>${escAttr(x)}</span></label>`).join('');
+      const mk = (id, arr, ln) => {
+        const el = document.getElementById(id);
+        el.innerHTML = arr.map(chkHtml).join('');
+        if (!el.nextElementSibling || !el.nextElementSibling.classList.contains('ic-add'))
+          el.insertAdjacentHTML('afterend', `<input type="text" maxlength="80" class="ic-add" placeholder="➕ เพิ่มข้อความเอง แล้วกด Enter (ระบบจดจำให้)" onkeydown="if(event.key==='Enter'){event.preventDefault();addCheckItem('${id}','${ln}',this)}">`);
       };
-      mk('icDevices', IC_DEVICES); mk('icRisks', IC_RISKS); mk('icMeasures', IC_MEASURES);
-      document.getElementById('editSite').innerHTML = '<option value="">— เลือก —</option>'
-        + IC_SITES.map(x => `<option value="${escAttr(x)}">${escAttr(x)}</option>`).join('');
+      mk('icRisks', IC_RISKS, 'IC_Risk_List'); mk('icMeasures', IC_MEASURES, 'IC_Measure_List');
+      const opts = (arr, ph) => `<option value="">${ph}</option>` + arr.map(x => `<option value="${escAttr(x)}">${escAttr(x)}</option>`).join('');
+      document.getElementById('editSite').innerHTML = opts(IC_SITES, '— เลือก —');
+      document.getElementById('editIsoType').innerHTML = opts(IC_ISO, '— ยังไม่ระบุ —');
+      ['editSite', 'editIsoType'].forEach(ensureOther);
+      document.querySelectorAll('[data-log]').forEach(el => {
+        const n = el.dataset.log;
+        if (!el.nextElementSibling || !el.nextElementSibling.classList.contains('rep-add'))
+          el.insertAdjacentHTML('afterend', `<button type="button" class="rep-add" onclick="logAdd('${n}')">＋ ${LOGS[n].add}</button>`);
+      });
+      renderDatalists();
+    }
+    const WOUNDS = ['', '01 Clean', '02 Clean-contaminated', '03 Contaminated', '04 Dirty'];
+    function logRowHtml(name, d) {
+      const L = LOGS[name]; d = d || {};
+      const cells = L.cols.map(([k, lab, t]) => {
+        const v = escAttr(d[k] || ''); let inp;
+        if (t === 'c') inp = `<input data-k="${k}" ${L.list ? `list="dl_${L.list}"` : ''} value="${v}" maxlength="120" class="rep-in" placeholder="${L.list ? 'พิมพ์หรือเลือก' : 'พิมพ์ผล'}">`;
+        else if (t === 'd') inp = `<input data-k="${k}" type="date" value="${v}" class="rep-in">`;
+        else if (t === 'n') inp = `<input data-k="${k}" readonly tabindex="-1" value="${v}" class="rep-in rep-ro">`;
+        else if (t === 'w' || t === 'a') inp = `<select data-k="${k}" class="rep-in">` + (t === 'w' ? WOUNDS : ['', '1', '2', '3', '4', '5']).map(o => `<option${o === (d[k] || '') ? ' selected' : ''}>${o}</option>`).join('') + '</select>';
+        else inp = `<input data-k="${k}" ${t === 'm' ? 'type="number" min="0"' : ''} value="${v}" class="rep-in">`;
+        return `<label class="${t === 'c' ? 'rep-c' : ''}"><span>${lab}</span>${inp}</label>`;
+      }).join('');
+      return `<div class="rep-row">${cells}<button type="button" class="rep-del" title="ลบแถว" onclick="this.parentNode.remove();refreshDrawerCalc()">✕</button></div>`;
+    }
+    function logAdd(name, d) { document.getElementById(LOGS[name].box).insertAdjacentHTML('beforeend', logRowHtml(name, d)); }
+    function logObjs(name) {
+      return [...document.querySelectorAll(`#${LOGS[name].box} .rep-row`)].map(r => {
+        const o = {}; r.querySelectorAll('[data-k]').forEach(e => { o[e.dataset.k] = e.value.trim(); }); return o;
+      }).filter(o => Object.entries(o).some(([k, v]) => k !== 'days' && v));
+    }
+    function logRead(name) { const a = logObjs(name); return a.length ? JSON.stringify(a) : ''; }
+    function logNames(name) { return [...new Set(logObjs(name).map(o => o.type).filter(Boolean))]; }
+    function logFill(name, str) {
+      document.getElementById(LOGS[name].box).innerHTML = '';
+      let arr = []; try { arr = JSON.parse(str || '[]'); } catch (e) {}
+      if (Array.isArray(arr)) arr.forEach(o => logAdd(name, o));
+    }
+    document.getElementById('icSection').addEventListener('input', e => {
+      const row = e.target.closest && e.target.closest('.rep-row'); if (!row) return;
+      const q = k => row.querySelector(`[data-k=${k}]`), s = q('start'), t = q('stop'), d = q('days');
+      if (d && s && t) d.value = (ISO_RE.test(s.value) && ISO_RE.test(t.value) && dayDiff(s.value, t.value) >= 0) ? String(dayDiff(s.value, t.value) + 1) : '';
+      if (row.parentNode.id === 'logDevice') refreshDrawerCalc();
+    });
+    function rememberIcCustoms(v) {
+      Object.values(LOGS).forEach(l => { if (l.list) logNames(l.name).forEach(t => remember2(l.list, t)); });
+      remember2('IC_Site_List', v.ic.Infection_Site); remember2('IC_Iso_List', v.ic.Isolation_Type);
     }
 
     // เปิด/ปิดช่อง D/C ตามสถานะผู้ป่วย (เปิดเฉพาะ "จำหน่ายแล้ว-...")
@@ -2177,7 +2301,6 @@
       const locked = drawerMode === 'locked';
       dcEl.disabled = locked || !dis;
       if (!dis && !skipClear && !locked) dcEl.value = '';
-      document.getElementById('dcReq').classList.toggle('hidden', !dis);
       document.getElementById('dcHint').textContent = dis ? 'ระบุวันที่จำหน่าย/Refer/เสียชีวิต' : 'เปิดเมื่อสถานะ “จำหน่ายแล้ว”';
       refreshDrawerCalc();
     }
@@ -2214,18 +2337,15 @@
         const use = (drawerMode !== 'locked' && origin !== sug) ? `<a href="#" class="ic-use" onclick="useSuggestedOrigin('${sug}');return false;">ใช้ค่านี้</a>` : '';
         const hdTxt = hd < 1 ? 'ก่อน Admit (ส่งตรวจที่ ER/OPD)' : `วันที่ ${hd} ของการนอน รพ.`;
         rows.push(row('ส่งเชื้อตอนนอน รพ. ครบ', `${hdTxt} → ${pill(sug === 'HAI' ? 'red' : 'sky', 'เข้าเกณฑ์ ' + sug)}${use}`));
-        rows.push(`<div class="text-[11px] text-slate-500 pb-1">เกณฑ์ช่วยตัดสิน: เก็บเชื้อตั้งแต่วันที่ 3 ของการนอน (หลัง Admit &gt; 48 ชม.) = HAI • IC ยืนยันเอง โดยดูประวัติ Admit/ส่งต่อ ก่อนหน้า</div>`);
       } else {
         rows.push(row('ส่งเชื้อตอนนอน รพ. ครบ', '<span class="text-slate-400">กรอกวันที่ Admit เพื่อคำนวณ</span>'));
       }
-      rows.push(row('วันนอน (LOS)', los === null ? '<span class="text-slate-400">-</span>'
-        : `${los} วัน ${discharged && ISO_RE.test(dc) ? pill('green', 'D/C แล้ว') : (discharged ? pill('amber', 'รอระบุวัน D/C') : pill('sky', 'ยังนอน รพ.'))}`));
 
       // อุปกรณ์ + ตำแหน่ง → เข้าข่ายติดเชื้อที่สัมพันธ์กับอุปกรณ์
-      const devs = checkedVals('icDevices'), site = document.getElementById('editSite').value;
+      const devs = logNames('Device_Log'), site = document.getElementById('editSite').value;
       const has = k => devs.some(d => d.includes(k));
       let dev = '';
-      if (site.startsWith('Pneumonia') && has('ท่อช่วยหายใจ')) dev = 'VAP';
+      if (site.startsWith('Pneumonia') && (has('ET tube') || has('เครื่องช่วยหายใจ') || has('Tracheostomy') || has('ท่อช่วยหายใจ'))) dev = 'VAP';
       else if (site.startsWith('BSI') && has('Central line')) dev = 'CLABSI';
       else if (site.startsWith('UTI') && has('Foley')) dev = 'CAUTI';
       if (dev) rows.push(row('เข้าข่ายติดเชื้อสัมพันธ์กับอุปกรณ์', `${pill('amber', dev)} <span class="text-slate-500 font-normal">ตรวจเกณฑ์ NHSN เพิ่มเติม</span>`));
@@ -2269,16 +2389,20 @@
         origin: g('editOrigin'),
         verifier: g('editVerifiedBy').trim().replace(/\s+/g, ' '),
         ic: {
-          Infection_Status: g('editInfStatus'), Culture_Purpose: g('editPurpose'), Infection_Site: g('editSite'),
-          Devices: checkedVals('icDevices').join(', '), Risk_Factors: checkedVals('icRisks').join(', '),
-          Current_Antibiotics: g('editAbx').trim(),
-          Result_Report_Date: g('editReportDate'), Isolation_Start_Date: g('editIsoDate'), Isolation_Type: g('editIsoType'),
-          IC_Measures: checkedVals('icMeasures').join(', ')
+          Infection_Status: g('editInfStatus'), Culture_Purpose: g('editPurpose'), Infection_Site: selVal('editSite'),
+          Devices: logNames('Device_Log').join(', '), Risk_Factors: checkedVals('icRisks').join(', '),
+          Current_Antibiotics: logNames('Abx_Log').join(', '),
+          Result_Report_Date: g('editReportDate'), Isolation_Start_Date: g('editIsoDate'), Isolation_Type: selVal('editIsoType'),
+          IC_Measures: checkedVals('icMeasures').join(', '),
+          Admission_History: g('editPrevAdm').trim(), Admission_Infection: g('editAdmInf').trim(),
+          Device_Log: logRead('Device_Log'), Symptom_Log: logRead('Symptom_Log'), Abx_Log: logRead('Abx_Log'),
+          Surgery_Log: logRead('Surgery_Log'), Cxr_Log: logRead('Cxr_Log'),
+          HAI_Summary: g('editHaiSum'), HAI_System: g('editHaiSys').trim(), HAI_Date: g('editHaiDate')
         }
       };
     }
 
-    // กดบันทึก = ยืนยันเคส (Verified) อัตโนมัติ จึงต้องกรอกข้อมูลชั้นที่ 2 ให้ครบก่อน
+    // กดบันทึก = ยืนยันเคส (Verified) อัตโนมัติ ทุกช่องกรอกหรือไม่ก็ได้ (หน้ายืนยันจะแจ้งช่องสำคัญที่ยังว่าง)
     function saveDrawerChanges() {
       const rec = mdroRecords.find(r => r.id === selectedCaseId);
       if (!rec) return;
@@ -2286,11 +2410,6 @@
       const errEl = document.getElementById('drawerError');
 
       const miss = [];
-      if (!v.admit) miss.push('วันที่ Admit');
-      if (v.origin !== 'HAI' && v.origin !== 'CAI') miss.push('แหล่งติดเชื้อ HAI/CAI');
-      if (!v.statusVal) miss.push('สถานะผู้ป่วย / การแยกโรค');
-      if (isDischarged(v.statusVal) && !v.dc) miss.push('วันที่ D/C');
-      if (!v.verifier) miss.push('ผู้บันทึกข้อมูลเชิงลึก');
       const bad = [];
       if (v.admit && v.dc && dayDiff(v.admit, v.dc) < 0) bad.push('วันที่ D/C ต้องไม่ก่อนวันที่ Admit');
       if (v.ic.Result_Report_Date && v.ic.Isolation_Start_Date && dayDiff(v.ic.Result_Report_Date, v.ic.Isolation_Start_Date) < -30) bad.push('วันที่เริ่มแยกโรคห่างจากวันรายงานผลผิดปกติ');
@@ -2306,14 +2425,20 @@
     function openSaveConfirm(rec, v) {
       const row = (k, val, extra) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 0"><dt style="color:#64748b">${k}</dt><dd style="font-weight:600;color:#0f172a;text-align:right">${escAttr(val)}${extra || ''}</dd></div>`;
       const isNewStatus = !STATUS_LIST.includes(v.statusVal);
+      const empties = [];
+      if (!v.admit) empties.push('วันที่ Admit');
+      if (v.origin !== 'HAI' && v.origin !== 'CAI') empties.push('HAI/CAI');
+      if (isDischarged(v.statusVal) && !v.dc) empties.push('วันที่ D/C');
+      if (!v.verifier) empties.push('ผู้บันทึก');
+      const noteHtml = empties.length ? `<div style="margin-top:8px;padding:6px 8px;border-radius:8px;background:#fffbeb;color:#92400e;font-size:11px">ยังไม่ได้กรอก: ${empties.join(', ')} (บันทึกได้ แต่ในทางปฏิบัติควรกรอกให้ครบ)</div>` : '';
       document.getElementById('saveConfirmBody').innerHTML =
         row('HN', rec.HN || '-')
-        + row('วันที่ Admit', v.admit)
+        + row('วันที่ Admit', v.admit || '-')
         + (v.dc ? row('วันที่ D/C', v.dc) : '')
         + row('วันนอน (LOS)', (v.los === null ? '-' : v.los) + ' วัน')
         + row('แหล่งติดเชื้อ', v.origin)
         + row('สถานะผู้ป่วย', v.statusVal, isNewStatus ? ' <span style="color:#0369a1;font-weight:500">(ใหม่ — จะเพิ่มในรายการ)</span>' : '')
-        + row('ผู้บันทึกข้อมูลเชิงลึก', v.verifier);
+        + row('ผู้บันทึกข้อมูลเชิงลึก', v.verifier || '-') + noteHtml;
       const m = document.getElementById('saveConfirmModal');
       m.classList.remove('hidden'); m.style.display = 'flex';
     }
@@ -2331,7 +2456,8 @@
       rec.Verified_Flag = 'Verified';
       rec.Verified_By = v.verifier;
       rec.Verified_At = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Bangkok' }).slice(0, 16);
-      try { localStorage.setItem('mdro_verifier', v.verifier); } catch (e) {}
+      if (v.verifier) { try { localStorage.setItem('mdro_verifier', v.verifier); } catch (e) {} }
+      rememberIcCustoms(v);
       rec.Patient_Status = v.statusVal;
       rememberOption('Status_List', STATUS_LIST, v.statusVal);
       rec.IC_Note = document.getElementById('editIcNote').value;
@@ -2339,7 +2465,6 @@
       rec.Discharge_Date = v.dc;
       rec.LOS_Days = v.los === null ? '' : v.los;
       rec.Origin = v.origin;
-      rec.Clinical_Summary = document.getElementById('editClinicalSummary').value.trim();
       rec.Presenting_Symptoms = document.getElementById('editSymptoms').value.trim();
       rec.Diagnosis = document.getElementById('editDx').value.trim();
       Object.assign(rec, v.ic);
@@ -2355,7 +2480,6 @@
         Discharge_Date: rec.Discharge_Date,
         LOS_Days: rec.LOS_Days,
         Origin: rec.Origin,
-        Clinical_Summary: rec.Clinical_Summary,
         Presenting_Symptoms: rec.Presenting_Symptoms,
         Diagnosis: rec.Diagnosis,
         ...v.ic,
@@ -2671,6 +2795,7 @@
         ['Infection_Status', 'Infection/Colonization'], ['Culture_Purpose', 'วัตถุประสงค์การส่งตรวจ'], ['Infection_Site', 'ตำแหน่งที่ติดเชื้อ'],
         ['Devices', 'อุปกรณ์/สายที่คาอยู่'], ['Risk_Factors', 'ปัจจัยเสี่ยง'], ['Current_Antibiotics', 'ยาปฏิชีวนะที่ได้รับ'],
         ['Result_Report_Date', 'วันที่แล็บรายงานผล'], ['Isolation_Start_Date', 'วันที่เริ่มแยกโรค'], ['Isolation_Type', 'รูปแบบการแยก'], ['IC_Measures', 'มาตรการ IC ที่ทำแล้ว'],
+        ['Admission_History', 'เคยรักษา รพ. ภายใน 1 ปี'], ['Admission_Infection', 'การติดเชื้อแรกรับ'], ['Device_Log', 'หัตถการ/อุปกรณ์ (วัน)'], ['Surgery_Log', 'การผ่าตัด'], ['Symptom_Log', 'อาการผิดปกติระหว่างรักษา'], ['Abx_Log', 'ยาปฏิชีวนะ (วัน)'], ['Cxr_Log', 'Chest X-ray'], ['HAI_Summary', 'สรุปผลเฝ้าระวัง'], ['HAI_System', 'ติดเชื้อที่ระบบ'], ['HAI_Date', 'วันที่ติดเชื้อ'],
         ['Patient_Status', 'สถานะผู้ป่วย'], ['Presenting_Symptoms', 'อาการนำ/แรกรับ'], ['Diagnosis', 'Dx'],
         ['Clinical_Summary', 'สรุปอาการ/หัตถการ'],
         ['IC_Note', 'IC note'], ['Repeat_Count', 'จำนวนครั้งที่พบ']
@@ -2905,7 +3030,7 @@
 
   <footer class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 mt-4 border-t border-slate-200/80 text-[11px] text-slate-500 flex justify-end">
     <div class="text-right leading-relaxed">
-      <p class="font-semibold text-slate-700">Developed by: S. Araya &amp; N. Phiwklam, M.T.</p>
+      <p class="font-semibold text-slate-700">Developed by:  S. Araya, M.T. &amp;  N. Phiwklam, M.T.</p>
       <p>Medical Technology Department,</p>
       <p>Chondaen Hospital (2026)</p>
     </div>
